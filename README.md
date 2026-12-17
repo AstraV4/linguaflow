@@ -36,7 +36,8 @@ Railway construit le site depuis GitHub avec `npm run build`, puis le sert avec 
 
 1. Sur railway.com : **New Project → Deploy from GitHub repo → AstraV4/linguaflow**.
 2. Dans le service, ouvrez **Settings → Networking → Generate Domain**.
-3. Ajoutez ce domaine à `ALLOWED_ORIGINS` dans `worker/wrangler.toml` pour que le coach IA accepte les requêtes du site.
+3. Pour un domaine personnalisé (ici lvtm.lol) : **Settings → Networking → Custom Domain**, puis créez chez Cloudflare l’enregistrement DNS indiqué par Railway.
+4. Ajoutez ce domaine à `ALLOWED_ORIGINS` dans `worker/wrangler.toml` pour que le coach IA accepte les requêtes du site.
 
 L'adresse du coach est lue dans `.env.production`.
 

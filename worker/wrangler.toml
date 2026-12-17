@@ -8,7 +8,7 @@ preview_urls = false
 
 [vars]
 # Origines autorisées à appeler le coach (séparées par des virgules).
-ALLOWED_ORIGINS = "https://astrav4.github.io"
+ALLOWED_ORIGINS = "https://astrav4.github.io,https://lvtm.lol,https://www.lvtm.lol"
 MODEL = "claude-opus-5-5"
 
 # Limite par adresse IP : 8 messages par minute.
