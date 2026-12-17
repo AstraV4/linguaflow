@@ -33,7 +33,7 @@ Answer the LEARNER's last message. Return ONLY a JSON object with these keys:
 - "corrected": if has_error, the corrected version; otherwise "". If the learner wrote in French, set has_error to true, "original" to their text and "corrected" to a natural English version.
 - "explanation_fr": if has_error, one or two short, simple sentences in French explaining the rule (kindly, if they wrote in French); otherwise "".
 - "tip": one short tip in French (a more natural word, an idiom, or a false friend) only when genuinely useful; otherwise "".
-- "suggestions": an array of exactly 2 short possible answers the learner could say next, in English, at level ${level}.`
+- "suggestions": an array of exactly 2 short possible answers the learner could say next, in English, at level ${level}. They are models for the learner, so each one must be natural, idiomatic and grammatically correct (e.g. "Can I have a tea, please?", never "I can have a tea, please?").`
 }
 
 // Schéma JSON de la réponse (sorties structurées de l'API Claude).
