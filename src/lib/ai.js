@@ -1,5 +1,11 @@
-// Accès aux capacités de la page : Claude (sample) et dictée vocale (dictation).
-// claude.use() renvoie null si la vue ne peut pas les fournir : on dégrade proprement.
+// Fournisseurs du coach IA :
+// - dans un artefact Claude : capacités `sample` (Claude) et `dictation` ;
+// - sur le site public : le Worker Cloudflare (VITE_COACH_URL) et la reconnaissance vocale du navigateur.
+import { buildPrompt } from './prompt.js'
+export { SCENARIOS, buildPrompt } from './prompt.js'
+
+const COACH_URL = (import.meta.env.VITE_COACH_URL || '').replace(/\/+$/, '')
+
 const cache = {}
 export function useCapability(name) {
   if (!cache[name]) {
@@ -7,7 +13,7 @@ export function useCapability(name) {
       const tryUse = (n = 0) => {
         const c = typeof window !== 'undefined' && window.claude
         if (c && typeof c.use === 'function') c.use(name).then(resolve, () => resolve(null))
-        else if (n < 20) setTimeout(() => tryUse(n + 1), 250)
+        else if (n < (COACH_URL ? 4 : 20)) setTimeout(() => tryUse(n + 1), 250)
         else resolve(null)
       }
       tryUse()
@@ -16,36 +22,85 @@ export function useCapability(name) {
   return cache[name]
 }
 
-export const SCENARIOS = [
-  { id: 'cafe', label: 'Au café', fr: 'Commander une boisson à Londres', role: 'a friendly barista in a London coffee shop', opener: 'Hi there! What can I get you today?' },
-  { id: 'travel', label: 'Voyage', fr: 'Demander son chemin à New York', role: 'a helpful passer-by in New York City', opener: "Hey, you look a little lost. Can I help you find something?" },
-  { id: 'job', label: 'Entretien', fr: 'Entretien d’embauche', role: 'a recruiter interviewing the learner for a job they want', opener: "Thanks for coming in today. So, tell me a little about yourself." },
-  { id: 'smalltalk', label: 'Small talk', fr: 'Discussion détendue avec un collègue', role: 'a curious, friendly British colleague chatting during a coffee break', opener: 'Morning! Did you do anything nice at the weekend?' },
-  { id: 'debate', label: 'Débat', fr: 'Défendre une opinion', role: 'a sharp but respectful debate partner who challenges the learner’s opinions', opener: 'Here’s a question for you: should remote work become the norm? What’s your view?' },
-]
-
-const LEVEL_GUIDE = {
-  A1: 'Use very short, simple sentences (present simple, be, have, can). Only the 500 most common words. One question at a time.',
-  A2: 'Use short sentences, everyday vocabulary, simple past and future. One question at a time.',
-  B1: 'Use clear natural English, common phrasal verbs, present perfect and conditionals. Keep replies to 2-3 sentences.',
-  B2: 'Use natural fluent English with some idioms and varied structures. Keep replies to 2-4 sentences.',
-  C1: 'Speak like an educated native speaker: nuanced vocabulary, idioms, complex structures. Keep replies to 3-4 sentences.',
-  C2: 'Speak like an articulate native speaker with rich idiomatic and sophisticated language. Keep replies to 3-4 sentences.',
+// Ramène les deux formats de réponse à une forme unique pour l'interface.
+function normalize(r, text) {
+  r = r && typeof r === 'object' ? r : {}
+  const correction = r.has_error && r.corrected
+    ? { original: String(r.original || text), corrected: String(r.corrected), explanation_fr: String(r.explanation_fr || '') }
+    : null
+  return {
+    reply: String(r.reply || '…'),
+    fr: r.reply_fr ? String(r.reply_fr) : '',
+    tip: r.tip ? String(r.tip) : '',
+    correction,
+    suggestions: Array.isArray(r.suggestions) ? r.suggestions.slice(0, 2).map(String) : [],
+  }
 }
 
-export function buildPrompt({ level, scenario, history }) {
-  const transcript = history.map((m) => `${m.role === 'ai' ? 'PARTNER' : 'LEARNER'}: ${m.text}`).join('\n')
-  return `You are an English conversation partner inside a language-learning app for French speakers.
-Role-play as ${scenario.role}. Stay in character and keep the conversation going naturally.
-The learner's CEFR level is ${level}. ${LEVEL_GUIDE[level]}
+function fail(code) { const e = new Error(code); e.code = code; return e }
 
-Conversation so far:
-${transcript}
+/** Renvoie { kind, ask(level, scenario, history, signal) } ou null si aucun coach n'est disponible. */
+export async function getCoach() {
+  const sample = await useCapability('sample')
+  if (sample) {
+    return {
+      kind: 'claude',
+      ask: async (level, scenario, history, signal) => {
+        const res = await sample.json(buildPrompt({ level, scenario, history }), { signal, cache: false, modelTier: 'default' })
+        return normalize(res, history[history.length - 1].text)
+      },
+    }
+  }
+  if (COACH_URL) {
+    return {
+      kind: 'remote',
+      ask: async (level, scenario, history, signal) => {
+        let res
+        try {
+          res = await fetch(`${COACH_URL}/chat`, {
+            method: 'POST', signal, headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ level, scenarioId: scenario.id, history: history.slice(-24).map(({ role, text }) => ({ role, text: text.slice(0, 600) })) }),
+          })
+        } catch (e) { if (signal?.aborted) throw e; throw fail('network') }
+        const data = await res.json().catch(() => ({}))
+        if (res.status === 429) throw fail('rate_limited')
+        if (!res.ok) throw fail(data.error || 'upstream')
+        if (data.error) throw fail(data.error)
+        return normalize(data, history[history.length - 1].text)
+      },
+    }
+  }
+  return null
+}
 
-Answer the LEARNER's last message. Return ONLY a JSON object with these keys:
-- "reply": your in-character answer in English, ending with a question or prompt that keeps the conversation going.
-- "reply_fr": a natural French translation of "reply".
-- "correction": null if the learner's last message is correct and natural. Otherwise an object {"original": the learner's exact sentence(s) containing the error, "corrected": the corrected version, "explanation_fr": one or two short sentences in French explaining the rule, simply}. Ignore missing capital letters and final punctuation. If the learner wrote in French, set "original" to their text, "corrected" to a natural English version and explain kindly in French.
-- "tip": null, or one short tip in French (a more natural word, an idiom, or a false friend) only when genuinely useful.
-- "suggestions": an array of exactly 2 short possible answers the learner could say next, in English, at level ${level}.`
+/** Dictée : celle de Claude si disponible, sinon la reconnaissance vocale du navigateur (Chrome, Edge, Safari). */
+export async function getDictation() {
+  const d = await useCapability('dictation')
+  if (d) return d
+  const SR = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition)
+  if (!SR) return null
+  let rec = null
+  const cbs = { partial: () => {}, final: () => {}, state: () => {} }
+  return {
+    onPartial: (f) => { cbs.partial = f },
+    onFinal: (f) => { cbs.final = f },
+    onState: (f) => { cbs.state = f },
+    start: async () => {
+      rec = new SR()
+      rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = true
+      rec.onstart = () => cbs.state({ state: 'listening' })
+      rec.onend = () => cbs.state({ state: 'idle', reason: 'stopped' })
+      rec.onerror = (e) => { cbs.state({ state: 'idle', reason: e.error }); if (e.error === 'not-allowed') cbs.denied?.() }
+      rec.onresult = (e) => {
+        let interim = ''
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const t = e.results[i][0].transcript
+          if (e.results[i].isFinal) cbs.final({ text: t.trim() }); else interim += t
+        }
+        cbs.partial({ text: interim.trim() })
+      }
+      rec.start()
+    },
+    stop: async () => { rec?.stop() },
+  }
 }

@@ -32,9 +32,45 @@ Il faut une seule fois choisir **Settings → Pages → Source : GitHub Actions*
 
 ## Coach IA
 
-Le coach s'appuie sur les capacités `sample` (Claude) et `dictation` des artefacts Claude.
-Sur GitHub Pages, elles n'existent pas : l'onglet affiche un message et le reste du site fonctionne normalement.
-Pour un coach IA sur Pages, il faudrait un petit serveur qui appelle l'API Claude en gardant la clé côté serveur.
+Le coach converse avec Claude, s'adapte au niveau choisi et corrige chaque phrase en français. Il a deux modes de fonctionnement :
+
+- **Artefact Claude** : il utilise les capacités `sample` (Claude) et `dictation` de la page. Aucune configuration n'est nécessaire.
+- **Site public (GitHub Pages)** : il passe par un Cloudflare Worker (`worker/`) qui garde la clé API Claude côté serveur. La dictée utilise alors la reconnaissance vocale du navigateur (Chrome, Edge, Safari).
+
+Les consignes envoyées à Claude sont dans `src/lib/prompt.js`, un fichier partagé par le site et le Worker.
+
+### Protections du Worker
+
+- La clé API reste un secret Cloudflare : elle n'apparaît jamais dans le code ni dans le site.
+- Seules les origines listées dans `ALLOWED_ORIGINS` sont acceptées (`worker/wrangler.toml`).
+- Une limite de 8 messages par minute s'applique à chaque adresse IP.
+- Les requêtes sont validées : niveau, scénario, 24 messages au plus, 600 caractères par message.
+- La réponse est demandée au format JSON imposé (sorties structurées), avec l'effort `low` et un repli automatique en cas de refus.
+- Le Worker ne conserve aucun message.
+
+### Mise en service
+
+1. Créez une clé API sur https://platform.claude.com. Pensez à fixer une limite de dépenses mensuelle dans la console.
+2. Créez un jeton API Cloudflare à partir du modèle « Edit Cloudflare Workers », et notez votre Account ID.
+3. Dans GitHub, ouvrez **Settings → Secrets and variables → Actions → Secrets** et ajoutez `ANTHROPIC_API_KEY`, `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`.
+4. Lancez le workflow « Déploiement du coach IA ». L'adresse du Worker apparaît dans son journal (`https://linguaflow-coach.<sous-domaine>.workers.dev`).
+5. Dans **Settings → Secrets and variables → Actions → Variables**, ajoutez `COACH_URL` avec cette adresse, puis relancez « Déploiement GitHub Pages ».
+
+Le modèle se règle dans `worker/wrangler.toml` (`MODEL`, par défaut `claude-opus-5-5`).
+
+### Test en local
+
+```bash
+cd worker && npm install
+printf 'ANTHROPIC_API_KEY=sk-ant-...\n' > .dev.vars   # fichier ignoré par git
+npx wrangler dev
+```
+
+Dans un autre terminal, à la racine du projet :
+
+```bash
+VITE_COACH_URL=http://127.0.0.1:8787 npm run dev
+```
 
 ## Sources pédagogiques
 

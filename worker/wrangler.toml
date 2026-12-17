@@ -1,0 +1,18 @@
+# Worker « coach IA » de LinguaFlow : il garde la clé API Claude côté serveur.
+name = "linguaflow-coach"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Origines autorisées à appeler le coach (séparées par des virgules).
+ALLOWED_ORIGINS = "https://astrav4.github.io"
+MODEL = "claude-opus-5-5"
+
+# Limite par adresse IP : 8 messages par minute.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 8, period = 60 }
+
+# Secret à définir (jamais dans ce fichier) : ANTHROPIC_API_KEY

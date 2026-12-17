@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Send, Mic, MicOff, Volume2, Languages, Bot, Sparkles, RotateCcw, Wand2, Lightbulb, AlertCircle, PencilLine, Check } from 'lucide-react'
-import { SCENARIOS, buildPrompt, useCapability } from '../lib/ai.js'
+import { SCENARIOS, getCoach, getDictation } from '../lib/ai.js'
 import { speak } from '../lib/speech.js'
 import { burst } from '../lib/fx.js'
 import { useApp } from '../lib/store.jsx'
@@ -67,8 +67,8 @@ export default function Coach({ level, accent }) {
 
   useEffect(() => {
     let alive = true
-    useCapability('sample').then((s) => alive && setSample(() => s))
-    useCapability('dictation').then((d) => {
+    getCoach().then((c) => alive && setSample(() => c))
+    getDictation().then((d) => {
       if (!alive || !d) return
       setDict(() => d)
       d.onPartial(({ text }) => setPartial(text))
@@ -93,26 +93,27 @@ export default function Coach({ level, accent }) {
     setMsgs(history); setInput(''); setSuggestions([]); setError(''); setBusy(true)
     const ctrl = new AbortController(); abortRef.current = ctrl
     try {
-      const res = await sample.json(buildPrompt({ level, scenario, history }), { signal: ctrl.signal, cache: false, modelTier: 'default' })
+      const r = await sample.ask(level, scenario, history, ctrl.signal)
       if (ctrl.signal.aborted) return
-      const r = res && typeof res === 'object' ? res : {}
-      const correction = r.correction && r.correction.corrected ? {
-        original: String(r.correction.original || text), corrected: String(r.correction.corrected), explanation_fr: String(r.correction.explanation_fr || ''),
-      } : null
+      const correction = r.correction
       setMsgs((cur) => {
         const copy = [...cur]
         const last = copy.length - 1
         if (copy[last]?.role === 'me') copy[last] = { ...copy[last], correction, checked: true }
-        copy.push({ role: 'ai', text: String(r.reply || '…'), fr: r.reply_fr ? String(r.reply_fr) : '', tip: r.tip ? String(r.tip) : '' })
+        copy.push({ role: 'ai', text: r.reply, fr: r.fr, tip: r.tip })
         return copy
       })
-      setSuggestions(Array.isArray(r.suggestions) ? r.suggestions.slice(0, 2).map(String) : [])
+      setSuggestions(r.suggestions)
       addXp(correction ? 5 : 10)
       if (!correction) burst(sendRef.current)
     } catch (e) {
       if (ctrl.signal.aborted) return
       if (e?.code === 'not_granted') { setSample(null); return }
-      setError(e?.code === 'rate_limited' ? 'Beaucoup de messages en peu de temps : patientez un instant puis réessayez.' : 'La réponse n’a pas pu être générée. Réessayez.')
+      setError({
+        rate_limited: 'Beaucoup de messages en peu de temps : patientez une minute puis réessayez.',
+        refusal: 'Le coach ne peut pas répondre à ce message. Reformulez ou changez de sujet.',
+        network: 'Connexion impossible au coach. Vérifiez votre connexion puis réessayez.',
+      }[e?.code] || 'La réponse n’a pas pu être générée. Réessayez.')
       setMsgs((cur) => cur.slice(0, -1)); setInput(text)
     } finally { if (abortRef.current === ctrl) setBusy(false) }
   }
@@ -128,7 +129,7 @@ export default function Coach({ level, accent }) {
       <div className="glass mx-auto max-w-xl rounded-3xl p-8 text-center">
         <AlertCircle className="mx-auto text-amber-400" />
         <p className="mt-3 font-display text-xl font-bold">Le coach IA n’est pas disponible ici</p>
-        <p className="mt-2 text-muted">Il s’appuie sur Claude : il fonctionne quand LinguaFlow est ouvert dans Claude (version artefact) avec l’accès à l’IA autorisé. Ici, les flashcards, le quiz et la prononciation restent entièrement utilisables.</p>
+        <p className="mt-2 text-muted">Le coach s’appuie sur Claude et n’est pas encore activé sur cette version du site. Les flashcards, le quiz et la prononciation restent entièrement utilisables.</p>
       </div>
     )
   }
@@ -208,7 +209,7 @@ export default function Coach({ level, accent }) {
           </motion.button>
         </form>
       </div>
-      <p className="text-xs text-muted lg:col-start-2"><Sparkles size={12} className="mr-1 inline text-indigo-400" />Réponses générées par Claude : elles peuvent contenir des erreurs. Vos messages sont envoyés à l’IA uniquement pour produire la réponse.</p>
+      <p className="text-xs text-muted lg:col-start-2"><Sparkles size={12} className="mr-1 inline text-indigo-400" />Réponses générées par Claude (Anthropic) : elles peuvent contenir des erreurs. Vos messages servent uniquement à produire la réponse et ne sont pas conservés par LinguaFlow.</p>
     </div>
   )
 }
