@@ -62,7 +62,7 @@ Le modèle se règle dans `worker/wrangler.toml` (`MODEL`, par défaut `claude-o
 
 ```bash
 cd worker && npm install
-printf 'ANTHROPIC_API_KEY=sk-ant-...\n' > .dev.vars   # fichier ignoré par git
+printf 'ANTHROPIC_API_KEY=votre-cle\n' > .dev.vars   # fichier ignoré par git
 npx wrangler dev
 ```
 
