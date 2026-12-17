@@ -46,6 +46,13 @@ jobs:
             echo "::warning::CLOUDFLARE_ACCOUNT_ID absent ou invalide : Wrangler le déduira du jeton API."
           fi
           echo "CLOUDFLARE_API_TOKEN=$token" >> "$GITHUB_ENV"
+          key=$(printf '%s' "$ANTHROPIC_API_KEY" | tr -d '[:space:]')
+          echo "::add-mask::$key"
+          case "$key" in
+            sk-ant-api*) ;;
+            *) echo "::error::ANTHROPIC_API_KEY ne ressemble pas à une clé API Claude (elle doit commencer par sk-ant-api). Créez-en une dans la console Claude, rubrique API keys."; exit 1 ;;
+          esac
+          echo "ANTHROPIC_API_KEY=$key" >> "$GITHUB_ENV"
           echo "ready=true" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
         if: steps.check.outputs.ready == 'true'
@@ -64,8 +71,6 @@ jobs:
       - name: Déployer
         if: steps.check.outputs.ready == 'true'
         uses: cloudflare/wrangler-action@v4
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         with:
           apiToken: ${{ env.CLOUDFLARE_API_TOKEN }}
           workingDirectory: worker

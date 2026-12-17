@@ -67,7 +67,7 @@ export default {
     if (!body) return json({ error: "bad_request" }, 400, headers);
 
     const scenario = SCENARIOS.find((s) => s.id === body!.scenarioId)!;
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined });
+    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY.trim(), baseURL: env.ANTHROPIC_BASE_URL || undefined });
 
     try {
       const response = await client.beta.messages.create({
