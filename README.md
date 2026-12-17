@@ -30,6 +30,16 @@ npm run dev
 Chaque push sur `main` construit le site et le publie sur GitHub Pages (`.github/workflows/deploy.yml`).
 Il faut une seule fois choisir **Settings → Pages → Source : GitHub Actions**.
 
+## Déploiement sur Railway
+
+Railway construit le site depuis GitHub avec `npm run build`, puis le sert avec `npm start` (le paquet `serve` écoute sur le port `PORT` fourni par Railway).
+
+1. Sur railway.com : **New Project → Deploy from GitHub repo → AstraV4/linguaflow**.
+2. Dans le service, ouvrez **Settings → Networking → Generate Domain**.
+3. Ajoutez ce domaine à `ALLOWED_ORIGINS` dans `worker/wrangler.toml` pour que le coach IA accepte les requêtes du site.
+
+L'adresse du coach est lue dans `.env.production`.
+
 ## Coach IA
 
 Le coach converse avec Claude, s'adapte au niveau choisi et corrige chaque phrase en français. Il a deux modes de fonctionnement :
