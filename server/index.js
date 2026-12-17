@@ -200,7 +200,7 @@ function credentials(body) {
 /* ---------- API ---------- */
 async function api(req, res, url) {
   const route = `${req.method} ${url.pathname}`
-  if (route === 'GET /api/health') return send(res, 200, { ok: true, accounts: dbReady })
+  if (route === 'GET /api/health') return send(res, 200, { ok: true, accounts: dbReady, database: !pool ? 'missing' : dbReady ? 'ready' : 'connecting' })
   if (!dbReady) return send(res, 503, { error: 'accounts_unavailable' })
   if (req.method !== 'GET' && !sameOrigin(req)) return send(res, 403, { error: 'forbidden' })
 
