@@ -54,7 +54,7 @@ Les consignes envoyées à Claude sont dans `src/lib/prompt.js`, un fichier part
 2. Créez un jeton API Cloudflare à partir du modèle « Edit Cloudflare Workers », et notez votre Account ID.
 3. Dans GitHub, ouvrez **Settings → Secrets and variables → Actions → Secrets** et ajoutez `ANTHROPIC_API_KEY`, `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`.
 4. Lancez le workflow « Déploiement du coach IA ». L'adresse du Worker apparaît dans son journal (`https://linguaflow-coach.<sous-domaine>.workers.dev`).
-5. Dans **Settings → Secrets and variables → Actions → Variables**, ajoutez `COACH_URL` avec cette adresse, puis relancez « Déploiement GitHub Pages ».
+5. Le site utilise par défaut https://linguaflow-coach.paulwacheux.workers.dev. Pour un autre Worker, ajoutez la variable `COACH_URL` (Settings → Secrets and variables → Actions → Variables), puis relancez « Déploiement GitHub Pages ».
 
 Le modèle se règle dans `worker/wrangler.toml` (`MODEL`, par défaut `claude-opus-5-5`).
 
