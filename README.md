@@ -32,7 +32,7 @@ Il faut une seule fois choisir **Settings → Pages → Source : GitHub Actions*
 
 ## Déploiement sur Railway
 
-Railway construit le site depuis GitHub avec `npm run build`, puis le sert avec `npm start` (le paquet `serve` écoute sur le port `PORT` fourni par Railway).
+Railway construit le site depuis GitHub avec `npm run build`, puis le sert avec `npm start` (`server/index.js` écoute sur le port `PORT` fourni par Railway).
 
 1. Sur railway.com : **New Project → Deploy from GitHub repo → AstraV4/linguaflow**.
 2. Dans le service, ouvrez **Settings → Networking → Generate Domain**.
@@ -40,6 +40,28 @@ Railway construit le site depuis GitHub avec `npm run build`, puis le sert avec 
 4. Ajoutez ce domaine à `ALLOWED_ORIGINS` dans `worker/wrangler.toml` pour que le coach IA accepte les requêtes du site.
 
 L'adresse du coach est lue dans `.env.production`.
+
+## Comptes et synchronisation
+
+Sur Railway, `server/index.js` sert le site et une petite API de comptes (`/api/*`), avec PostgreSQL pour stocker les données.
+
+- **Inscription et connexion** : e-mail et mot de passe. Le mot de passe est haché avec scrypt (sel aléatoire, comparaison en temps constant).
+- **Sessions** : cookie `HttpOnly`, `SameSite=Lax` et `Secure` en HTTPS, valable 30 jours. Seule une empreinte SHA-256 du jeton est stockée en base.
+- **Synchronisation** : niveau, niveau détecté, XP, mots appris et meilleure série. Les compteurs ne reculent jamais quand un appareil en retard se synchronise.
+- **Protections** :
+  - les requêtes qui modifient des données doivent venir du même site ;
+  - les tentatives de connexion sont limitées par adresse IP et par e-mail ;
+  - le corps des requêtes est limité à 16 Ko ;
+  - toutes les valeurs reçues sont validées.
+- **RGPD** : l'utilisateur peut supprimer lui-même son compte et toutes ses données (fenêtre « Mon compte »).
+- **Déconnexion** : la progression de l'appareil est remise à zéro, car l'appareil peut être partagé. Elle reste enregistrée sur le compte.
+- **Sans base de données** (ou sur GitHub Pages) : le site fonctionne normalement, les comptes sont simplement masqués.
+
+### Activer les comptes sur Railway
+
+1. Dans le projet Railway : **+ Create → Database → PostgreSQL**.
+2. Dans le service du site : **Variables → New Variable**, nom `DATABASE_URL`, valeur `${{Postgres.DATABASE_URL}}`. Si le service base de données porte un autre nom, remplacez `Postgres` par ce nom.
+3. Railway redéploie le site. Les tables sont créées automatiquement au démarrage.
 
 ## Coach IA
 

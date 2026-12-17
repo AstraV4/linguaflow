@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Flame, Award, Footprints, Zap, Compass, Layers, Crown, Lock, TrendingUp, BarChart3 } from 'lucide-react'
+import { Flame, Award, Footprints, Zap, Compass, Layers, Crown, Lock, TrendingUp, BarChart3, Cloud, CloudUpload } from 'lucide-react'
 import { SectionHead, Counter, LiquidBar, Tilt, staggerParent, staggerChild } from './ui.jsx'
 import { useApp } from '../lib/store.jsx'
 import { LEVEL_IDS } from '../data/content.js'
@@ -49,7 +49,7 @@ function Chart({ today }) {
 }
 
 export default function Dashboard() {
-  const { xp, learned, bestStreak, detected } = useApp()
+  const { xp, learned, bestStreak, detected, account, openAccount } = useApp()
   const streakDays = 12 + (xp > 0 ? 1 : 0)
   const goal = 50
   const badges = [
@@ -67,6 +67,23 @@ export default function Dashboard() {
       <div className="wrap">
         <SectionHead icon={BarChart3} eyebrow="Progression" title={<>Votre progression, <span className="grad-text">visible chaque jour</span></>}
           sub="XP, série quotidienne et badges : les compteurs ci-dessous réagissent réellement à ce que vous faites dans le labo et le test de placement." />
+
+        {(account.status === 'guest' || account.status === 'user') && (
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            className="glass mb-4 flex flex-col items-start gap-3 rounded-3xl p-5 sm:flex-row sm:items-center">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white">
+              {account.status === 'user' ? <Cloud size={20} /> : <CloudUpload size={20} />}
+            </span>
+            <p className="flex-1 text-[15px]">
+              {account.status === 'user'
+                ? <>Progression sauvegardée sur votre compte <strong>{account.email}</strong>. Elle vous suit sur tous vos appareils.</>
+                : <>Ces compteurs ne sont enregistrés que sur cet appareil. <strong>Créez un compte gratuit</strong> pour les sauvegarder et les retrouver partout.</>}
+            </p>
+            <button onClick={openAccount} className="chip min-h-[44px] shrink-0 bg-indigo-500/15 !px-4 font-semibold text-indigo-600 hover:bg-indigo-500/25 dark:text-indigo-300">
+              {account.status === 'user' ? 'Mon compte' : 'Créer un compte'}
+            </button>
+          </motion.div>
+        )}
 
         <motion.div variants={staggerParent} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} className="grid gap-4 lg:grid-cols-3">
           <motion.div variants={staggerChild}>

@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
 import { Moon, Sun, Menu, X, Sparkles } from 'lucide-react'
 import { Logo, Button, Magnetic, spring } from './ui.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
+import { AccountButton } from './Account.jsx'
 
 export const NAV = [
   { id: 'accueil', label: 'Accueil' },
@@ -59,7 +60,7 @@ export default function Header() {
 
         <nav className="mx-auto hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
           {NAV.map((n) => (
-            <button key={n.id} onClick={() => go(n.id)} className={`relative rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${active === n.id ? 'text-fg' : 'text-muted hover:text-fg'}`}>
+            <button key={n.id} onClick={() => go(n.id)} className={`relative whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${active === n.id ? 'text-fg' : 'text-muted hover:text-fg'}`}>
               {active === n.id && <motion.span layoutId="nav-pill" transition={spring} className="absolute inset-0 -z-0 rounded-xl bg-line/[0.07] ring-1 ring-line/10" />}
               <span className="relative">{n.label}</span>
             </button>
@@ -68,8 +69,9 @@ export default function Header() {
 
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <ThemeToggle />
+          <AccountButton className="hidden sm:flex" />
           <Magnetic className="hidden sm:inline-flex">
-            <Button onClick={openPlacement} className="!px-4 !py-2.5 text-sm"><Sparkles size={16} />Commencer gratuitement</Button>
+            <Button onClick={openPlacement} className="whitespace-nowrap !px-4 !py-2.5 text-sm"><Sparkles size={16} />Commencer gratuitement</Button>
           </Magnetic>
           <button onClick={() => setOpen((o) => !o)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-line/10 lg:hidden" aria-label="Menu" aria-expanded={open}>
             {open ? <X size={20} /> : <Menu size={20} />}
@@ -90,6 +92,7 @@ export default function Header() {
               </motion.button>
             ))}
             <Button onClick={() => { setOpen(false); openPlacement() }} className="mt-2 w-full"><Sparkles size={16} />Commencer gratuitement</Button>
+            <AccountButton full onClick={() => setOpen(false)} className="mt-2 sm:hidden" />
           </motion.nav>
         )}
       </AnimatePresence>

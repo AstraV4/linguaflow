@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState, useCallback } from 'react'
+import { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react'
+import * as api from './account.js'
 
 const KEY = 'linguaflow:v1'
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} } }
@@ -14,6 +15,10 @@ export function AppProvider({ children }) {
   const [learned, setLearned] = useState(saved.learned || 0)
   const [bestStreak, setBestStreak] = useState(saved.bestStreak || 0)
   const [placementOpen, setPlacementOpen] = useState(false)
+  const [accountOpen, setAccountOpen] = useState(false)
+  // Compte : checking | unavailable | guest | user ; sync : idle | saving | saved | error
+  const [account, setAccount] = useState({ status: 'checking', email: null, sync: 'idle' })
+  const lastSynced = useRef(null)
 
   useEffect(() => {
     const root = document.documentElement
@@ -22,6 +27,86 @@ export function AppProvider({ children }) {
   }, [theme])
   useEffect(() => { write({ theme, level, detected, xp, learned, bestStreak }) }, [theme, level, detected, xp, learned, bestStreak])
 
+  /* ---------- Synchronisation de la progression avec le compte ---------- */
+  const snapshot = { level, detected, xp, learned, bestStreak, theme }
+  const applyProgress = useCallback((p) => {
+    if (!p) return
+    setLevel(p.level); setDetected(p.detected); setXp(p.xp); setLearned(p.learned); setBestStreak(p.bestStreak)
+  }, [])
+  // Réponse du serveur : ne fait jamais reculer ce qui a progressé pendant l'envoi.
+  const absorb = useCallback((p) => {
+    if (!p) return
+    setXp((v) => Math.max(v, p.xp)); setLearned((v) => Math.max(v, p.learned)); setBestStreak((v) => Math.max(v, p.bestStreak))
+    setDetected((d) => d || p.detected)
+  }, [])
+  // Progression du compte + progression de cet appareil : les compteurs ne reculent jamais.
+  const combine = (server, local) => server ? {
+    level: server.level || local.level,
+    detected: server.detected || local.detected,
+    xp: Math.max(server.xp, local.xp),
+    learned: Math.max(server.learned, local.learned),
+    bestStreak: Math.max(server.bestStreak, local.bestStreak),
+    theme: local.theme,
+  } : local
+  const signedIn = useCallback(async (data, local) => {
+    const merged = combine(data.progress, local)
+    applyProgress(merged)
+    setAccount({ status: 'user', email: data.user.email, sync: 'saving' })
+    try {
+      const r = await api.pushProgress(merged)
+      lastSynced.current = JSON.stringify({ ...r.progress, theme: merged.theme })
+      absorb(r.progress)
+      setAccount((a) => ({ ...a, sync: 'saved' }))
+    } catch { setAccount((a) => ({ ...a, sync: 'error' })) }
+  }, [applyProgress, absorb])
+
+  useEffect(() => {
+    let alive = true
+    ;(async () => {
+      if (!(await api.accountsAvailable())) { alive && setAccount({ status: 'unavailable', email: null, sync: 'idle' }); return }
+      try { const me = await api.fetchMe(); if (alive) await signedIn(me, read()) }
+      catch { alive && setAccount({ status: 'guest', email: null, sync: 'idle' }) }
+    })()
+    return () => { alive = false }
+  }, [signedIn])
+
+  const snapKey = JSON.stringify(snapshot)
+  useEffect(() => {
+    if (account.status !== 'user' || snapKey === lastSynced.current) return
+    const t = setTimeout(async () => {
+      setAccount((a) => ({ ...a, sync: 'saving' }))
+      try {
+        const sent = JSON.parse(snapKey)
+        const r = await api.pushProgress(sent)
+        lastSynced.current = JSON.stringify({ ...r.progress, theme: sent.theme })
+        absorb(r.progress)
+        setAccount((a) => ({ ...a, sync: 'saved' }))
+      } catch (e) {
+        if (e.status === 401) setAccount({ status: 'guest', email: null, sync: 'idle' })
+        else setAccount((a) => ({ ...a, sync: 'error' }))
+      }
+    }, 1200)
+    return () => clearTimeout(t)
+  }, [snapKey, account.status, absorb])
+
+  const resetProgress = () => { setLevel('A1'); setDetected(null); setXp(0); setLearned(0); setBestStreak(0) }
+  const accountActions = {
+    register: async (email, password) => signedIn(await api.register(email, password, snapshot), snapshot),
+    login: async (email, password) => signedIn(await api.login(email, password), snapshot),
+    logout: async () => {
+      await api.logout().catch(() => {})
+      lastSynced.current = null
+      resetProgress() // l'appareil peut être partagé : la progression reste sur le compte, pas ici
+      setAccount({ status: 'guest', email: null, sync: 'idle' })
+    },
+    deleteAccount: async (password) => {
+      await api.deleteAccount(password)
+      lastSynced.current = null
+      resetProgress()
+      setAccount({ status: 'guest', email: null, sync: 'idle' })
+    },
+  }
+
   const addXp = useCallback((n) => setXp((x) => x + n), [])
   const value = {
     theme, toggleTheme: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
@@ -29,6 +114,8 @@ export function AppProvider({ children }) {
     learned, addLearned: () => setLearned((n) => n + 1),
     bestStreak, reportStreak: (s) => setBestStreak((b) => Math.max(b, s)),
     placementOpen, openPlacement: () => setPlacementOpen(true), closePlacement: () => setPlacementOpen(false),
+    account, ...accountActions,
+    accountOpen, openAccount: () => setAccountOpen(true), closeAccount: () => setAccountOpen(false),
   }
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

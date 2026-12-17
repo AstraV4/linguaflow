@@ -6,6 +6,7 @@ import Method from './components/Method.jsx'
 import Dashboard from './components/Dashboard.jsx'
 import Footer from './components/Footer.jsx'
 import Placement from './components/Placement.jsx'
+import AccountModal from './components/Account.jsx'
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
       </main>
       <Footer />
       <Placement />
+      <AccountModal />
     </div>
   )
 }
