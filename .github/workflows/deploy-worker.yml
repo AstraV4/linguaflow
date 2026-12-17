@@ -29,7 +29,6 @@ jobs:
         run: |
           missing=""
           [ -n "$CF_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN"
-          [ -n "$CF_ACCOUNT" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
           [ -n "$ANTHROPIC_API_KEY" ] || missing="$missing ANTHROPIC_API_KEY"
           if [ -n "$missing" ]; then
             echo "::warning::Secret(s) de dépôt manquant(s) :$missing. Déploiement du coach ignoré."
@@ -41,11 +40,11 @@ jobs:
           token=$(printf '%s' "$CF_TOKEN" | tr -d '[:space:]')
           echo "::add-mask::$account"
           echo "::add-mask::$token"
-          if ! printf '%s' "$account" | grep -Eq '^[0-9a-fA-F]{32}$'; then
-            echo "::error::CLOUDFLARE_ACCOUNT_ID n'a pas le format attendu (32 caractères hexadécimaux, visible dans le tableau de bord Cloudflare : Account ID). Remplacez ce secret."
-            exit 1
+          if printf '%s' "$account" | grep -Eq '^[0-9a-fA-F]{32}$'; then
+            echo "CLOUDFLARE_ACCOUNT_ID=$account" >> "$GITHUB_ENV"
+          else
+            echo "::warning::CLOUDFLARE_ACCOUNT_ID absent ou invalide : Wrangler le déduira du jeton API."
           fi
-          echo "CLOUDFLARE_ACCOUNT_ID=$account" >> "$GITHUB_ENV"
           echo "CLOUDFLARE_API_TOKEN=$token" >> "$GITHUB_ENV"
           echo "ready=true" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
@@ -69,7 +68,6 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         with:
           apiToken: ${{ env.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: worker
           secrets: |
             ANTHROPIC_API_KEY
