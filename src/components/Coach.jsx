@@ -1,0 +1,214 @@
+import { useEffect, useRef, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Send, Mic, MicOff, Volume2, Languages, Bot, Sparkles, RotateCcw, Wand2, Lightbulb, AlertCircle, PencilLine, Check } from 'lucide-react'
+import { SCENARIOS, buildPrompt, useCapability } from '../lib/ai.js'
+import { speak } from '../lib/speech.js'
+import { burst } from '../lib/fx.js'
+import { useApp } from '../lib/store.jsx'
+import { spring } from './ui.jsx'
+
+function Bubble({ m, accent }) {
+  const [showFr, setShowFr] = useState(false)
+  const ai = m.role === 'ai'
+  return (
+    <motion.div layout initial={{ opacity: 0, y: 16, scale: .94 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={spring}
+      className={`flex max-w-[88%] flex-col gap-2 ${ai ? 'self-start' : 'self-end items-end'}`}>
+      {/* Correction de la phrase de l'apprenant */}
+      {!ai && m.correction && (
+        <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="order-2 w-full overflow-hidden">
+          <div className="rounded-2xl border border-amber-400/40 bg-amber-400/10 p-3 text-sm">
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400"><PencilLine size={13} />Correction</p>
+            <p className="mt-1 text-muted line-through decoration-rose-500/70">{m.correction.original}</p>
+            <p className="font-semibold text-emerald-600 dark:text-emerald-400">{m.correction.corrected}</p>
+            <p className="mt-1">{m.correction.explanation_fr}</p>
+          </div>
+        </motion.div>
+      )}
+      {!ai && m.checked && !m.correction && (
+        <span className="order-2 inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400"><Check size={13} />Phrase correcte</span>
+      )}
+      <div className={`rounded-2xl px-4 py-3 text-[15px] leading-relaxed ${ai ? 'rounded-bl-md border border-line/10 bg-bg/60' : 'rounded-br-md bg-indigo-500 text-white'}`}>
+        {ai && <Bot size={14} className="mb-1 text-emerald-500" />}
+        <p>{m.text}</p>
+        <AnimatePresence>
+          {ai && showFr && m.fr && (
+            <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mt-2 overflow-hidden border-t border-line/10 pt-2 text-sm text-muted">{m.fr}</motion.p>
+          )}
+        </AnimatePresence>
+        {ai && (
+          <div className="mt-2 flex gap-1">
+            <button onClick={() => speak(m.text, { accent, rate: .95 })} aria-label="Écouter la réponse" className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-muted hover:bg-line/5 hover:text-fg"><Volume2 size={14} />Écouter</button>
+            {m.fr && <button onClick={() => setShowFr((s) => !s)} aria-pressed={showFr} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-muted hover:bg-line/5 hover:text-fg"><Languages size={14} />{showFr ? 'Masquer' : 'Traduire'}</button>}
+          </div>
+        )}
+      </div>
+      {ai && m.tip && (
+        <p className="flex items-start gap-1.5 rounded-xl bg-cyan-500/10 px-3 py-2 text-sm"><Lightbulb size={14} className="mt-0.5 shrink-0 text-cyan-500" />{m.tip}</p>
+      )}
+    </motion.div>
+  )
+}
+
+export default function Coach({ level, accent }) {
+  const { addXp } = useApp()
+  const [sample, setSample] = useState(undefined) // undefined = chargement, null = indisponible
+  const [dict, setDict] = useState(null)
+  const [scenario, setScenario] = useState(SCENARIOS[0])
+  const [msgs, setMsgs] = useState([{ role: 'ai', text: SCENARIOS[0].opener }])
+  const [suggestions, setSuggestions] = useState([])
+  const [input, setInput] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [listening, setListening] = useState(false)
+  const [partial, setPartial] = useState('')
+  const scroller = useRef(null)
+  const abortRef = useRef(null)
+  const sendRef = useRef(null)
+
+  useEffect(() => {
+    let alive = true
+    useCapability('sample').then((s) => alive && setSample(() => s))
+    useCapability('dictation').then((d) => {
+      if (!alive || !d) return
+      setDict(() => d)
+      d.onPartial(({ text }) => setPartial(text))
+      d.onFinal(({ text }) => { setPartial(''); setInput((v) => (v ? v.trimEnd() + ' ' : '') + text) })
+      d.onState(({ state }) => setListening(state === 'listening'))
+    })
+    return () => { alive = false; abortRef.current?.abort() }
+  }, [])
+
+  useEffect(() => { const el = scroller.current; el && el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }) }, [msgs, busy])
+
+  const restart = (sc = scenario) => {
+    abortRef.current?.abort()
+    setScenario(sc); setMsgs([{ role: 'ai', text: sc.opener }]); setSuggestions([]); setError(''); setBusy(false); setInput('')
+  }
+
+  const send = async (raw) => {
+    const text = (raw ?? input).trim()
+    if (!text || busy || !sample) return
+    if (listening && dict) { try { await dict.stop() } catch {} }
+    const history = [...msgs, { role: 'me', text }]
+    setMsgs(history); setInput(''); setSuggestions([]); setError(''); setBusy(true)
+    const ctrl = new AbortController(); abortRef.current = ctrl
+    try {
+      const res = await sample.json(buildPrompt({ level, scenario, history }), { signal: ctrl.signal, cache: false, modelTier: 'default' })
+      if (ctrl.signal.aborted) return
+      const r = res && typeof res === 'object' ? res : {}
+      const correction = r.correction && r.correction.corrected ? {
+        original: String(r.correction.original || text), corrected: String(r.correction.corrected), explanation_fr: String(r.correction.explanation_fr || ''),
+      } : null
+      setMsgs((cur) => {
+        const copy = [...cur]
+        const last = copy.length - 1
+        if (copy[last]?.role === 'me') copy[last] = { ...copy[last], correction, checked: true }
+        copy.push({ role: 'ai', text: String(r.reply || '…'), fr: r.reply_fr ? String(r.reply_fr) : '', tip: r.tip ? String(r.tip) : '' })
+        return copy
+      })
+      setSuggestions(Array.isArray(r.suggestions) ? r.suggestions.slice(0, 2).map(String) : [])
+      addXp(correction ? 5 : 10)
+      if (!correction) burst(sendRef.current)
+    } catch (e) {
+      if (ctrl.signal.aborted) return
+      if (e?.code === 'not_granted') { setSample(null); return }
+      setError(e?.code === 'rate_limited' ? 'Beaucoup de messages en peu de temps : patientez un instant puis réessayez.' : 'La réponse n’a pas pu être générée. Réessayez.')
+      setMsgs((cur) => cur.slice(0, -1)); setInput(text)
+    } finally { if (abortRef.current === ctrl) setBusy(false) }
+  }
+
+  const toggleMic = () => {
+    if (!dict) return
+    if (listening) { dict.stop().catch(() => {}); return }
+    dict.start().catch((e) => { if (e?.code === 'not_granted') setDict(null) })
+  }
+
+  if (sample === null) {
+    return (
+      <div className="glass mx-auto max-w-xl rounded-3xl p-8 text-center">
+        <AlertCircle className="mx-auto text-amber-400" />
+        <p className="mt-3 font-display text-xl font-bold">Le coach IA n’est pas disponible ici</p>
+        <p className="mt-2 text-muted">Il s’appuie sur Claude : il fonctionne quand LinguaFlow est ouvert dans Claude (version artefact) avec l’accès à l’IA autorisé. Ici, les flashcards, le quiz et la prononciation restent entièrement utilisables.</p>
+      </div>
+    )
+  }
+
+  return (
+    <div className="grid gap-5 lg:grid-cols-[260px_1fr]">
+      <div>
+        <p className="mb-2 text-sm font-semibold text-muted">Scénario</p>
+        <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:grid lg:overflow-visible">
+          {SCENARIOS.map((s) => (
+            <button key={s.id} onClick={() => restart(s)} aria-pressed={scenario.id === s.id}
+              className={`relative min-w-[170px] rounded-2xl px-4 py-3 text-left transition-colors lg:min-w-0 ${scenario.id === s.id ? 'text-fg' : 'text-muted hover:text-fg'}`}>
+              {scenario.id === s.id && <motion.span layoutId="scenario-pill" transition={spring} className="glass absolute inset-0 rounded-2xl !border-emerald-500/40" />}
+              <span className="relative block text-sm font-bold">{s.label}</span>
+              <span className="relative block text-xs text-muted">{s.fr}</span>
+            </button>
+          ))}
+        </div>
+        <div className="mt-4 hidden rounded-2xl bg-line/5 p-4 text-[13px] text-muted lg:block">
+          Le coach adapte son anglais à votre niveau (<b className="text-fg">{level}</b>), corrige chaque phrase avec une explication en français et vous propose des réponses si vous bloquez. Vous pouvez aussi écrire en français : il vous donnera la version anglaise.
+        </div>
+      </div>
+
+      <div className="glass flex h-[560px] flex-col overflow-hidden rounded-3xl">
+        <div className="flex items-center justify-between gap-3 border-b border-line/10 px-4 py-3">
+          <div className="flex items-center gap-3">
+            <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-white">
+              <Bot size={20} />
+              <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-bg bg-emerald-400" />
+            </span>
+            <div><p className="text-sm font-bold">Coach LinguaFlow</p><p className="text-xs text-muted">{scenario.fr} · niveau {level}</p></div>
+          </div>
+          <button onClick={() => restart()} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold text-muted hover:bg-line/5 hover:text-fg"><RotateCcw size={14} />Recommencer</button>
+        </div>
+
+        <div ref={scroller} className="flex flex-1 flex-col gap-4 overflow-y-auto p-4" aria-live="polite">
+          {msgs.map((m, i) => <Bubble key={i} m={m} accent={accent} />)}
+          <AnimatePresence>
+            {busy && (
+              <motion.div key="typing" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-1.5 self-start rounded-2xl border border-line/10 bg-bg/60 px-4 py-3">
+                {[0, 1, 2].map((d) => <motion.span key={d} className="h-2 w-2 rounded-full bg-emerald-500" animate={{ y: [0, -5, 0], opacity: [.4, 1, .4] }} transition={{ duration: .7, repeat: Infinity, delay: d * .14 }} />)}
+              </motion.div>
+            )}
+          </AnimatePresence>
+          {error && <p className="self-center rounded-xl bg-rose-500/10 px-3 py-2 text-sm text-rose-600 dark:text-rose-400">{error}</p>}
+        </div>
+
+        <AnimatePresence>
+          {suggestions.length > 0 && !busy && (
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex flex-wrap gap-2 px-4 pb-2">
+              <span className="inline-flex items-center gap-1 text-xs text-muted"><Wand2 size={12} />Idées :</span>
+              {suggestions.map((s) => (
+                <button key={s} onClick={() => setInput(s)} className="rounded-full border border-line/10 bg-line/5 px-3 py-1.5 text-left text-xs font-medium hover:border-indigo-400/60 hover:bg-indigo-500/10">{s}</button>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <form onSubmit={(e) => { e.preventDefault(); send() }} className="flex items-end gap-2 border-t border-line/10 p-3">
+          {dict && (
+            <motion.button type="button" onClick={toggleMic} whileTap={{ scale: .9 }} aria-label={listening ? 'Arrêter la dictée' : 'Parler en anglais'} aria-pressed={listening}
+              className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-colors ${listening ? 'bg-rose-500 text-white' : 'bg-line/5 text-muted hover:text-fg'}`}>
+              {listening && <motion.span className="absolute inset-0 rounded-2xl border-2 border-rose-400" animate={{ scale: [1, 1.25], opacity: [.8, 0] }} transition={{ duration: 1, repeat: Infinity }} />}
+              {listening ? <MicOff size={19} /> : <Mic size={19} />}
+            </motion.button>
+          )}
+          <div className="relative flex-1">
+            <label htmlFor="coach-input" className="sr-only">Votre message en anglais</label>
+            <textarea id="coach-input" rows={1} value={listening && partial ? `${input} ${partial}`.trim() : input} onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
+              placeholder={listening ? 'Je vous écoute…' : sample === undefined ? 'Connexion au coach…' : 'Écrivez en anglais (ou en français si vous bloquez)'}
+              className="max-h-32 min-h-[48px] w-full resize-none rounded-2xl border border-line/10 bg-bg/60 px-4 py-3 text-[16px] outline-none placeholder:text-muted focus:border-indigo-400" />
+          </div>
+          <motion.button ref={sendRef} type="submit" disabled={busy || !input.trim() || !sample} whileTap={{ scale: .9 }} whileHover={{ scale: 1.05 }} aria-label="Envoyer"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-lg disabled:opacity-40">
+            <Send size={18} />
+          </motion.button>
+        </form>
+      </div>
+      <p className="text-xs text-muted lg:col-start-2"><Sparkles size={12} className="mr-1 inline text-indigo-400" />Réponses générées par Claude : elles peuvent contenir des erreurs. Vos messages sont envoyés à l’IA uniquement pour produire la réponse.</p>
+    </div>
+  )
+}
