@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence, useAnimationControls } from 'framer-motion'
-import { Layers, ListChecks, Mic2, Volume2, RotateCcw, Check, X, Flame, ArrowRight, Snail, Lightbulb, Trophy, FlaskConical, Repeat, Sparkles, AudioLines } from 'lucide-react'
+import { Brain, Layers, ListChecks, Mic2, Volume2, RotateCcw, Check, X, Flame, ArrowRight, Snail, Lightbulb, Trophy, FlaskConical, Repeat, Sparkles, AudioLines } from 'lucide-react'
 import { Bot } from 'lucide-react'
 import Coach from './Coach.jsx'
+import Review from './Review.jsx'
+import { keys as reviewKeys, reviewStats } from '../lib/review.js'
 import { FLASHCARDS, QUIZ, PRONUNCIATION, LEVELS } from '../data/content.js'
 import { SectionHead, Button, LiquidBar, spring, shake } from './ui.jsx'
 import { IpaHelp } from './Ipa.jsx'
@@ -18,6 +20,7 @@ const MODES = [
   { id: 'quiz', label: 'Quiz express', short: 'Quiz', icon: ListChecks },
   { id: 'voice', label: 'Prononciation', short: 'Audio', icon: Mic2 },
   { id: 'chat', label: 'Coach IA', short: 'IA', icon: Bot },
+  { id: 'review', label: 'Révision', short: 'Révision', icon: Brain },
 ]
 
 function SpeakBtn({ text, accent, rate = 1, size = 'h-11 w-11', label, className = '' }) {
@@ -34,7 +37,7 @@ function SpeakBtn({ text, accent, rate = 1, size = 'h-11 w-11', label, className
 
 /* ---------------- Flashcards ---------------- */
 function Flashcards({ level, accent }) {
-  const { addXp, addLearned } = useApp()
+  const { addXp, addLearned, addMistake } = useApp()
   const [queue, setQueue] = useState(() => shuffle(FLASHCARDS[level].map((_, i) => i)))
   const [flipped, setFlipped] = useState(false)
   const [known, setKnown] = useState(0)
@@ -46,6 +49,7 @@ function Flashcards({ level, accent }) {
   const answer = (ok) => {
     setDir(ok ? 1 : -1); setFlipped(false)
     if (ok) { setKnown((k) => k + 1); addXp(5); addLearned() }
+    else if (current) addMistake(reviewKeys.card(level, current.en))
     setQueue((q) => (ok ? q.slice(1) : [...q.slice(1), q[0]]))
   }
   useEffect(() => { if (queue.length === 0 && known > 0) celebrate() }, [queue.length])
@@ -149,7 +153,7 @@ function Flashcards({ level, accent }) {
 
 /* ---------------- Quiz ---------------- */
 function Quiz({ level, accent }) {
-  const { addXp, reportStreak } = useApp()
+  const { addXp, reportStreak, addMistake } = useApp()
   const [qs, setQs] = useState(() => shuffle(QUIZ[level]).slice(0, QUIZ_SIZE))
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState(null)
@@ -169,7 +173,7 @@ function Quiz({ level, accent }) {
       setScore((s) => s + 1); addXp(10)
       setStreak((s) => { const n = s + 1; reportStreak(n); return n })
       burst(btnRefs.current[k])
-    } else { setStreak(0); controls.start(shake) }
+    } else { setStreak(0); controls.start(shake); addMistake(reviewKeys.quiz(level, q.q)) }
   }
   const next = () => {
     if (i + 1 >= qs.length) { setFinished(true); if (score / qs.length >= .75) celebrate(); return }
@@ -337,7 +341,8 @@ function Voice({ accent }) {
 }
 
 export default function Lab() {
-  const { level, setLevel } = useApp()
+  const { level, setLevel, review } = useApp()
+  const dueCount = reviewStats(review).due
   const [mode, setMode] = useState('cards')
   const [accent, setAccent] = useState('US')
   const supported = speechSupported()
@@ -350,22 +355,23 @@ export default function Lab() {
     <section id="labo" className="relative py-24 sm:py-32">
       <div aria-hidden className="absolute inset-x-0 top-1/3 -z-0 mx-auto h-[500px] max-w-4xl rounded-full bg-indigo-500/10 blur-[120px]" />
       <div className="wrap relative">
-        <SectionHead icon={FlaskConical} eyebrow="Démo interactive" title={<>Le labo : <span className="grad-text">testez, ratez, retenez</span></>}
-          sub="Trois exercices et un coach IA qui converse avec vous, au niveau de votre choix. L’audio utilise la synthèse vocale de votre navigateur, en accent américain ou britannique." />
+        <SectionHead icon={FlaskConical} eyebrow="Entraînement" title={<>Le labo : <span className="grad-text">testez, ratez, retenez</span></>}
+          sub="Flashcards, quiz, prononciation, coach IA et révision espacée de vos erreurs, au niveau de votre choix. L’audio utilise la synthèse vocale de votre navigateur, en accent américain ou britannique." />
 
         <div className="glass rounded-[28px] p-3 sm:p-5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div role="tablist" aria-label="Mode d’exercice" className="no-scrollbar flex gap-1 overflow-x-auto rounded-2xl bg-line/5 p-1">
+            <div role="tablist" aria-label="Mode d’exercice" className="no-scrollbar flex gap-0.5 overflow-x-auto sm:gap-1 rounded-2xl bg-line/5 p-1">
               {MODES.map((m) => (
                 <button key={m.id} role="tab" aria-selected={mode === m.id} onClick={() => setMode(m.id)}
-                  className={`relative flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold transition-colors sm:px-4 ${mode === m.id ? 'text-white' : 'text-muted hover:text-fg'}`}>
+                  className={`relative flex min-h-[52px] min-w-[48px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-semibold transition-colors sm:min-h-[44px] sm:flex-row sm:gap-2 sm:px-4 sm:text-sm ${mode === m.id ? 'text-white' : 'text-muted hover:text-fg'}`}>
                   {mode === m.id && <motion.span layoutId="mode-pill" transition={spring} className="absolute inset-0 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 shadow-lg" />}
                   <m.icon size={16} className="relative shrink-0" /><span className="relative whitespace-nowrap"><span className="sm:hidden">{m.short}</span><span className="hidden sm:inline">{m.label}</span></span>
+                  {m.id === 'review' && dueCount > 0 && <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 sm:h-5 sm:relative sm:right-auto sm:top-auto min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[11px] font-bold text-white">{dueCount}</span>}
                 </button>
               ))}
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              {mode !== 'voice' && (
+              {mode !== 'voice' && mode !== 'review' && (
                 <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-2xl bg-line/5 p-1" aria-label="Niveau de l’exercice">
                   {LEVELS.map((l) => (
                     <button key={l.id} onClick={() => setLevel(l.id)} aria-pressed={level === l.id}
@@ -397,6 +403,7 @@ export default function Lab() {
                 {mode === 'quiz' && <Quiz key={level} level={level} accent={accent} />}
                 {mode === 'voice' && <Voice accent={accent} />}
                 {mode === 'chat' && <Coach level={level} accent={accent} />}
+                {mode === 'review' && <Review accent={accent} />}
               </motion.div>
             </AnimatePresence>
           </div>

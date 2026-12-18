@@ -8,6 +8,7 @@ import { LEVELS } from '../data/content.js'
 import { FALSE_FRIENDS, FAQ } from '../data/lessons.js'
 import { COURSE, COURSE_COUNT, LESSON_TYPES } from '../data/course.js'
 import { speak } from '../lib/speech.js'
+import { keys as reviewKeys } from '../lib/review.js'
 
 function Say({ text, label }) {
   return (
@@ -25,7 +26,7 @@ const shuffleOpts = (arr) => {
 }
 
 function LessonQuiz({ lesson, done, onDone }) {
-  const { addXp } = useApp()
+  const { addXp, addMistake } = useApp()
   const [round, setRound] = useState(0)
   const [picked, setPicked] = useState({})
   // Ordre des réponses mélangé à chaque tentative, pour qu'on ne retienne pas la position.
@@ -40,6 +41,7 @@ function LessonQuiz({ lesson, done, onDone }) {
     const next = { ...picked, [qi]: oi }
     setPicked(next)
     if (oi === qs[qi].a) addXp(5)
+    else addMistake(reviewKeys.lesson(lesson.id, qi))
     if (Object.keys(next).length === qs.length) {
       const sc = qs.filter((q, i) => next[i] === q.a).length
       if (sc >= Math.ceil(qs.length * 2 / 3) && !done) { addXp(10); onDone() }

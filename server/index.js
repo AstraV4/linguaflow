@@ -9,6 +9,7 @@ import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from 'no
 import { promisify } from 'node:util'
 import pg from 'pg'
 import { cleanDays, mergeDays, cleanLessons, mergeLessons } from '../src/lib/days.js'
+import { cleanReview, mergeReview } from '../src/lib/review.js'
 
 const scrypt = promisify(scryptCb)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist')
@@ -17,7 +18,7 @@ const DATABASE_URL = process.env.DATABASE_URL || ''
 
 const SESSION_COOKIE = 'lf_session'
 const SESSION_DAYS = 30
-const MAX_BODY = 16 * 1024
+const MAX_BODY = 64 * 1024 // la file de révision synchronisée peut atteindre ~25 Ko
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 
 /* ---------- Base de données ---------- */
@@ -111,6 +112,7 @@ function cleanProgress(p) {
     bestStreak: int(p.bestStreak, 100_000),
     days: cleanDays(p.days),
     lessonsDone: cleanLessons(p.lessonsDone),
+    review: cleanReview(p.review),
     theme: p.theme === 'light' ? 'light' : 'dark',
   }
 }
@@ -127,6 +129,7 @@ function mergeProgress(stored, incoming) {
     bestStreak: Math.max(stored.bestStreak, incoming.bestStreak),
     days: mergeDays(stored.days, incoming.days),
     lessonsDone: mergeLessons(stored.lessonsDone, incoming.lessonsDone),
+    review: mergeReview(stored.review, incoming.review),
     theme: incoming.theme,
   }
 }

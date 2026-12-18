@@ -5,6 +5,7 @@ import { SectionHead, Counter, LiquidBar, Tilt, staggerParent, staggerChild } fr
 import { useApp } from '../lib/store.jsx'
 import { LEVEL_IDS } from '../data/content.js'
 import { lastWeek, streakOf } from '../lib/days.js'
+import { reviewStats } from '../lib/review.js'
 
 const DAY = ['D', 'L', 'M', 'M', 'J', 'V', 'S'] // getDay() : 0 = dimanche
 
@@ -49,7 +50,7 @@ function Chart({ week }) {
 }
 
 export default function Dashboard() {
-  const { xp, days, lessonsDone, learned, bestStreak, detected, account, openAccount } = useApp()
+  const { xp, days, lessonsDone, review, learned, bestStreak, detected, account, openAccount } = useApp()
   const week = lastWeek(days)
   const today = week[6].xp
   const streakDays = streakOf(days)
@@ -130,6 +131,7 @@ export default function Dashboard() {
                   <span className="chip bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">Niveau {detected || '—'}</span>
                   <span className="chip bg-emerald-500/15 text-emerald-500">{learned} mots maîtrisés</span>
                   <span className="chip bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">{lessonsDone.length} leçon{lessonsDone.length > 1 ? 's' : ''} terminée{lessonsDone.length > 1 ? 's' : ''}</span>
+                  {reviewStats(review).due > 0 && <span className="chip bg-rose-500/15 text-rose-600 dark:text-rose-400">{reviewStats(review).due} à réviser</span>}
                 </div>
               </div>
               <div className="mt-4"><Chart week={week} /></div>

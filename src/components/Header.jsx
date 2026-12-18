@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
-import { Moon, Sun, Menu, X, Sparkles } from 'lucide-react'
+import { Moon, Sun, Menu, X, Sparkles, Brain } from 'lucide-react'
+import { reviewStats } from '../lib/review.js'
 import { Logo, Button, Magnetic, spring } from './ui.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
 import { AccountButton } from './Account.jsx'
@@ -13,12 +14,26 @@ export const NAV = [
   { id: 'progression', label: 'Progression' },
 ]
 
+function ReviewBadge({ onGo }) {
+  const { review } = useApp()
+  const due = reviewStats(review).due
+  if (!due) return null
+  return (
+    <button type="button" onClick={() => { onGo(); window.dispatchEvent(new CustomEvent('lf:mode', { detail: 'review' })); scrollToId('labo') }}
+      aria-label={`${due} élément${due > 1 ? 's' : ''} à réviser aujourd’hui`} title="Révisions du jour"
+      className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-line/10 hover:bg-line/5">
+      <Brain size={19} />
+      <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[11px] font-bold text-white">{due > 99 ? '99+' : due}</span>
+    </button>
+  )
+}
+
 export function ThemeToggle() {
   const { theme, toggleTheme } = useApp()
   const dark = theme === 'dark'
   return (
     <button onClick={toggleTheme} aria-label={dark ? 'Passer en mode clair' : 'Passer en mode sombre'}
-      className="relative flex h-11 w-[76px] items-center rounded-full border border-line/10 bg-line/5 p-1">
+      className="relative flex h-11 w-11 items-center rounded-full border border-line/10 bg-line/5 p-1 min-[400px]:w-[76px]">
       <motion.span layout transition={spring}
         className={`flex h-9 w-9 items-center justify-center rounded-full shadow-lg ${dark ? 'ml-auto bg-indigo-500 text-white' : 'bg-amber-400 text-white'}`}>
         <AnimatePresence mode="wait" initial={false}>
@@ -68,6 +83,7 @@ export default function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <ReviewBadge onGo={() => setOpen(false)} />
           <ThemeToggle />
           <AccountButton className="hidden sm:flex" />
           <Magnetic className="hidden sm:inline-flex">
