@@ -6,6 +6,7 @@ import { useApp } from '../lib/store.jsx'
 import { LEVEL_IDS } from '../data/content.js'
 import { lastWeek, streakOf } from '../lib/days.js'
 import { reviewStats } from '../lib/review.js'
+import Reminder from './Reminder.jsx'
 
 const DAY = ['D', 'L', 'M', 'M', 'J', 'V', 'S'] // getDay() : 0 = dimanche
 
@@ -88,6 +89,8 @@ export default function Dashboard() {
             </button>
           </motion.div>
         )}
+
+        <Reminder />
 
         <motion.div variants={staggerParent} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} className="grid gap-4 lg:grid-cols-3">
           <motion.div variants={staggerChild}>

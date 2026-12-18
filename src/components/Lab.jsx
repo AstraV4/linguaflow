@@ -347,6 +347,12 @@ export default function Lab() {
   const [accent, setAccent] = useState('US')
   const supported = speechSupported()
   useEffect(() => {
+    // Lien du rappel quotidien : ?revision=1 ouvre directement l’onglet Révision.
+    if (new URLSearchParams(location.search).has('revision')) {
+      setMode('review')
+      history.replaceState(null, '', location.pathname + location.hash)
+      setTimeout(() => document.getElementById('labo')?.scrollIntoView(), 400)
+    }
     const f = (e) => setMode(e.detail)
     window.addEventListener('lf:mode', f); return () => window.removeEventListener('lf:mode', f)
   }, [])

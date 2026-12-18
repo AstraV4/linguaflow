@@ -10,6 +10,7 @@ import { promisify } from 'node:util'
 import pg from 'pg'
 import { cleanDays, mergeDays, cleanLessons, mergeLessons } from '../src/lib/days.js'
 import { cleanReview, mergeReview } from '../src/lib/review.js'
+import { initReminders, reminderApi } from './reminders.js'
 
 const scrypt = promisify(scryptCb)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist')
@@ -46,6 +47,7 @@ async function migrate() {
       updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
     );
   `)
+  await initReminders(pool)
   dbReady = true
 }
 
@@ -212,6 +214,11 @@ async function api(req, res, url) {
   if (!dbReady) return send(res, 503, { error: 'accounts_unavailable' })
   if (req.method !== 'GET' && !sameOrigin(req)) return send(res, 403, { error: 'forbidden' })
 
+  if (url.pathname.startsWith('/api/reminder')) {
+    await reminderApi(route, { req, res, user: await currentUser(req), readJson, send, limited })
+    return
+  }
+
   switch (route) {
     case 'POST /api/register': {
       if (limited(`reg:${clientIp(req)}`, 10, 60 * 60 * 1000)) return send(res, 429, { error: 'rate_limited' })
@@ -316,7 +323,7 @@ async function serveStatic(req, res, url) {
   res.writeHead(200, {
     'Content-Type': entry.type,
     'Content-Length': body.length,
-    'Cache-Control': isIndex ? 'no-cache' : rel.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
+    'Cache-Control': isIndex || rel === '/sw.js' ? 'no-cache' : rel.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
     Vary: 'Accept-Encoding',
     ...(gzip ? { 'Content-Encoding': 'gzip' } : {}),
   })
