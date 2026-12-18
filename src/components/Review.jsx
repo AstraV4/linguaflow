@@ -8,6 +8,9 @@ import { speak } from '../lib/speech.js'
 import { celebrate } from '../lib/fx.js'
 import { FLASHCARDS, QUIZ } from '../data/content.js'
 import { COURSE } from '../data/course.js'
+import { PRON_LESSONS } from '../data/pronunciation.js'
+import { DIALOGUES } from '../data/dialogues.js'
+import { pronQuestions, prepareQuestion } from './Pronunciation.jsx'
 import { slug, reviewStats, dueKeys, pendingKeys, MASTERED, INTERVALS } from '../lib/review.js'
 import { dayKey } from '../lib/days.js'
 import { floRight, floWrong } from '../lib/flo.js'
@@ -30,6 +33,18 @@ function resolve(key) {
     const q = (QUIZ[a] || []).find((x) => slug(x.q) === b)
     return q && { kind: 'mcq', source: `Quiz express ${a}`, q: q.q, o: q.options, a: q.answer, why: q.why, full: q.q.replace('___', q.options[q.answer]) }
   }
+  if (kind === 'P') {
+    const lesson = PRON_LESSONS.find((l) => l.id === a)
+    const item = lesson && pronQuestions(lesson)[+b]
+    if (!item) return null
+    const q = prepareQuestion(item)
+    return { kind: 'mcq', source: `Prononciation · ${lesson.title}`, ...q }
+  }
+  if (kind === 'D') {
+    const d = DIALOGUES.find((x) => x.id === a)
+    const q = d?.questions[+b]
+    return q && { kind: 'mcq', source: `Dialogue ${d.level} · ${d.title}`, q: q.q, o: q.o, a: q.a, why: q.why }
+  }
   if (kind === 'F') {
     const c = (FLASHCARDS[a] || []).find((x) => slug(x.en) === b)
     return c && { kind: 'card', source: `Flashcard ${a}`, ...c }
@@ -49,7 +64,13 @@ function Item({ item, accent, onAnswer }) {
       <p className="text-xs font-semibold uppercase tracking-wide text-muted">{item.source}</p>
       {item.kind === 'mcq' ? (
         <>
-          <p className="mt-2 font-display text-xl font-bold leading-snug sm:text-2xl">{item.q}</p>
+          <div className="mt-2 flex items-center gap-3">
+            {item.say && (
+              <button type="button" onClick={() => speak(item.say, { accent, rate: .85 })} aria-label="Écouter"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-indigo-500 text-white shadow-md"><Volume2 size={20} /></button>
+            )}
+            <p className="font-display text-xl font-bold leading-snug sm:text-2xl">{item.q}</p>
+          </div>
           <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
             {opts.map(({ v, i }) => {
               const st = picked == null ? 'idle' : i === item.a ? 'ok' : i === picked ? 'ko' : 'off'
@@ -118,7 +139,7 @@ export default function Review({ accent }) {
 
   const start = (practice) => {
     const ks = (practice ? pendingKeys(review) : dueKeys(review, today)).filter((k) => resolve(k)).slice(0, SESSION)
-    setSession({ keys: ks, i: 0, ok: 0, practice })
+    setSession({ keys: ks, items: ks.map(resolve), i: 0, ok: 0, practice })
   }
   const answer = (correct) => {
     const key = session.keys[session.i]
@@ -131,6 +152,7 @@ export default function Review({ accent }) {
 
   if (session && session.i < session.keys.length) {
     const key = session.keys[session.i]
+    const item = session.items[session.i]
     return (
       <div className="mx-auto max-w-3xl">
         <div className="mb-3 flex items-center justify-between text-sm text-muted">
@@ -138,7 +160,7 @@ export default function Review({ accent }) {
           <button type="button" onClick={() => setSession(null)} className="hover:text-fg">Arrêter</button>
         </div>
         <LiquidBar value={(session.i / session.keys.length) * 100} className="h-2.5" />
-        <div className="mt-5"><Item key={key + session.i} item={resolve(key)} accent={accent} onAnswer={answer} /></div>
+        <div className="mt-5"><Item key={key + session.i} item={item} accent={accent} onAnswer={answer} /></div>
       </div>
     )
   }

@@ -9,12 +9,15 @@ import Placement from './components/Placement.jsx'
 import { Lessons, FalseFriends, Faq } from './components/Lessons.jsx'
 import AccountModal from './components/Account.jsx'
 import AppShell from './components/AppShell.jsx'
+import Pronunciation from './components/Pronunciation.jsx'
+import Dialogues from './components/Dialogues.jsx'
+import { Celebrations } from './components/Badges.jsx'
 import { isAppMode } from './lib/flo.js'
 
 const APP = isAppMode()
 
 export default function App() {
-  if (APP) return <><AppShell /><Placement /><AccountModal /></>
+  if (APP) return <><AppShell /><Placement /><AccountModal /><Celebrations /></>
   return (
     <div className="noise relative">
       <Header />
@@ -22,7 +25,9 @@ export default function App() {
         <Hero />
         <Levels />
         <Lessons />
+        <Pronunciation />
         <Lab />
+        <Dialogues />
         <FalseFriends />
         <Method />
         <Dashboard />
@@ -31,6 +36,7 @@ export default function App() {
       <Footer />
       <Placement />
       <AccountModal />
+      <Celebrations />
     </div>
   )
 }

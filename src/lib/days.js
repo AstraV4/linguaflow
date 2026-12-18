@@ -41,3 +41,11 @@ export function cleanLessons(list) {
   return [...new Set(list.filter((x) => typeof x === 'string' && LESSON_ID.test(x)))].sort().slice(0, 300)
 }
 export const mergeLessons = (a, b) => cleanLessons([...cleanLessons(a), ...cleanLessons(b)])
+
+// Listes d'identifiants terminés (prononciation, dialogues, badges vus) : union entre appareils.
+const IDS = { pron: /^[a-z0-9-]{2,40}$/, dialogue: /^[a-z0-9-]{2,40}$/, badge: /^[a-z0-9-]{2,40}$/ }
+export function cleanIds(list, kind) {
+  if (!Array.isArray(list)) return []
+  return [...new Set(list.filter((x) => typeof x === 'string' && IDS[kind].test(x)))].sort().slice(0, 200)
+}
+export const mergeIds = (a, b, kind) => cleanIds([...cleanIds(a, kind), ...cleanIds(b, kind)], kind)

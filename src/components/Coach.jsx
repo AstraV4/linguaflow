@@ -51,7 +51,7 @@ function Bubble({ m, accent }) {
 }
 
 export default function Coach({ level, accent }) {
-  const { addXp } = useApp()
+  const { addXp, setLevel } = useApp()
   const [sample, setSample] = useState(undefined) // undefined = chargement, null = indisponible
   const [dict, setDict] = useState(null)
   const [scenario, setScenario] = useState(SCENARIOS[0])
@@ -80,6 +80,21 @@ export default function Coach({ level, accent }) {
   }, [])
 
   useEffect(() => { const el = scroller.current; el && el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }) }, [msgs, busy])
+
+  // « Rejouer avec Flo » depuis un dialogue : ouvre le scénario correspondant, au niveau du dialogue.
+  useEffect(() => {
+    const open = (rp) => {
+      const sc = rp && SCENARIOS.find((x) => x.id === rp.id)
+      if (!sc) return
+      window.__lfRoleplay = null
+      if (rp.level) setLevel(rp.level)
+      restart(sc)
+    }
+    open(window.__lfRoleplay)
+    const f = (e) => open(e.detail)
+    window.addEventListener('lf:roleplay', f)
+    return () => window.removeEventListener('lf:roleplay', f)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const restart = (sc = scenario) => {
     abortRef.current?.abort()
@@ -140,7 +155,7 @@ export default function Coach({ level, accent }) {
       <div>
         <p className="mb-2 text-sm font-semibold text-muted">Scénario</p>
         <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:grid lg:overflow-visible">
-          {SCENARIOS.map((s) => (
+          {[...SCENARIOS.filter((x) => !x.hidden), ...(scenario.hidden ? [scenario] : [])].map((s) => (
             <button key={s.id} onClick={() => restart(s)} aria-pressed={scenario.id === s.id}
               className={`relative min-w-[170px] rounded-2xl px-4 py-3 text-left transition-colors lg:min-w-0 ${scenario.id === s.id ? 'text-fg' : 'text-muted hover:text-fg'}`}>
               {scenario.id === s.id && <motion.span layoutId="scenario-pill" transition={spring} className="glass absolute inset-0 rounded-2xl !border-emerald-500/40" />}

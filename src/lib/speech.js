@@ -20,7 +20,7 @@ export function pickVoice(accent) {
   return prefer || exact[0] || voices.find((v) => norm(v).startsWith('en')) || null
 }
 
-export function speak(text, { accent = 'US', rate = 1, onStart, onEnd, onBoundary } = {}) {
+export function speak(text, { accent = 'US', rate = 1, pitch = 1, onStart, onEnd, onBoundary } = {}) {
   if (!speechSupported()) return false
   const s = window.speechSynthesis
   s.cancel()
@@ -29,6 +29,7 @@ export function speak(text, { accent = 'US', rate = 1, onStart, onEnd, onBoundar
   const v = pickVoice(accent)
   if (v) u.voice = v
   u.rate = rate
+  u.pitch = pitch
   u.onstart = () => onStart && onStart()
   u.onend = () => onEnd && onEnd()
   u.onerror = () => onEnd && onEnd()

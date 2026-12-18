@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
 import pg from 'pg'
-import { cleanDays, mergeDays, cleanLessons, mergeLessons } from '../src/lib/days.js'
+import { cleanDays, mergeDays, cleanLessons, mergeLessons, cleanIds, mergeIds } from '../src/lib/days.js'
 import { cleanReview, mergeReview } from '../src/lib/review.js'
 import { initReminders, reminderApi } from './reminders.js'
 
@@ -115,6 +115,9 @@ function cleanProgress(p) {
     days: cleanDays(p.days),
     lessonsDone: cleanLessons(p.lessonsDone),
     review: cleanReview(p.review),
+    pronDone: cleanIds(p.pronDone, 'pron'),
+    dialoguesDone: cleanIds(p.dialoguesDone, 'dialogue'),
+    badgesSeen: cleanIds(p.badgesSeen, 'badge'),
     theme: p.theme === 'light' ? 'light' : 'dark',
   }
 }
@@ -132,6 +135,9 @@ function mergeProgress(stored, incoming) {
     days: mergeDays(stored.days, incoming.days),
     lessonsDone: mergeLessons(stored.lessonsDone, incoming.lessonsDone),
     review: mergeReview(stored.review, incoming.review),
+    pronDone: mergeIds(stored.pronDone, incoming.pronDone, 'pron'),
+    dialoguesDone: mergeIds(stored.dialoguesDone, incoming.dialoguesDone, 'dialogue'),
+    badgesSeen: mergeIds(stored.badgesSeen, incoming.badgesSeen, 'badge'),
     theme: incoming.theme,
   }
 }

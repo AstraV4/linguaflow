@@ -7,6 +7,7 @@ import { LEVEL_IDS } from '../data/content.js'
 import { lastWeek, streakOf } from '../lib/days.js'
 import { reviewStats } from '../lib/review.js'
 import Reminder from './Reminder.jsx'
+import { PlayerCard, BadgeGrid } from './Badges.jsx'
 
 const DAY = ['D', 'L', 'M', 'M', 'J', 'V', 'S'] // getDay() : 0 = dimanche
 
@@ -57,21 +58,12 @@ export default function Dashboard({ app = false }) {
   const streakDays = streakOf(days)
   const weekXp = week.reduce((a, d) => a + d.xp, 0)
   const goal = 50
-  const badges = [
-    { icon: Footprints, name: 'Premiers pas', desc: 'Gagner vos premiers XP', ok: xp > 0, c: 'from-emerald-400 to-emerald-600' },
-    { icon: Compass, name: 'Boussole', desc: 'Passer le test de placement', ok: !!detected, c: 'from-indigo-400 to-indigo-600' },
-    { icon: Flame, name: 'En feu', desc: 'Série de 3 bonnes réponses', ok: bestStreak >= 3, c: 'from-amber-400 to-rose-500' },
-    { icon: Layers, name: 'Collectionneur', desc: 'Maîtriser 8 flashcards', ok: learned >= 8, c: 'from-cyan-400 to-cyan-600' },
-    { icon: Zap, name: 'Éclair', desc: 'Atteindre 100 XP', ok: xp >= 100, c: 'from-violet-400 to-indigo-600' },
-    { icon: Crown, name: 'Sommet', desc: 'Niveau C1 ou plus détecté', ok: detected && LEVEL_IDS.indexOf(detected) >= 4, c: 'from-amber-300 to-amber-500' },
-  ]
-  const unlocked = badges.filter((b) => b.ok).length
 
   return (
     <section id="progression" className="relative py-24 sm:py-32">
       <div className="wrap">
         <SectionHead icon={BarChart3} eyebrow="Progression" title={<>Votre progression, <span className="grad-text">visible chaque jour</span></>}
-          sub="XP, série quotidienne et badges : les compteurs ci-dessous réagissent réellement à ce que vous faites dans le labo et le test de placement." />
+          sub="XP, série quotidienne, niveau de joueur et badges : tout réagit réellement à ce que vous faites, et vous suit sur tous vos appareils avec un compte." />
 
         {!app && (account.status === 'guest' || account.status === 'user') && (
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
@@ -141,26 +133,10 @@ export default function Dashboard({ app = false }) {
             </div>
           </motion.div>
 
-          <motion.div variants={staggerChild} className="lg:col-span-3">
-            <div className="glass rounded-3xl p-6">
-              <div className="flex items-center justify-between">
-                <p className="flex items-center gap-2 font-display text-lg font-bold"><Award size={18} className="text-amber-400" />Badges</p>
-                <span className="text-sm text-muted">{unlocked} / {badges.length} débloqués</span>
-              </div>
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                {badges.map((b) => (
-                  <motion.div key={b.name} whileHover={{ y: -6, rotate: b.ok ? -2 : 0 }} className={`relative rounded-2xl border p-4 text-center transition-colors ${b.ok ? 'border-line/10 bg-line/[0.04]' : 'border-dashed border-line/15'}`}>
-                    <motion.div initial={false} animate={b.ok ? { scale: [0.6, 1.15, 1], rotate: [0, -10, 0] } : { scale: 1 }} transition={{ duration: .6 }}
-                      className={`mx-auto flex h-14 w-14 items-center justify-center rounded-2xl ${b.ok ? `bg-gradient-to-br ${b.c} text-white shadow-lg` : 'bg-line/5 text-muted'}`}>
-                      {b.ok ? <b.icon size={24} /> : <Lock size={20} />}
-                    </motion.div>
-                    <p className={`mt-3 text-sm font-bold ${b.ok ? '' : 'text-muted'}`}>{b.name}</p>
-                    <p className="mt-0.5 text-xs text-muted">{b.desc}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+          {!app && <motion.div variants={staggerChild} className="grid gap-4 lg:col-span-3 lg:grid-cols-[1fr_1.6fr]">
+            <PlayerCard />
+            <BadgeGrid />
+          </motion.div>}
         </motion.div>
       </div>
     </section>

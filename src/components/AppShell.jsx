@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Home, BookOpen, Dumbbell, Brain, User, Flame, Volume2, ArrowRight, Layers, ListChecks, Mic2, Bot, Compass, ChevronRight, Moon, Sun, UserCircle2, Target } from 'lucide-react'
+import { Home, BookOpen, Dumbbell, Brain, User, Flame, Volume2, ArrowRight, Layers, ListChecks, Mic2, Bot, Compass, ChevronRight, Moon, Sun, UserCircle2, Target, Headphones, MessagesSquare } from 'lucide-react'
 import Mascot from './Mascot.jsx'
 import { Logo, LiquidBar } from './ui.jsx'
 import Lab from './Lab.jsx'
@@ -8,6 +8,10 @@ import Review from './Review.jsx'
 import Dashboard from './Dashboard.jsx'
 import Reminder from './Reminder.jsx'
 import { Lessons, FalseFriends, Faq } from './Lessons.jsx'
+import Pronunciation from './Pronunciation.jsx'
+import Dialogues from './Dialogues.jsx'
+import { playerLevel } from '../lib/badges.js'
+import { PlayerCard, BadgeGrid } from './Badges.jsx'
 import { useApp } from '../lib/store.jsx'
 import { reviewStats } from '../lib/review.js'
 import { dayKey, lastWeek, streakOf } from '../lib/days.js'
@@ -24,7 +28,7 @@ const TABS = [
   { id: 'profile', label: 'Profil', icon: User },
 ]
 // Sections du site → onglet de l'application.
-const SECTION_TAB = { accueil: 'home', parcours: 'cours', cours: 'cours', 'faux-amis': 'cours', labo: 'train', methode: 'home', progression: 'profile', rappel: 'profile', faq: 'profile' }
+const SECTION_TAB = { accueil: 'home', parcours: 'cours', cours: 'cours', 'faux-amis': 'cours', prononciation: 'cours', dialogues: 'cours', labo: 'train', methode: 'home', progression: 'profile', rappel: 'profile', faq: 'profile' }
 
 function useStats() {
   const { days, review, xp, level, lessonsDone } = useApp()
@@ -121,7 +125,8 @@ function greeting() {
 }
 function HomeScreen({ go }) {
   const { level, setLevel, detected, openPlacement } = useApp()
-  const { today, streak, due, week, lessonsDone } = useStats()
+  const { today, streak, due, week, lessonsDone, xp } = useStats()
+  const player = playerLevel(xp)
   const L = LEVELS.find((l) => l.id === level)
   const next = (COURSE[level] || []).find((x) => !lessonsDone.includes(x.id))
   const doneHere = (COURSE[level] || []).filter((x) => lessonsDone.includes(x.id)).length
@@ -213,6 +218,27 @@ function HomeScreen({ go }) {
         </div>
       )}
 
+      {/* Niveau de joueur */}
+      <button type="button" onClick={() => go('profile')} className="glass flex items-center gap-3 rounded-3xl p-4 text-left">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 text-2xl" aria-hidden>{player.icon}</span>
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center justify-between gap-2"><span className="font-display font-extrabold">Niveau {player.n} · {player.title}</span><span className="text-xs font-semibold tabular-nums text-muted">{player.into}/{player.need} XP</span></span>
+          <LiquidBar value={player.pct * 100} className="mt-1.5 h-2" />
+        </span>
+        <ChevronRight size={20} className="shrink-0 text-muted" />
+      </button>
+
+      {/* Prononciation et dialogues */}
+      <div className="grid grid-cols-2 gap-3">
+        {[['prononciation', 'Prononciation', 'Les sons difficiles', Headphones, 'from-violet-500 to-indigo-500'], ['dialogues', 'Dialogues', 'Scènes de la vraie vie', MessagesSquare, 'from-emerald-500 to-cyan-500']].map(([sub, label, hint, Icon, c]) => (
+          <button key={sub} type="button" onClick={() => { go('cours'); setTimeout(() => window.dispatchEvent(new CustomEvent('lf:cours-sub', { detail: sub })), 30) }}
+            className={`flex flex-col items-start gap-2 rounded-3xl bg-gradient-to-br ${c} p-4 text-left text-white shadow-lg`}>
+            <Icon size={22} />
+            <span><span className="block font-display font-extrabold leading-tight">{label}</span><span className="block text-xs text-white/85">{hint}</span></span>
+          </button>
+        ))}
+      </div>
+
       {/* Exercices rapides */}
       <div className="grid grid-cols-2 gap-3">
         {[['cards', 'Flashcards', Layers, 'from-indigo-500 to-violet-500'], ['quiz', 'Quiz express', ListChecks, 'from-cyan-500 to-sky-500'], ['voice', 'Prononciation', Mic2, 'from-emerald-500 to-teal-500'], ['chat', 'Parler avec Flo', Bot, 'from-amber-400 to-rose-500']].map(([m, label, Icon, c]) => (
@@ -227,15 +253,38 @@ function HomeScreen({ go }) {
 }
 
 /* ---------- Autres écrans ---------- */
+const COURS_TABS = [['cours', 'Leçons'], ['prononciation', 'Prononciation'], ['dialogues', 'Dialogues'], ['faux-amis', 'Faux amis']]
 function CoursScreen() {
-  const { level, lessonsDone } = useApp()
+  const { level, lessonsDone, pronDone, dialoguesDone } = useApp()
+  const [sub, setSub] = useState(() => { try { return sessionStorage.getItem('lf:cours-sub') || 'cours' } catch { return 'cours' } })
+  useEffect(() => {
+    const f = (e) => setSub(e.detail)
+    window.addEventListener('lf:cours-sub', f); return () => window.removeEventListener('lf:cours-sub', f)
+  }, [])
+  useEffect(() => { try { sessionStorage.setItem('lf:cours-sub', sub) } catch {} }, [sub])
   const all = COURSE[level] || []
   const d = all.filter((x) => lessonsDone.includes(x.id)).length
+  const hello = {
+    cours: ['think', `Niveau ${level} : ${d} / ${all.length} leçons`, d === all.length ? 'Bravo, tout est validé ! Choisis un autre niveau.' : 'Ouvre une leçon, écoute les exemples, puis valide-la avec le quiz.'],
+    prononciation: ['listen', `${pronDone.length} / 10 sons maîtrisés`, 'Écoute, reconnais, puis parle : je t’écoute grâce à la reconnaissance vocale.'],
+    dialogues: ['wave', `${dialoguesDone.length} / 12 dialogues compris`, 'Écoute une scène de la vraie vie, puis rejoue-la avec moi.'],
+    'faux-amis': ['think', 'Attention aux faux amis !', 'Ces mots ressemblent au français mais ne veulent pas dire la même chose.'],
+  }[sub]
   return (
     <>
-      <FloHello mood="think" title={`Niveau ${level} : ${d} / ${all.length} leçons`} text={d === all.length ? 'Bravo, tout est validé ! Choisis un autre niveau.' : 'Ouvre une leçon, écoute les exemples, puis valide-la avec le quiz.'} />
-      <Lessons />
-      <FalseFriends />
+      <FloHello mood={hello[0]} title={hello[1]} text={hello[2]} />
+      <div className="no-scrollbar -mx-4 mb-1 overflow-x-auto px-4 pt-1">
+        <div role="tablist" aria-label="Rubriques du cours" className="flex w-max gap-1.5">
+          {COURS_TABS.map(([id, label]) => (
+            <button key={id} role="tab" type="button" aria-selected={sub === id} onClick={() => { setSub(id); window.scrollTo(0, 0) }}
+              className={`min-h-[42px] rounded-full px-4 text-sm font-semibold transition-colors ${sub === id ? 'bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow' : 'border border-line/10 text-muted'}`}>{label}</button>
+          ))}
+        </div>
+      </div>
+      <div hidden={sub !== 'cours'}><Lessons /></div>
+      <div hidden={sub !== 'prononciation'}><Pronunciation app /></div>
+      <div hidden={sub !== 'dialogues'}><Dialogues app /></div>
+      <div hidden={sub !== 'faux-amis'}><FalseFriends /></div>
     </>
   )
 }
@@ -274,6 +323,7 @@ function ProfileScreen() {
         <Row icon={theme === 'dark' ? Moon : Sun} label="Thème" value={theme === 'dark' ? 'Sombre' : 'Clair'} onClick={toggleTheme} />
         <Row icon={Compass} label="Test de niveau" value={detected ? `Niveau ${detected}` : 'À faire'} onClick={openPlacement} />
       </div>
+      <div className="mb-4 grid gap-4"><PlayerCard /><BadgeGrid /></div>
       <Reminder />
       <Dashboard app />
       <Faq />
@@ -334,10 +384,11 @@ export default function AppShell() {
     const goto = (e) => {
       const id = e.detail
       const t = SECTION_TAB[id] || 'home'
+      if (t === 'cours') window.dispatchEvent(new CustomEvent('lf:cours-sub', { detail: id === 'parcours' ? 'cours' : id }))
       setVisited((v) => (v.has(t) ? v : new Set(v).add(t)))
       setTab(t)
       setTimeout(() => {
-        if (id === 'labo' || id === 'accueil' || id === 'cours' || id === 'progression') return window.scrollTo(0, 0)
+        if (['labo', 'accueil', 'cours', 'progression', 'prononciation', 'dialogues', 'faux-amis', 'parcours'].includes(id)) return window.scrollTo(0, 0)
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }, 120)
     }

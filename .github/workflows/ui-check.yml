@@ -1,4 +1,4 @@
-name: Contrôle de l'affichage
+name: Tests et contrôle de l'affichage
 
 # À chaque modification : construit le site, le lance, puis vérifie sur 7 largeurs d'écran
 # (site + 5 onglets du mode application) que rien n'est coupé, rogné ou ne déborde.
@@ -21,6 +21,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Tests de logique
+        run: npm test
       - run: npm run build
       - name: Installer Chromium pour les tests
         run: |
@@ -30,5 +32,7 @@ jobs:
         run: |
           PORT=8099 node server/index.js > server.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:8099/api/health && break; sleep 1; done
+      - name: Tests de bout en bout
+        run: npm run test:e2e
       - name: Contrôler l'affichage
         run: npm run check:ui

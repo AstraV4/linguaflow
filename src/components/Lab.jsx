@@ -344,7 +344,7 @@ function Voice({ accent }) {
 export default function Lab({ app = false }) {
   const { level, setLevel, review } = useApp()
   const dueCount = reviewStats(review).due
-  const [mode, setMode] = useState('cards')
+  const [mode, setMode] = useState(() => (typeof window !== 'undefined' && window.__lfRoleplay ? 'chat' : 'cards'))
   const [accent, setAccent] = useState('US')
   const supported = speechSupported()
   useEffect(() => {

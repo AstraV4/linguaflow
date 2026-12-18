@@ -14,9 +14,11 @@ export const keys = {
   lesson: (lessonId, i) => `L:${lessonId}:${i}`,
   card: (level, en) => `F:${level}:${slug(en)}`,
   quiz: (level, q) => `Q:${level}:${slug(q)}`,
+  pron: (lessonId, i) => `P:${lessonId}:${i}`,
+  dialogue: (dialogueId, i) => `D:${dialogueId}:${i}`,
 }
 
-const KEY = /^[LFQ]:[A-Za-z0-9:-]{3,100}$/
+const KEY = /^[LFQPD]:[A-Za-z0-9:-]{3,100}$/
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 export const addDays = (n, from = new Date()) => dayKey(new Date(from.getFullYear(), from.getMonth(), from.getDate() + n))
 const now = () => Math.floor(Date.now() / 1000)

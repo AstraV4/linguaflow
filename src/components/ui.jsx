@@ -84,9 +84,11 @@ export function Counter({ to, suffix = '', className = '', duration = 1.6 }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-40px' })
   const [v, setV] = useState(0)
+  const cur = useRef(0)
   useEffect(() => {
     if (!inView) return
-    const c = animate(0, to, { duration, ease: [.16, 1, .3, 1], onUpdate: (n) => setV(Math.round(n)) })
+    // Repart de la valeur affichée : un compteur mis à jour ne retombe pas à zéro.
+    const c = animate(cur.current, to, { duration, ease: [.16, 1, .3, 1], onUpdate: (n) => { cur.current = n; setV(Math.round(n)) } })
     return () => c.stop()
   }, [inView, to, duration])
   return <span ref={ref} className={`tabular-nums ${className}`}>{v.toLocaleString('fr-FR')}{suffix}</span>

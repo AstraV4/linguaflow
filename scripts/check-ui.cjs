@@ -18,6 +18,27 @@ const SEED = {
   review: { 'F:A1:kitchen': [0, '2000-01-01', 1], 'Q:A1:i-coffee-every-morning': [0, '2000-01-01', 2], 'L:A1-la-famille:1': [1, '2999-01-01', 3] },
 }
 
+// Ouvre une leçon de prononciation (3 étapes) puis un dialogue, et contrôle chaque vue.
+async function details(p, where, scope, beforeDialogue) {
+  const pron = scope.locator('#prononciation')
+  await pron.scrollIntoViewIfNeeded()
+  await pron.locator('button.glass').first().click(); await p.waitForTimeout(500)
+  for (const step of ['Écouter', 'Reconnaître', 'Parler']) {
+    await pron.getByRole('tab', { name: step }).click(); await p.waitForTimeout(350)
+    add2(where + ` · prononciation ${step}`, await p.evaluate(audit))
+  }
+  await pron.getByRole('button', { name: /Toutes les leçons/ }).click(); await p.waitForTimeout(300)
+  if (beforeDialogue) await beforeDialogue()
+  const dlg = scope.locator('#dialogues')
+  await dlg.scrollIntoViewIfNeeded()
+  await dlg.locator('button.glass').first().click(); await p.waitForTimeout(500)
+  await dlg.getByRole('button', { name: 'Traduction' }).click(); await p.waitForTimeout(200)
+  for (let y = 0; y < 4000; y += 600) { await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(40) }
+  add2(where + ' · dialogue ouvert', await p.evaluate(audit))
+  await dlg.getByRole('button', { name: /Tous les dialogues/ }).click(); await p.waitForTimeout(300)
+}
+let add2 = () => {}
+
 // S'exécute dans la page : renvoie la liste des problèmes visibles à l'écran.
 function audit() {
   const W = document.documentElement.clientWidth
@@ -89,6 +110,7 @@ function audit() {
   const b = await chromium.launch()
   const report = {}
   const add = (where, list) => { if (list.length) report[where] = list }
+  add2 = add
   for (const w of WIDTHS) {
     const ctx = await b.newContext({ viewport: { width: w, height: w < 768 ? 800 : 900 }, isMobile: w < 768, hasTouch: w < 768, reducedMotion: 'reduce' })
     await ctx.addInitScript((seed) => { if (!localStorage.getItem('linguaflow:v1')) localStorage.setItem('linguaflow:v1', JSON.stringify(seed)) }, SEED)
@@ -106,6 +128,7 @@ function audit() {
       await p.waitForTimeout(450)
       add(`site ${w}px · labo ${mode}`, await p.evaluate(audit))
     }
+    await details(p, `site ${w}px`, p.locator('body'))
 
     // Mode application : chaque onglet, et chaque exercice de l'onglet S'entraîner.
     await p.goto(BASE + '?app=1', { waitUntil: 'networkidle' })
@@ -116,6 +139,15 @@ function audit() {
       for (let y = 0; y < 6000; y += 600) { await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(40) }
       await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(150)
       add(`app ${w}px · ${t}`, await p.evaluate(audit))
+      if (t === 'Cours') {
+        const view = p.locator('[role=region]:not([hidden])')
+        for (const sub of ['Prononciation', 'Dialogues', 'Faux amis', 'Leçons']) {
+          await view.getByRole('tab', { name: sub, exact: true }).click(); await p.waitForTimeout(350)
+          add(`app ${w}px · Cours › ${sub}`, await p.evaluate(audit))
+        }
+        await view.getByRole('tab', { name: 'Prononciation', exact: true }).click(); await p.waitForTimeout(300)
+        await details(p, `app ${w}px`, view, async () => { await view.getByRole('tab', { name: 'Dialogues', exact: true }).click(); await p.waitForTimeout(300) })
+      }
       if (t === 'S’entraîner') {
         for (const mode of LAB_MODES.slice(0, 4)) {
           await p.evaluate((m) => window.dispatchEvent(new CustomEvent('lf:mode', { detail: m })), mode)
