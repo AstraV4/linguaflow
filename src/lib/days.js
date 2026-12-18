@@ -33,3 +33,11 @@ export function streakOf(days, now = new Date()) {
   while (days?.[dayKey(d)]) { n++; d.setDate(d.getDate() - 1) }
   return n
 }
+
+// Leçons terminées : identifiants « A1-titre-de-la-lecon », union entre appareils.
+const LESSON_ID = /^[ABC][12]-[a-z0-9-]{1,60}$/
+export function cleanLessons(list) {
+  if (!Array.isArray(list)) return []
+  return [...new Set(list.filter((x) => typeof x === 'string' && LESSON_ID.test(x)))].sort().slice(0, 300)
+}
+export const mergeLessons = (a, b) => cleanLessons([...cleanLessons(a), ...cleanLessons(b)])

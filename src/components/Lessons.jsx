@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
-import { BookOpenCheck, Volume2, X, Check, ArrowRight, Shuffle, ChevronDown } from 'lucide-react'
-import { SectionHead, Button } from './ui.jsx'
+import { BookOpenCheck, Volume2, X, Check, ArrowRight, Shuffle, ChevronDown, ListChecks, RotateCcw } from 'lucide-react'
+import { SectionHead, Button, LiquidBar } from './ui.jsx'
 import Mascot from './Mascot.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
 import { LEVELS } from '../data/content.js'
-import { LESSONS, FALSE_FRIENDS, FAQ } from '../data/lessons.js'
+import { FALSE_FRIENDS, FAQ } from '../data/lessons.js'
+import { COURSE, COURSE_COUNT, LESSON_TYPES } from '../data/course.js'
 import { speak } from '../lib/speech.js'
 
 function Say({ text, label }) {
@@ -17,66 +18,188 @@ function Say({ text, label }) {
   )
 }
 
-/* ---------- Mini-leçons de grammaire ---------- */
+/* ---------- Cours : 8 leçons par niveau, avec mini-quiz ---------- */
+const shuffleOpts = (arr) => {
+  const a = arr.map((v, i) => [Math.random(), v, i]).sort((x, y) => x[0] - y[0])
+  return a.map(([, v, i]) => ({ v, i }))
+}
+
+function LessonQuiz({ lesson, done, onDone }) {
+  const { addXp } = useApp()
+  const [round, setRound] = useState(0)
+  const [picked, setPicked] = useState({})
+  // Ordre des réponses mélangé à chaque tentative, pour qu'on ne retienne pas la position.
+  const qs = useMemo(() => lesson.quiz.map((q) => ({ ...q, opts: shuffleOpts(q.o) })), [lesson, round]) // eslint-disable-line react-hooks/exhaustive-deps
+  const answered = Object.keys(picked).length
+  const score = qs.filter((q, i) => picked[i] === q.a).length
+  const finished = answered === qs.length
+  const passed = finished && score >= Math.ceil(qs.length * 2 / 3)
+
+  const pick = (qi, oi) => {
+    if (picked[qi] !== undefined) return
+    const next = { ...picked, [qi]: oi }
+    setPicked(next)
+    if (oi === qs[qi].a) addXp(5)
+    if (Object.keys(next).length === qs.length) {
+      const sc = qs.filter((q, i) => next[i] === q.a).length
+      if (sc >= Math.ceil(qs.length * 2 / 3) && !done) { addXp(10); onDone() }
+    }
+  }
+
+  return (
+    <div className="mt-5 rounded-2xl border border-line/10 bg-line/[0.03] p-4 sm:p-5">
+      <p className="flex items-center gap-2 font-display font-bold"><ListChecks size={17} className="text-indigo-500" />Vérifiez que vous avez compris</p>
+      <ol className="mt-3 grid gap-4">
+        {qs.map((q, qi) => {
+          const p = picked[qi]
+          return (
+            <li key={`${round}-${qi}`}>
+              <p className="text-[15px] font-medium">{qi + 1}. {q.q}</p>
+              <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                {q.opts.map(({ v, i }) => {
+                  const state = p === undefined ? 'idle' : i === q.a ? 'ok' : i === p ? 'ko' : 'off'
+                  return (
+                    <button key={i} type="button" disabled={p !== undefined} onClick={() => pick(qi, i)}
+                      className={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm transition-colors ${
+                        state === 'idle' ? 'border-line/10 hover:border-indigo-500/60 hover:bg-indigo-500/10'
+                        : state === 'ok' ? 'border-emerald-500/60 bg-emerald-500/15 font-semibold'
+                        : state === 'ko' ? 'border-rose-500/60 bg-rose-500/15'
+                        : 'border-line/10 opacity-50'}`}>
+                      {state === 'ok' && <Check size={15} className="shrink-0 text-emerald-500" />}
+                      {state === 'ko' && <X size={15} className="shrink-0 text-rose-500" />}
+                      <span>{v}</span>
+                    </button>
+                  )
+                })}
+              </div>
+              {p !== undefined && (
+                <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-2 text-sm text-muted">
+                  <span className={p === q.a ? 'font-semibold text-emerald-600 dark:text-emerald-400' : 'font-semibold text-rose-600 dark:text-rose-400'}>{p === q.a ? 'Bonne réponse. ' : 'Pas tout à fait. '}</span>{q.why}
+                </motion.p>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+      {finished && (
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+          className={`mt-4 flex flex-wrap items-center gap-3 rounded-xl p-3 ${passed ? 'bg-emerald-500/10' : 'bg-amber-500/10'}`}>
+          <Mascot mood={passed ? 'cheer' : 'think'} className="h-14 w-12 shrink-0" title="Flo" />
+          <p className="flex-1 text-sm"><b>{score} / {qs.length}</b> — {passed ? (done ? 'Leçon terminée. Bravo !' : 'Bravo !') : 'Relisez la règle et les exemples, puis retentez votre chance.'}</p>
+          <button type="button" onClick={() => { setPicked({}); setRound((r) => r + 1) }}
+            className="chip min-h-[40px] w-full justify-center bg-line/5 !px-3 font-semibold hover:bg-line/10 sm:w-auto"><RotateCcw size={14} />Recommencer</button>
+        </motion.div>
+      )}
+    </div>
+  )
+}
+
+function LessonCard({ x, n, color, open, onToggle, done, onDone }) {
+  const T = LESSON_TYPES[x.type]
+  return (
+    <article className={`glass overflow-hidden rounded-3xl transition-shadow ${open ? 'ring-1 ring-indigo-500/40' : ''}`}>
+      <button type="button" onClick={onToggle} aria-expanded={open}
+        className="flex w-full items-center gap-3 p-4 text-left sm:gap-4 sm:p-5">
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold text-white ${done ? 'bg-emerald-500' : ''}`}
+          style={done ? undefined : { background: `linear-gradient(135deg, ${color}, #6366F1)` }}>
+          {done ? <Check size={18} /> : n}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className={`chip !px-2 !py-0.5 text-[11px] ${T.cls}`}>{T.label}</span>
+          <span className="mt-1 block font-display text-[17px] font-extrabold leading-tight sm:text-lg">{x.title}</span>
+        </span>
+        <ChevronDown size={20} className={`shrink-0 text-muted transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .25 }} className="px-4 pb-5 sm:px-6">
+          <p className="text-[15px] leading-relaxed text-muted">{x.rule}</p>
+          <ul className="mt-4 grid gap-2 md:grid-cols-2">
+            {x.examples.map(([en, fr]) => (
+              <li key={en} className="flex items-start gap-3 rounded-2xl bg-line/[0.04] p-3">
+                <Say text={en.replace(/[“”]/g, '')} label={`Écouter « ${en} »`} />
+                <div><p className="font-medium">{en}</p><p className="text-sm text-muted">{fr}</p></div>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 grid gap-1.5 rounded-2xl border border-line/10 p-3 text-sm">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">L’erreur typique</p>
+            <p className="flex items-start gap-2"><X size={16} className="mt-0.5 shrink-0 text-rose-500" /><span className="text-muted line-through decoration-rose-500/60">{x.mistake[0]}</span></p>
+            <p className="flex items-start gap-2"><Check size={16} className="mt-0.5 shrink-0 text-emerald-500" /><span className="font-medium">{x.mistake[1]}</span></p>
+          </div>
+          {x.quiz.length > 0 && <LessonQuiz lesson={x} done={done} onDone={onDone} />}
+        </motion.div>
+      )}
+    </article>
+  )
+}
+
 export function Lessons() {
-  const { level, setLevel } = useApp()
+  const { level, setLevel, lessonsDone, completeLesson } = useApp()
+  const [type, setType] = useState('all')
+  const [open, setOpen] = useState(null)
   const L = LEVELS.find((l) => l.id === level)
-  const lessons = LESSONS[level] || []
+  const all = COURSE[level] || []
+  const list = type === 'all' ? all : all.filter((x) => x.type === type)
+  const doneHere = all.filter((x) => lessonsDone.includes(x.id)).length
   const train = () => { window.dispatchEvent(new CustomEvent('lf:mode', { detail: 'quiz' })); scrollToId('labo') }
+  const toggle = (id) => setOpen((o) => (o === id ? null : id))
 
   return (
     <section id="cours" className="relative py-24 sm:py-32">
       <div className="wrap">
-        <SectionHead icon={BookOpenCheck} eyebrow="Cours" title={<>L’essentiel de la grammaire, <span className="grad-text">niveau par niveau</span></>}
-          sub="Pour chaque niveau, les points qui comptent vraiment : la règle en français, des exemples à écouter et l’erreur que font presque tous les francophones." />
+        <SectionHead icon={BookOpenCheck} eyebrow="Cours" title={<>{COURSE_COUNT} leçons, <span className="grad-text">du A1 au C2</span></>}
+          sub="Grammaire, vocabulaire et expressions : la règle expliquée en français, des exemples à écouter, l’erreur typique des francophones et un mini-quiz pour vérifier." />
 
-        <div className="no-scrollbar -mx-4 mb-8 overflow-x-auto px-4">
+        <div className="no-scrollbar -mx-4 mb-6 overflow-x-auto px-4">
           <div role="tablist" aria-label="Niveau des leçons" className="mx-auto flex w-max gap-1.5">
-            {LEVELS.map((l) => (
-              <button key={l.id} role="tab" aria-selected={l.id === level} onClick={() => setLevel(l.id)}
-                className={`min-h-[44px] rounded-xl px-4 font-display text-base font-extrabold transition-colors ${l.id === level ? 'text-white shadow-lg' : 'border border-line/10 text-muted hover:text-fg'}`}
-                style={l.id === level ? { background: `linear-gradient(135deg, ${l.color}, #6366F1)` } : undefined}>
-                {l.id}
-              </button>
-            ))}
+            {LEVELS.map((l) => {
+              const d = (COURSE[l.id] || []).filter((x) => lessonsDone.includes(x.id)).length
+              return (
+                <button key={l.id} role="tab" aria-selected={l.id === level} onClick={() => { setLevel(l.id); setOpen(null) }}
+                  className={`relative min-h-[44px] rounded-xl px-4 font-display text-base font-extrabold transition-colors ${l.id === level ? 'text-white shadow-lg' : 'border border-line/10 text-muted hover:text-fg'}`}
+                  style={l.id === level ? { background: `linear-gradient(135deg, ${l.color}, #6366F1)` } : undefined}>
+                  {l.id}
+                  {d > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-500 px-1 text-[10px] text-white">{d}</span>}
+                </button>
+              )
+            })}
           </div>
         </div>
 
         <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
-          <aside className="glass flex flex-row items-center gap-4 rounded-3xl p-5 lg:flex-col lg:items-start lg:self-start">
-            <Mascot mood="think" className="h-28 w-24 shrink-0 lg:h-40 lg:w-36" title="Flo réfléchit" />
-            <div>
+          <aside className="glass flex flex-row items-center gap-4 rounded-3xl p-5 lg:sticky lg:top-28 lg:flex-col lg:items-start lg:self-start">
+            <Mascot mood={doneHere === all.length && all.length ? 'cheer' : 'think'} className="h-28 w-24 shrink-0 lg:h-40 lg:w-36" title="Flo" />
+            <div className="min-w-0 flex-1 lg:w-full">
               <p className="font-display text-lg font-extrabold">{L.id} · {L.name}</p>
-              <p className="mt-1 text-sm text-muted">Lisez la règle, écoutez les exemples à voix haute, puis vérifiez que vous ne faites pas l’erreur signalée.</p>
-              <Button onClick={train} className="mt-4 !px-4 !py-2.5 text-sm">S’entraîner au quiz {L.id} <ArrowRight size={15} /></Button>
+              <div className="mt-2 flex items-center justify-between text-sm"><span className="text-muted">Leçons terminées</span><span className="font-semibold tabular-nums">{doneHere} / {all.length}</span></div>
+              <LiquidBar value={all.length ? (doneHere / all.length) * 100 : 0} className="mt-1.5 h-2.5" />
+              <p className="mt-3 hidden text-sm text-muted lg:block">Une leçon est validée avec au moins 2 bonnes réponses sur 3 au quiz (+5 XP par bonne réponse, +10 XP à la validation).</p>
+              <Button onClick={train} variant="ghost" className="mt-4 !px-4 !py-2.5 text-sm">Quiz express {L.id} <ArrowRight size={15} /></Button>
             </div>
           </aside>
 
-          <div key={level} className="grid gap-4 md:grid-cols-2">
-            {lessons.map((x, i) => (
-              <motion.article key={x.title} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * .06, duration: .4 }}
-                className="glass flex flex-col rounded-3xl p-5 sm:p-6">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold text-white" style={{ background: `linear-gradient(135deg, ${L.color}, #6366F1)` }}>{i + 1}</span>
-                  <h3 className="font-display text-lg font-extrabold leading-tight">{x.title}</h3>
-                </div>
-                <p className="mt-3 text-[15px] leading-relaxed text-muted">{x.rule}</p>
-                <ul className="mt-4 grid gap-2">
-                  {x.examples.map(([en, fr]) => (
-                    <li key={en} className="flex items-start gap-3 rounded-2xl bg-line/[0.04] p-3">
-                      <Say text={en} />
-                      <div><p className="font-medium">{en}</p><p className="text-sm text-muted">{fr}</p></div>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-auto pt-4">
-                  <div className="grid gap-1.5 rounded-2xl border border-line/10 p-3 text-sm">
-                    <p className="flex items-start gap-2"><X size={16} className="mt-0.5 shrink-0 text-rose-500" /><span className="text-muted line-through decoration-rose-500/60">{x.mistake[0]}</span></p>
-                    <p className="flex items-start gap-2"><Check size={16} className="mt-0.5 shrink-0 text-emerald-500" /><span className="font-medium">{x.mistake[1]}</span></p>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
+          <div>
+            <div className="no-scrollbar -mx-4 mb-3 overflow-x-auto px-4 lg:mx-0 lg:px-0">
+              <div className="flex w-max gap-2" role="group" aria-label="Filtrer par type de leçon">
+                {[['all', 'Toutes'], ...Object.entries(LESSON_TYPES).map(([k, v]) => [k, v.label])].map(([k, label]) => {
+                  const count = k === 'all' ? all.length : all.filter((x) => x.type === k).length
+                  return (
+                    <button key={k} type="button" aria-pressed={type === k} onClick={() => setType(k)}
+                      className={`chip min-h-[40px] !px-3.5 text-sm transition-colors ${type === k ? 'bg-indigo-500 text-white' : 'border border-line/10 text-muted hover:text-fg'}`}>
+                      {label} <span className="opacity-70">{count}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+            <div key={level + type} className="grid gap-3">
+              {list.map((x) => (
+                <motion.div key={x.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .3, delay: Math.min(all.indexOf(x), 8) * .03 }}>
+                  <LessonCard x={x} n={all.indexOf(x) + 1} color={L.color} open={open === x.id} onToggle={() => toggle(x.id)}
+                    done={lessonsDone.includes(x.id)} onDone={() => completeLesson(x.id)} />
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
 import pg from 'pg'
-import { cleanDays, mergeDays } from '../src/lib/days.js'
+import { cleanDays, mergeDays, cleanLessons, mergeLessons } from '../src/lib/days.js'
 
 const scrypt = promisify(scryptCb)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist')
@@ -110,6 +110,7 @@ function cleanProgress(p) {
     learned: int(p.learned, 1_000_000),
     bestStreak: int(p.bestStreak, 100_000),
     days: cleanDays(p.days),
+    lessonsDone: cleanLessons(p.lessonsDone),
     theme: p.theme === 'light' ? 'light' : 'dark',
   }
 }
@@ -125,6 +126,7 @@ function mergeProgress(stored, incoming) {
     learned: Math.max(stored.learned, incoming.learned),
     bestStreak: Math.max(stored.bestStreak, incoming.bestStreak),
     days: mergeDays(stored.days, incoming.days),
+    lessonsDone: mergeLessons(stored.lessonsDone, incoming.lessonsDone),
     theme: incoming.theme,
   }
 }

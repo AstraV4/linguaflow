@@ -49,7 +49,7 @@ function Chart({ week }) {
 }
 
 export default function Dashboard() {
-  const { xp, days, learned, bestStreak, detected, account, openAccount } = useApp()
+  const { xp, days, lessonsDone, learned, bestStreak, detected, account, openAccount } = useApp()
   const week = lastWeek(days)
   const today = week[6].xp
   const streakDays = streakOf(days)
@@ -126,9 +126,10 @@ export default function Dashboard() {
                   <p className="flex items-center gap-2 text-sm text-muted"><TrendingUp size={15} className="text-emerald-500" />XP des 7 derniers jours</p>
                   <p className="mt-1 font-display text-4xl font-extrabold"><Counter to={weekXp} /> <span className="text-lg text-muted">XP</span></p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <span className="chip bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">Niveau {detected || '—'}</span>
                   <span className="chip bg-emerald-500/15 text-emerald-500">{learned} mots maîtrisés</span>
+                  <span className="chip bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">{lessonsDone.length} leçon{lessonsDone.length > 1 ? 's' : ''} terminée{lessonsDone.length > 1 ? 's' : ''}</span>
                 </div>
               </div>
               <div className="mt-4"><Chart week={week} /></div>
