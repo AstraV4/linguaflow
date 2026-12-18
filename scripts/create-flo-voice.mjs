@@ -38,9 +38,10 @@ if (SAMPLE.length < 100 || SAMPLE.length > 1000) fail('Texte d’essai hors limi
 
 // 1. Voix déjà créée ? On la réutilise : jamais de doublon.
 const { voices = [] } = await call('/v1/voices')
-let voice = voices.find((v) => v.name === NAME)
+// Voix créée par l'API (« Flo (LinguaFlow) ») ou à la main sur le site ElevenLabs (« Flo »).
+let voice = voices.find((v) => v.name === NAME) || voices.find((v) => /^flo$/i.test((v.name || '').trim()))
 if (voice) {
-  console.log(`Voix « ${NAME} » déjà présente : réutilisée.`)
+  console.log(`Voix « ${voice.name} » trouvée sur le compte : utilisée.`)
 } else {
   // 2. Conception de la voix à partir de la description.
   console.log('Conception de la voix de Flo…')
