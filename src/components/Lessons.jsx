@@ -5,6 +5,8 @@ import { SectionHead, Button, LiquidBar } from './ui.jsx'
 import Mascot from './Mascot.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
 import { LESSON_TYPES } from '../data/course.js'
+import Path from './Path.jsx'
+import { hasPath } from '../lib/path.js'
 import { useContent } from '../lib/useContent.js'
 import { speak } from '../lib/speech.js'
 import { keys as reviewKeys } from '../lib/review.js'
@@ -135,8 +137,11 @@ function LessonCard({ x, n, color, open, onToggle, done, onDone }) {
   )
 }
 
-export function Lessons() {
-  const { level, setLevel, lessonsDone, completeLesson } = useApp()
+export function Lessons({ app = false }) {
+  const { level, setLevel, lessonsDone, completeLesson, lang } = useApp()
+  // Anglais : le parcours en séances d'exercices ; les leçons deviennent des fiches de grammaire.
+  const withPath = hasPath(lang)
+  const [view, setView] = useState('path')
   const [type, setType] = useState('all')
   const [open, setOpen] = useState(null)
   const { LEVELS, COURSE, COURSE_COUNT } = useContent()
@@ -159,8 +164,22 @@ export function Lessons() {
   return (
     <section id="cours" className="relative py-24 sm:py-32">
       <div className="wrap">
-        <SectionHead icon={BookOpenCheck} eyebrow="Cours" title={<>{COURSE_COUNT} leçons, <span className="grad-text">du {LEVELS[0].id} au {LEVELS.at(-1).id}</span></>}
-          sub="Grammaire, vocabulaire et expressions : la règle expliquée en français, des exemples à écouter, l’erreur typique des francophones et un mini-quiz pour vérifier." />
+        {withPath ? (
+          <SectionHead icon={BookOpenCheck} eyebrow="Cours" title={<>Ton parcours, <span className="grad-text">séance après séance</span></>}
+            sub="Des séances courtes et variées : associer, traduire, écouter, parler. Chaque unité se termine par une révision, et chaque niveau par un examen pour passer au suivant." />
+        ) : (
+          <SectionHead icon={BookOpenCheck} eyebrow="Cours" title={<>{COURSE_COUNT} leçons, <span className="grad-text">du {LEVELS[0].id} au {LEVELS.at(-1).id}</span></>}
+            sub="Grammaire, vocabulaire et expressions : la règle expliquée en français, des exemples à écouter, l’erreur typique des francophones et un mini-quiz pour vérifier." />
+        )}
+        {withPath && (
+          <div role="tablist" aria-label="Affichage du cours" className="mx-auto mb-6 flex w-max gap-1.5 rounded-2xl border border-line/10 p-1">
+            {[['path', 'Parcours'], ['fiches', 'Fiches de grammaire']].map(([id, label]) => (
+              <button key={id} type="button" role="tab" aria-selected={view === id} onClick={() => setView(id)}
+                className={`min-h-[42px] rounded-xl px-4 text-sm font-bold ${view === id ? 'bg-indigo-500 text-white' : 'text-muted hover:text-fg'}`}>{label}</button>
+            ))}
+          </div>
+        )}
+        {withPath && view === 'path' ? <div className="mx-auto max-w-xl"><Path app={app} /></div> : (<>
 
         <div className="no-scrollbar -mx-4 mb-6 overflow-x-auto px-4 pt-2 -mt-2">
           <div role="tablist" aria-label="Niveau des leçons" className="mx-auto flex w-max gap-1.5">
@@ -214,6 +233,7 @@ export function Lessons() {
             </div>
           </div>
         </div>
+        </>)}
       </div>
     </section>
   )

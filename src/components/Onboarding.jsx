@@ -8,6 +8,7 @@ import { GOALS, PACES } from '../lib/profile.js'
 import { content } from '../data/index.js'
 import { LANGS } from '../lib/lang.js'
 import { resetToken } from '../lib/links.js'
+import { hasPath } from '../lib/path.js'
 import { celebrate } from '../lib/fx.js'
 import { floSay } from '../lib/flo.js'
 
@@ -16,6 +17,13 @@ const later = (f, ms = 120) => setTimeout(f, ms)
 
 /** Ouvre la prochaine leçon conseillée (premier cours non validé du niveau). */
 export function openNextLesson(level, lessonsDone, lang = 'en') {
+  // Anglais : on lance directement la prochaine séance du parcours.
+  if (hasPath(lang)) {
+    scrollToId('cours')
+    if (isApp()) window.dispatchEvent(new CustomEvent('lf:cours-sub', { detail: 'cours' }))
+    later(() => window.dispatchEvent(new Event('lf:path-start')), 500)
+    return
+  }
   const { COURSE } = content(lang)
   const next = (COURSE[level] || []).find((x) => !lessonsDone.includes(x.id)) || (COURSE[level] || [])[0]
   scrollToId('cours')

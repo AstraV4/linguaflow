@@ -59,8 +59,11 @@ const check = (ok, m) => { console.log(ok ? '  ✓' : '  ✗', m); if (!ok) fail
       check(!(await tour.isVisible().catch(() => false)), 'visite terminée')
     }
     await p.waitForTimeout(800)
+    // Anglais : la première séance du parcours s'ouvre ; espagnol : la première leçon.
+    const session = await p.locator('[data-session]').isVisible().catch(() => false)
     const opened = await p.locator('article button[aria-expanded=true]').filter({ visible: true }).count()
-    check(opened === 1, 'la première leçon s’ouvre')
+    check(es ? opened === 1 : session, es ? 'la première leçon s’ouvre' : 'la première séance du parcours s’ouvre')
+    if (session) { await p.getByRole('button', { name: 'Quitter la séance' }).click(); await p.waitForTimeout(500) }
     if (es) check(await p.locator('article button[aria-expanded=true]').filter({ visible: true }).first().evaluate((b) => /[áéíóúñ¿¡]/i.test(b.closest('article').textContent)).catch(() => false), 'la leçon ouverte est une leçon d’espagnol')
     await p.screenshot({ path: `${out}onb-${mode}-lesson.png` })
     // Liste « Premiers pas »

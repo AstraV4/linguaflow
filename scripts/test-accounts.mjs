@@ -159,6 +159,11 @@ try {
   check((await bob.call('GET', 'social')).data.me.weekXp === 40, 'Bob voit toujours ses propres statistiques')
   await bob.call('PUT', 'progress', { progress: { xp: 500, days: { [today]: 40 }, lang: 'es', langLevels: { es: { level: 'B2', detected: 'B2' } }, profile: { hideStats: false, avatar: { fur: 'night', acc: 'crown' } } } })
 
+  console.log('\n=== Parcours synchronisé ===')
+  await carol.call('PUT', 'progress', { progress: { path: { done: { 'a1-hello': 2 }, exams: [] } } })
+  const merged = (await carol.call('PUT', 'progress', { progress: { path: { done: { 'a1-hello': 1, 'a1-family': 3 }, exams: ['en-A1', 'bad'] } } })).data.progress.path
+  check(merged?.done?.['a1-hello'] === 2 && merged.done['a1-family'] === 3 && merged.exams.join() === 'en-A1', `parcours fusionné entre appareils : ${JSON.stringify(merged)}`)
+
   console.log('\n=== Mesure d’audience et tableau de bord ===')
   const beacon = (body, ua = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148 Safari/604.1') =>
     fetch(`${BASE}/api/a`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': ua, 'X-Forwarded-For': '203.0.113.7' }, body: JSON.stringify(body) })
@@ -200,6 +205,7 @@ try {
   check(new URL(p.url()).searchParams.get('amis') === null, 'le paramètre ?amis est retiré de l’adresse')
   await p.locator('[data-league] button[aria-label="Actions pour @Bob.B"]').click()
   await p.getByRole('button', { name: 'Défier en duel' }).click()
+  await p.waitForTimeout(700); await p.screenshot({ path: (process.env.SHOTS || '/tmp/') + 'duel-setup.png' })
   await p.getByRole('button', { name: 'Lancer le duel' }).click()
   for (let i = 0; i < 10; i++) { await p.locator('[role=dialog] .grid button').first().click(); await p.waitForTimeout(80) }
   await p.waitForTimeout(800)

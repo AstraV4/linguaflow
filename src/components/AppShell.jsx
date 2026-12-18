@@ -23,6 +23,7 @@ import { FriendsAppSection } from './Friends.jsx'
 import ProfileEditor, { ProfileHeader } from './ProfileEditor.jsx'
 import { openFriends } from '../lib/links.js'
 import { trackSection } from '../lib/analytics.js'
+import { hasPath, nextSession, unlockedLevel, levelState } from '../lib/path.js'
 import { LANGS } from '../lib/lang.js'
 
 const TABS = [
@@ -131,12 +132,37 @@ function greeting(lang) {
   if (lang === 'es') return h < 5 ? ['¡Hola, trasnochador!', 'Encore debout ?'] : h < 14 ? ['¡Buenos días!', 'Bonjour !'] : h < 21 ? ['¡Buenas tardes!', 'Bon après-midi !'] : ['¡Buenas noches!', 'Bonsoir !']
   return h < 5 ? ['Hello, night owl!', 'Encore debout ?'] : h < 12 ? ['Good morning!', 'Bonjour !'] : h < 18 ? ['Good afternoon!', 'Bon après-midi !'] : ['Good evening!', 'Bonsoir !']
 }
+/* Carte « Ton parcours » : prochaine séance, progression du niveau. */
+function PathCard({ go }) {
+  const { lang, path, detected } = useApp()
+  const nx = nextSession(lang, path, detected)
+  const lvl = nx?.level || unlockedLevel(lang, path, detected)
+  const st = levelState(lang, lvl, path, detected)
+  const open = () => { go('cours'); window.dispatchEvent(new CustomEvent('lf:cours-sub', { detail: 'cours' })) }
+  return (
+    <div className="glass rounded-3xl p-4" data-path-card>
+      <div className="flex items-center justify-between gap-2">
+        <p className="font-display font-extrabold">Ton parcours · {lvl}</p>
+        <span className="text-sm tabular-nums text-muted">{st.sessions}/{st.total} séances</span>
+      </div>
+      <LiquidBar value={st.total ? (st.sessions / st.total) * 100 : 0} className="mt-2 h-2" />
+      <button type="button" onClick={open} className="mt-3 flex w-full items-center gap-3 rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 p-3 text-left text-white">
+        <BookOpen size={20} className="shrink-0" />
+        <span className="flex-1"><span className="block text-xs font-semibold uppercase tracking-wide text-white/80">{nx?.exam ? 'Prochaine étape' : 'Continuer'}</span>
+          <span className="font-display font-extrabold">{nx ? (nx.exam ? `Examen ${nx.level}` : `${nx.unit.icon} ${nx.unit.title} · séance ${nx.n + 1}`) : 'Parcours terminé, bravo !'}</span></span>
+        <ArrowRight size={18} />
+      </button>
+    </div>
+  )
+}
+
 function HomeScreen({ go }) {
   const { level, setLevel, detected, openPlacement, dailyGoal: GOAL } = useApp()
   const { today, streak, due, week, lessonsDone, xp } = useStats()
   const player = playerLevel(xp)
   const { LEVELS, COURSE, FLASHCARDS } = useContent()
   const Lg = useLang()
+  const pathOn = hasPath(useApp().lang)
   const L = LEVELS.find((l) => l.id === level) || LEVELS[0]
   const next = (COURSE[level] || []).find((x) => !lessonsDone.includes(x.id))
   const doneHere = (COURSE[level] || []).filter((x) => lessonsDone.includes(x.id)).length
@@ -196,7 +222,8 @@ function HomeScreen({ go }) {
         </button>
       )}
 
-      {/* Continuer le cours */}
+      {/* Continuer le cours : parcours en séances (anglais) ou leçons */}
+      {pathOn ? <PathCard go={go} /> : (
       <div className="glass rounded-3xl p-4">
         <div className="flex items-center justify-between">
           <p className="font-display font-extrabold">Ton parcours</p>
@@ -216,6 +243,8 @@ function HomeScreen({ go }) {
           <p className="mt-3 rounded-2xl bg-emerald-500/10 p-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300">Toutes les leçons {level} sont validées. Passe au niveau suivant !</p>
         )}
       </div>
+
+      )}
 
       {/* Mot du jour */}
       {word && (
@@ -267,7 +296,10 @@ function HomeScreen({ go }) {
 /* ---------- Autres écrans ---------- */
 const COURS_TABS = [['cours', 'Leçons'], ['prononciation', 'Prononciation'], ['dialogues', 'Dialogues'], ['faux-amis', 'Faux amis']]
 function CoursScreen() {
-  const { level, lessonsDone, pronDone, dialoguesDone } = useApp()
+  const { level, lessonsDone, pronDone, dialoguesDone, lang, path, detected } = useApp()
+  const pathOn = hasPath(lang)
+  const nx = pathOn ? nextSession(lang, path, detected) : null
+  const pst = pathOn ? levelState(lang, nx?.level || unlockedLevel(lang, path, detected), path, detected) : null
   const [sub, setSub] = useState(() => { try { return sessionStorage.getItem('lf:cours-sub') || 'cours' } catch { return 'cours' } })
   useEffect(() => {
     const f = (e) => setSub(e.detail)
@@ -280,7 +312,9 @@ function CoursScreen() {
   const pronHere = PRON_LESSONS.filter((x) => pronDone.includes(x.id)).length
   const dlgHere = DIALOGUES.filter((x) => dialoguesDone.includes(x.id)).length
   const hello = {
-    cours: ['think', `Niveau ${level} : ${d} / ${all.length} leçons`, d === all.length ? 'Bravo, tout est validé ! Choisis un autre niveau.' : 'Ouvre une leçon, écoute les exemples, puis valide-la avec le quiz.'],
+    cours: pathOn
+      ? ['happy', `Niveau ${nx?.level || level} : ${pst.sessions} / ${pst.total} séances`, nx?.exam ? 'Toutes les unités sont faites : passe l’examen pour ouvrir le niveau suivant.' : 'Des séances courtes et variées. Fais-en une ou deux par jour !']
+      : ['think', `Niveau ${level} : ${d} / ${all.length} leçons`, d === all.length ? 'Bravo, tout est validé ! Choisis un autre niveau.' : 'Ouvre une leçon, écoute les exemples, puis valide-la avec le quiz.'],
     prononciation: ['listen', `${pronHere} / ${PRON_LESSONS.length} sons maîtrisés`, 'Écoute, reconnais, puis parle : je t’écoute grâce à la reconnaissance vocale.'],
     dialogues: ['wave', `${dlgHere} / ${DIALOGUES.length} dialogues compris`, 'Écoute une scène de la vraie vie, puis rejoue-la avec moi.'],
     'faux-amis': ['think', 'Attention aux faux amis !', 'Ces mots ressemblent au français mais ne veulent pas dire la même chose.'],
@@ -290,13 +324,13 @@ function CoursScreen() {
       <FloHello mood={hello[0]} title={hello[1]} text={hello[2]} />
       <div className="no-scrollbar -mx-4 mb-1 overflow-x-auto px-4 pt-1">
         <div role="tablist" aria-label="Rubriques du cours" className="flex w-max gap-1.5">
-          {COURS_TABS.map(([id, label]) => (
+          {COURS_TABS.map(([id, label]) => [id, id === 'cours' && pathOn ? 'Parcours' : label]).map(([id, label]) => (
             <button key={id} role="tab" type="button" aria-selected={sub === id} onClick={() => { setSub(id); window.scrollTo(0, 0) }}
               className={`min-h-[42px] rounded-full px-4 text-sm font-semibold transition-colors ${sub === id ? 'bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow' : 'border border-line/10 text-muted'}`}>{label}</button>
           ))}
         </div>
       </div>
-      <div hidden={sub !== 'cours'}><Lessons /></div>
+      <div hidden={sub !== 'cours'}><Lessons app /></div>
       <div hidden={sub !== 'prononciation'}><Pronunciation app /></div>
       <div hidden={sub !== 'dialogues'}><Dialogues app /></div>
       <div hidden={sub !== 'faux-amis'}><FalseFriends /></div>

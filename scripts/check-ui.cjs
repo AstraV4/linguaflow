@@ -154,7 +154,7 @@ if (require.main === module) (async () => {
       add(`app ${w}px · ${t}`, await p.evaluate(audit))
       if (t === 'Cours') {
         const view = p.locator('[role=region]:not([hidden])')
-        for (const sub of ['Prononciation', 'Dialogues', 'Faux amis', 'Leçons']) {
+        for (const sub of ['Prononciation', 'Dialogues', 'Faux amis', LANG === 'es' ? 'Leçons' : 'Parcours']) {
           await view.getByRole('tab', { name: sub, exact: true }).click(); await p.waitForTimeout(350)
           add(`app ${w}px · Cours › ${sub}`, await p.evaluate(audit))
         }

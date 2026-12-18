@@ -12,6 +12,12 @@
   "text": "Leía cuando se fue la luz."
  },
  {
+  "key": "000a38e2f54e41",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "sister"
+ },
+ {
   "key": "000f0e73cf735b",
   "voice": "af_heart",
   "lang": "en-us",
@@ -24,6 +30,12 @@
   "text": "To take away, please. How much is it?"
  },
  {
+  "key": "00162cff94d7d0",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "morning"
+ },
+ {
   "key": "001b138da88bed",
   "voice": "af_heart",
   "lang": "en-us",
@@ -34,6 +46,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Me duele la garganta."
+ },
+ {
+  "key": "00233824a195ed",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "What are you doing tonight?"
  },
  {
   "key": "002379b8227cba",
@@ -102,6 +120,12 @@
   "text": "I missed the bus this morning."
  },
  {
+  "key": "0042a59d589f5a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I will send you a postcard."
+ },
+ {
   "key": "0043485b8a6416",
   "voice": "am_michael",
   "lang": "en-us",
@@ -138,10 +162,22 @@
   "text": "Pues nada, nos vemos mañana."
  },
  {
+  "key": "004cc0ce714165",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "bill"
+ },
+ {
   "key": "004fdc43d7b4e8",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "That’s a fair compromise."
+ },
+ {
+  "key": "0051edecb54bb9",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I have a booking for two nights."
  },
  {
   "key": "0053be9f8e3288",
@@ -228,6 +264,12 @@
   "text": "Sí, se sirve de siete a diez y media en la primera planta."
  },
  {
+  "key": "008b2df527c7ea",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I am tired today."
+ },
+ {
   "key": "008ca1d943ceeb",
   "voice": "af_heart",
   "lang": "en-us",
@@ -238,6 +280,18 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "think"
+ },
+ {
+  "key": "00911e69164416",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We did not have a computer."
+ },
+ {
+  "key": "00919063614ee2",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The train is twenty minutes late."
  },
  {
   "key": "00924dff921166",
@@ -268,6 +322,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "uno"
+ },
+ {
+  "key": "00a14812512c69",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "young"
  },
  {
   "key": "00a4a33ba26ff6",
@@ -312,6 +372,12 @@
   "text": "boy"
  },
  {
+  "key": "00aecf41826f83",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "It snowed last night."
+ },
+ {
   "key": "00b26704c99015",
   "voice": "af_heart",
   "lang": "en-us",
@@ -340,6 +406,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "She said (that) she was tired."
+ },
+ {
+  "key": "00be1fbd829612",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She drinks coffee every morning."
  },
  {
   "key": "00be6665839289",
@@ -402,6 +474,12 @@
   "text": "I have to do my homework."
  },
  {
+  "key": "00e68a237d9bf3",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My luggage is too heavy."
+ },
+ {
   "key": "00e8566cb22329",
   "voice": "af_heart",
   "lang": "en-us",
@@ -430,6 +508,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "That’s true to some extent, but without marketing, nobody will hear about the app when it launches."
+ },
+ {
+  "key": "01030cd4a03147",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Where is the bathroom?"
  },
  {
   "key": "01037d7d286080",
@@ -492,6 +576,12 @@
   "text": "perro"
  },
  {
+  "key": "011d51abc47a6a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I will take it."
+ },
+ {
   "key": "011ed67effc797",
   "voice": "ef_dora",
   "lang": "es",
@@ -510,6 +600,12 @@
   "text": "Good evening. How can I help you?"
  },
  {
+  "key": "0122d416c39b76",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He watches a film every evening."
+ },
+ {
   "key": "0123bae675b624",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -522,6 +618,12 @@
   "text": "Her argument doesn't hold water."
  },
  {
+  "key": "0126314cec8568",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Don’t forget your coat, it is freezing."
+ },
+ {
   "key": "012a5fa47bc874",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -532,6 +634,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "eat"
+ },
+ {
+  "key": "012c7dca331f42",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Did you like school?"
  },
  {
   "key": "012e49608aa379",
@@ -600,6 +708,12 @@
   "text": "Vengo diciéndolo desde hace meses."
  },
  {
+  "key": "016439253a2313",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "This book is very interesting."
+ },
+ {
   "key": "016715975f84dc",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -610,6 +724,18 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I’ve had a sore throat since Tuesday."
+ },
+ {
+  "key": "0175f43ba66b2e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "It is going to rain this afternoon."
+ },
+ {
+  "key": "017673689032a7",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "buy"
  },
  {
   "key": "0178777f454618",
@@ -714,10 +840,22 @@
   "text": "What seems to be the problem?"
  },
  {
+  "key": "01a10df1d2e615",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I take the bus every day."
+ },
+ {
   "key": "01aa7ab1bd2179",
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "miss"
+ },
+ {
+  "key": "01aac5f65cce4e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "It is half past eight."
  },
  {
   "key": "01ace0d692cb01",
@@ -732,10 +870,22 @@
   "text": "Great. If you need anything, I’m at number twelve."
  },
  {
+  "key": "01ba4b03e7d948",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Can we have the bill, please?"
+ },
+ {
   "key": "01c12ae41a5e4b",
   "voice": "bf_isabella",
   "lang": "en-gb",
   "text": "They’re one pound twenty."
+ },
+ {
+  "key": "01c297c814b19f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I love autumn."
  },
  {
   "key": "01c3ade78dd814",
@@ -754,6 +904,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "mesa"
+ },
+ {
+  "key": "01cf7a11eb9e25",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "order"
  },
  {
   "key": "01d02525b4849b",
@@ -792,6 +948,12 @@
   "text": "Mi hermana está embarazada de tres meses."
  },
  {
+  "key": "01e276f25c9fe1",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "from"
+ },
+ {
   "key": "01e3d26bd68b1c",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -808,6 +970,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "mouse"
+ },
+ {
+  "key": "01ef45cfbbc71a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "spicy"
  },
  {
   "key": "01f102714cbcc4",
@@ -1038,6 +1206,12 @@
   "text": "Me dejó frío."
  },
  {
+  "key": "024cb4c2ee4277",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My grandmother is very funny."
+ },
+ {
   "key": "0251e4f132b631",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -1128,10 +1302,22 @@
   "text": "A tu hermano lo vi en el metro."
  },
  {
+  "key": "02767696ce8da2",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I grew up in a small village."
+ },
+ {
   "key": "0277d525aef3a6",
   "voice": "ef_dora",
   "lang": "es",
   "text": "Estudio español para trabajar en Madrid."
+ },
+ {
+  "key": "0280a64e2ce60c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I learned to swim when I was six."
  },
  {
   "key": "028615f8251c63",
@@ -1162,6 +1348,18 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "seat"
+ },
+ {
+  "key": "029a8126a5c8ea",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Do you know this restaurant?"
+ },
+ {
+  "key": "029dc252494c91",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "party"
  },
  {
   "key": "029f86f5eca331",
@@ -1368,6 +1566,12 @@
   "text": "el matiz"
  },
  {
+  "key": "0312924d07fa6c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "umbrella"
+ },
+ {
   "key": "03148918be92d7",
   "voice": "ef_dora",
   "lang": "es",
@@ -1396,6 +1600,18 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "I have lived in Paris since 2019."
+ },
+ {
+  "key": "0321ac8e913f55",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "delay"
+ },
+ {
+  "key": "0329aeef09deb8",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My grandmother told us stories."
  },
  {
   "key": "032df2d86d90dc",
@@ -1494,6 +1710,12 @@
   "text": "She makes friends easily."
  },
  {
+  "key": "036a9f90945f82",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We sometimes cook together."
+ },
+ {
   "key": "036eb57f4203d4",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -1510,6 +1732,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "He pretended to be asleep."
+ },
+ {
+  "key": "0376b5c2fa543a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "warm"
  },
  {
   "key": "0376bf196a47f7",
@@ -1540,6 +1768,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "el vaso"
+ },
+ {
+  "key": "037d87aadfa484",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "sunny"
  },
  {
   "key": "037e3d98278744",
@@ -1584,6 +1818,18 @@
   "text": "The main drawback is the price."
  },
  {
+  "key": "039005bc384768",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "name"
+ },
+ {
+  "key": "0393da760d3a3f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Do you have children?"
+ },
+ {
   "key": "0395fc2fe7cd0c",
   "voice": "af_heart",
   "lang": "en-us",
@@ -1606,6 +1852,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "So severe was the storm that all flights were cancelled."
+ },
+ {
+  "key": "039f82d7211b99",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "childhood"
  },
  {
   "key": "039fe8f0253c18",
@@ -1746,10 +1998,22 @@
   "text": "Lo que necesito es descansar."
  },
  {
+  "key": "03d1b3dc75d116",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "cold"
+ },
+ {
   "key": "03d8e37456cc4b",
   "voice": "ef_dora",
   "lang": "es",
   "text": "El ministro soslayó la pregunta."
+ },
+ {
+  "key": "03da6727f48c8b",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She can swim very well."
  },
  {
   "key": "03dbd3bd783dd5",
@@ -1774,6 +2038,12 @@
   "voice": "am_fenrir",
   "lang": "en-us",
   "text": "OK, thank you. Here’s the address of my hotel."
+ },
+ {
+  "key": "03e2a8ac232476",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My new job is better than my old one."
  },
  {
   "key": "03e71f51b5245d",
@@ -1816,6 +2086,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "The new policy, which was announced yesterday, has been criticised."
+ },
+ {
+  "key": "03f6d1877db1e0",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "far"
  },
  {
   "key": "03fcd482027656",
@@ -1896,10 +2172,22 @@
   "text": "I wanted to work, but I walked to the park."
  },
  {
+  "key": "0423889767016a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The meeting starts at ten."
+ },
+ {
   "key": "04252a58db5504",
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "How much money do you have?"
+ },
+ {
+  "key": "04285a6c9ebd79",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "boss"
  },
  {
   "key": "042926ecae21e4",
@@ -1954,6 +2242,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "The first bird heard the third word."
+ },
+ {
+  "key": "043fee85f87eec",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "blue"
  },
  {
   "key": "0445badcc7761e",
@@ -2028,10 +2322,40 @@
   "text": "Soy de Burdeos."
  },
  {
+  "key": "046cef5d9dd4af",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We did not go out."
+ },
+ {
+  "key": "046dfa8c941945",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The bank is on the right."
+ },
+ {
+  "key": "046e49052b5cde",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My favourite sport is tennis."
+ },
+ {
   "key": "047041773349f5",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "cope with"
+ },
+ {
+  "key": "0479475a36a7bc",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My cousin lives with us."
+ },
+ {
+  "key": "047b55bf601c74",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Don’t forget your passport."
  },
  {
   "key": "047c2117b96943",
@@ -2056,6 +2380,18 @@
   "voice": "am_michael",
   "lang": "en-us",
   "text": "I’m sorry to hear that. I thought the engineer had fixed it last month."
+ },
+ {
+  "key": "048820cdf9feb8",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I am French."
+ },
+ {
+  "key": "048b8fe0dbf87d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "office"
  },
  {
   "key": "048e57440b8f0f",
@@ -2086,6 +2422,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "caught"
+ },
+ {
+  "key": "049db6cb38a34d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I do not like sport."
  },
  {
   "key": "04a1f5823cada1",
@@ -2158,6 +2500,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "No lo niego, pero los alquileres se han disparado y los vecinos se van."
+ },
+ {
+  "key": "04d6218bdcb51d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "ticket"
  },
  {
   "key": "04d7df306d6813",
@@ -2236,6 +2584,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "You mustn’t smoke here."
+ },
+ {
+  "key": "04ffa87c1563c6",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "It will be warmer tomorrow."
  },
  {
   "key": "04ffd101c31f82",
@@ -2352,10 +2706,22 @@
   "text": "Here you are."
  },
  {
+  "key": "0557730b593f02",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I need a return ticket to Oxford."
+ },
+ {
   "key": "0557ca8a78f4fb",
   "voice": "ef_dora",
   "lang": "es",
   "text": "¿Y qué cree que puede aportar a nuestro equipo?"
+ },
+ {
+  "key": "055d70c520d28e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Take this medicine twice a day."
  },
  {
   "key": "055dac5c6b2910",
@@ -2416,6 +2782,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "hacer hincapié en"
+ },
+ {
+  "key": "057938c36819b9",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "cough"
  },
  {
   "key": "057a505694d37c",
@@ -2526,6 +2898,12 @@
   "text": "Yesterday I went to the cinema."
  },
  {
+  "key": "059c0721544d30",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Could we have some more bread?"
+ },
+ {
   "key": "059dcc9324b669",
   "voice": "af_heart",
   "lang": "en-us",
@@ -2562,10 +2940,22 @@
   "text": "She made a compelling case for reform."
  },
  {
+  "key": "05ab33472f3731",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I work in a big company."
+ },
+ {
   "key": "05acdbb3551365",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "If it rains tomorrow, we will stay at home."
+ },
+ {
+  "key": "05add45dcbfb4a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "colleague"
  },
  {
   "key": "05af76a8bf6705",
@@ -2614,6 +3004,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "¿Te echo una mano?"
+ },
+ {
+  "key": "05c2dc9b142764",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "parents"
  },
  {
   "key": "05c460d2038671",
@@ -2680,6 +3076,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "las pastillas para chupar"
+ },
+ {
+  "key": "05fecbcff1e36d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "fever"
  },
  {
   "key": "05ff0341e64a76",
@@ -2754,6 +3156,18 @@
   "text": "Una cerveza y una tapa, por favor."
  },
  {
+  "key": "061e63098f1860",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Do you have a vegetarian option?"
+ },
+ {
+  "key": "061e93df9d7e3c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "grew up"
+ },
+ {
   "key": "06218bd6127223",
   "voice": "af_heart",
   "lang": "en-us",
@@ -2788,6 +3202,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "It's high time we made a decision."
+ },
+ {
+  "key": "0633d00f07e266",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "rain"
  },
  {
   "key": "0638d1ff85180e",
@@ -2898,6 +3318,12 @@
   "text": "I have an apple in my bag."
  },
  {
+  "key": "067bad99174963",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He was very tired after the party."
+ },
+ {
   "key": "067c08e6a81f3c",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -2922,6 +3348,12 @@
   "text": "Did you attend the meeting?"
  },
  {
+  "key": "06891cab120dca",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Sorry, I can’t. I am working."
+ },
+ {
   "key": "068d5d73aab69c",
   "voice": "ef_dora",
   "lang": "es",
@@ -2932,6 +3364,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "She gave up smoking last year."
+ },
+ {
+  "key": "0691135403bac5",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "next"
  },
  {
   "key": "06928248f58cf1",
@@ -2950,6 +3388,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "bag"
+ },
+ {
+  "key": "069baa2303c6e2",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The bread is fresh."
  },
  {
   "key": "069e7e26b097be",
@@ -3048,6 +3492,12 @@
   "text": "A return ticket to Oxford, please."
  },
  {
+  "key": "06c8d601703d73",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Summer in Scotland is quite cool."
+ },
+ {
   "key": "06c988ffc56908",
   "voice": "af_heart",
   "lang": "en-us",
@@ -3090,6 +3540,12 @@
   "text": "Thanks. I brought you a bottle of wine. I hope red is all right."
  },
  {
+  "key": "06e3d1a37f4154",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I have had a cough for a week."
+ },
+ {
   "key": "06e60904150aed",
   "voice": "ef_dora",
   "lang": "es",
@@ -3114,16 +3570,34 @@
   "text": "Yes, it’s served from seven to ten in the restaurant."
  },
  {
+  "key": "06f2fc199629c0",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "There are two bedrooms."
+ },
+ {
   "key": "06f6f362a7bc19",
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "Could you elaborate on that?"
  },
  {
+  "key": "06f7a5dd6bdf04",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Which platform does it leave from?"
+ },
+ {
   "key": "06f8797f88155a",
   "voice": "am_michael",
   "lang": "en-us",
   "text": "That’s twenty-eight pounds. The next train leaves at 10:15 from platform 6."
+ },
+ {
+  "key": "06fe1948eea7a9",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Can I pay by card here?"
  },
  {
   "key": "07054631826cb9",
@@ -3168,6 +3642,18 @@
   "text": "birthday"
  },
  {
+  "key": "0716f57d4ba548",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We have lunch at noon."
+ },
+ {
+  "key": "0718ca3515ad85",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "weekend"
+ },
+ {
   "key": "071cce104d97f5",
   "voice": "ef_dora",
   "lang": "es",
@@ -3190,6 +3676,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "We've run out of milk."
+ },
+ {
+  "key": "072ac3e58dbfb8",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Close the door, please."
  },
  {
   "key": "072ae3b8be6362",
@@ -3234,6 +3726,12 @@
   "text": "Excessive bureaucracy hinders innovation."
  },
  {
+  "key": "074d53ddd4ffb8",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "cloudy"
+ },
+ {
   "key": "074e00fd487450",
   "voice": "ef_dora",
   "lang": "es",
@@ -3252,6 +3750,12 @@
   "text": "We rented a car in Scotland."
  },
  {
+  "key": "0753522a783be4",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "dessert"
+ },
+ {
   "key": "075ec41353d901",
   "voice": "af_heart",
   "lang": "en-us",
@@ -3262,6 +3766,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "Dr Morel, critics argue that AI tools are undermining students’ ability to think for themselves. Is that fair?"
+ },
+ {
+  "key": "075f1034c3e76f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I am very busy this week."
  },
  {
   "key": "07654482c7a810",
@@ -3292,6 +3802,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "cheap"
+ },
+ {
+  "key": "077162409b6a1d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "school"
  },
  {
   "key": "07757624b6082e",
@@ -3438,6 +3954,12 @@
   "text": "sympathetic"
  },
  {
+  "key": "07d10142741308",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "work"
+ },
+ {
   "key": "07d569d7433530",
   "voice": "af_heart",
   "lang": "en-us",
@@ -3456,6 +3978,12 @@
   "text": "She doesn't like coffee."
  },
  {
+  "key": "07d94077d21768",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I am fine, thank you."
+ },
+ {
   "key": "07dcf663f2f820",
   "voice": "ef_dora",
   "lang": "es",
@@ -3472,6 +4000,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "You don’t have to come if you’re busy."
+ },
+ {
+  "key": "07e491f3122ca6",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Our flight leaves at six."
  },
  {
   "key": "07e519d5e236cb",
@@ -3522,6 +4056,12 @@
   "text": "It’s on the card with your key. You’re in room 304, on the third floor."
  },
  {
+  "key": "07fb632aedd554",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "dance"
+ },
+ {
   "key": "07feaace01915e",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -3538,6 +4078,18 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Look outside! It is snowing."
+ },
+ {
+  "key": "08047e2387e9d6",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "menu"
+ },
+ {
+  "key": "0808999d139a17",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "went"
  },
  {
   "key": "080b951380674e",
@@ -3606,6 +4158,12 @@
   "text": "I don't know what time the film starts."
  },
  {
+  "key": "0825d7a8350515",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Could you send me an email?"
+ },
+ {
   "key": "0828afe031ca9d",
   "voice": "af_heart",
   "lang": "en-us",
@@ -3616,6 +4174,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "Just do your best."
+ },
+ {
+  "key": "082e3413898d2d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "email"
  },
  {
   "key": "082f032c144a47",
@@ -3640,6 +4204,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I must confess"
+ },
+ {
+  "key": "083ccb3dd4f7a0",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "music"
  },
  {
   "key": "083e0979020322",
@@ -3684,6 +4254,12 @@
   "text": "It's high time we made a decision."
  },
  {
+  "key": "08528b279380fe",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Take the second street on the left."
+ },
+ {
   "key": "08536643149eca",
   "voice": "ef_dora",
   "lang": "es",
@@ -3694,6 +4270,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "The shop is open from Monday to Friday."
+ },
+ {
+  "key": "085858fc118561",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Is he your brother?"
  },
  {
   "key": "085a1c182e857c",
@@ -3730,6 +4312,18 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "El tren sale del andén tres."
+ },
+ {
+  "key": "086c34cb2f8ddb",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "window"
+ },
+ {
+  "key": "0870b5dffc9422",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "daughter"
  },
  {
   "key": "0872a86d6b69c9",
@@ -3778,6 +4372,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Ayer le pedí que me ayudara con la mudanza."
+ },
+ {
+  "key": "0889f14b1a5d4b",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "toy"
  },
  {
   "key": "088a759959cd5f",
@@ -3918,6 +4518,12 @@
   "text": "Is that to have here or to take away?"
  },
  {
+  "key": "08cd8cac01de4c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I would like to make an appointment."
+ },
+ {
   "key": "08cfbc76296988",
   "voice": "ef_dora",
   "lang": "es",
@@ -4032,6 +4638,12 @@
   "text": "yes"
  },
  {
+  "key": "0900dce47bace5",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "children"
+ },
+ {
   "key": "09024ed7f4ec2e",
   "voice": "af_heart",
   "lang": "en-us",
@@ -4078,6 +4690,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Contrary to popular belief, bats are not blind."
+ },
+ {
+  "key": "091bc97ca76287",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I am lost."
  },
  {
   "key": "09231bc992be64",
@@ -4128,6 +4746,12 @@
   "text": "Nobody could predict the outcome of the vote."
  },
  {
+  "key": "093c127b253f76",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "passport"
+ },
+ {
   "key": "093cfaea5608c8",
   "voice": "af_heart",
   "lang": "en-us",
@@ -4152,6 +4776,12 @@
   "text": "together"
  },
  {
+  "key": "0956146eff604e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "It is sunny today."
+ },
+ {
   "key": "0958f3be3a964a",
   "voice": "am_michael",
   "lang": "en-us",
@@ -4162,6 +4792,18 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "pen"
+ },
+ {
+  "key": "096090a4b2f5c7",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "father"
+ },
+ {
+  "key": "0961bd7f910de0",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "meeting"
  },
  {
   "key": "0961fb245a32f6",
@@ -4206,6 +4848,12 @@
   "text": "There was an awkward silence."
  },
  {
+  "key": "0983eeae81e29e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Can I call you back later?"
+ },
+ {
   "key": "09856de2f85fbe",
   "voice": "af_heart",
   "lang": "en-us",
@@ -4234,6 +4882,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Notwithstanding the delays, the project was a success."
+ },
+ {
+  "key": "099cc19031ac74",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "How old is your daughter?"
  },
  {
   "key": "09a27c8bf44c80",
@@ -4332,6 +4986,12 @@
   "text": "Absolutely. Let’s review the figures together at the end of the quarter."
  },
  {
+  "key": "09e4747f11caa0",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The hotel is opposite the church."
+ },
+ {
   "key": "09f4e1db64af48",
   "voice": "bm_george",
   "lang": "en-gb",
@@ -4392,6 +5052,12 @@
   "text": "Can you bring something to drink?"
  },
  {
+  "key": "0a050abeffd118",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He always walks to school."
+ },
+ {
   "key": "0a0e4b6c68e196",
   "voice": "af_heart",
   "lang": "en-us",
@@ -4408,6 +5074,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "Not only did she win, but she also broke the record."
+ },
+ {
+  "key": "0a19149dc8e080",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "wind"
  },
  {
   "key": "0a1a0fc24d83d5",
@@ -4444,6 +5116,18 @@
   "voice": "am_michael",
   "lang": "en-us",
   "text": "Yes, please. I have a headache. Do you have something for it?"
+ },
+ {
+  "key": "0a300770d03ed4",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We had dinner at a Chinese restaurant."
+ },
+ {
+  "key": "0a31c294c4e6ad",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "coffee"
  },
  {
   "key": "0a32501fbd6016",
@@ -4492,6 +5176,12 @@
   "voice": "em_santa",
   "lang": "es",
   "text": "Hombre, tampoco hay que exagerar. Genera muchísimos puestos de trabajo."
+ },
+ {
+  "key": "0a4b75bdc0e488",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "They are not at home."
  },
  {
   "key": "0a4f0505d5bcc9",
@@ -4554,6 +5244,18 @@
   "text": "Thanks. I brought you a bottle of wine. I hope red is all right."
  },
  {
+  "key": "0a6341d637f217",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We would like to share a dessert."
+ },
+ {
+  "key": "0a6402b9c7e000",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I often walk in the park."
+ },
+ {
   "key": "0a657c2bd49a77",
   "voice": "af_heart",
   "lang": "en-us",
@@ -4564,6 +5266,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "campechano"
+ },
+ {
+  "key": "0a70001959d0f9",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Thanks for inviting me."
  },
  {
   "key": "0a7780c565079c",
@@ -4650,6 +5358,12 @@
   "text": "I have to do my homework."
  },
  {
+  "key": "0aa0b827b27dc9",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I have two sisters."
+ },
+ {
   "key": "0aa1ac6e1682b4",
   "voice": "af_heart",
   "lang": "en-us",
@@ -4672,6 +5386,12 @@
   "voice": "af_bella",
   "lang": "en-us",
   "text": "Of course. The money will go back on your card within five working days."
+ },
+ {
+  "key": "0ab3107dd2d1e8",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Would you like to come?"
  },
  {
   "key": "0ab568df7e02ba",
@@ -4720,6 +5440,18 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Not only did she win, but she also broke the record."
+ },
+ {
+  "key": "0acdce4c4d5101",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "French"
+ },
+ {
+  "key": "0ad43778f689b7",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "tip"
  },
  {
   "key": "0ad478ae34caca",
@@ -4902,6 +5634,12 @@
   "text": "You had better see a doctor."
  },
  {
+  "key": "0b3b730e3920e1",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "student"
+ },
+ {
   "key": "0b3f364eea0a9b",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -4966,6 +5704,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "We visited Rome in 2022."
+ },
+ {
+  "key": "0b6483d51f5024",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He goes to bed late."
  },
  {
   "key": "0b70ffeeda77c2",
@@ -5112,6 +5856,18 @@
   "text": "Thank you. Could you email me a copy for my records?"
  },
  {
+  "key": "0bdb4e0b4d8925",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Turn left."
+ },
+ {
+  "key": "0be3abf91078e7",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She works in an office."
+ },
+ {
   "key": "0be5dfacbde496",
   "voice": "af_heart",
   "lang": "en-us",
@@ -5184,6 +5940,12 @@
   "text": "Aquí tienes. ¡Gracias!"
  },
  {
+  "key": "0c16f8da898c75",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "It is very cold in winter."
+ },
+ {
   "key": "0c19d83e662ccb",
   "voice": "ef_dora",
   "lang": "es",
@@ -5226,6 +5988,12 @@
   "text": "Sure. Small, medium or large?"
  },
  {
+  "key": "0c3db5760a282a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My school was near my house."
+ },
+ {
   "key": "0c3ebd39d5a11d",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -5260,6 +6028,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "large"
+ },
+ {
+  "key": "0c4accaa067356",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I am hungry."
  },
  {
   "key": "0c4c39d3befc82",
@@ -5334,10 +6108,22 @@
   "text": "la carta"
  },
  {
+  "key": "0c63a4343056ac",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "salary"
+ },
+ {
   "key": "0c641da53735a1",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "What time do you start work?"
+ },
+ {
+  "key": "0c678598a66bd4",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "A table for two, please."
  },
  {
   "key": "0c6c5bbbf147de",
@@ -5368,6 +6154,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "deception"
+ },
+ {
+  "key": "0c783855f1c343",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My sister loves dancing."
  },
  {
   "key": "0c799adc4e7597",
@@ -5422,6 +6214,18 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "The proposal was rejected, much to everyone’s surprise."
+ },
+ {
+  "key": "0c9286d8c0382b",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "This jacket is too small."
+ },
+ {
+  "key": "0c93cb8c4ee1a5",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She saw a good film yesterday."
  },
  {
   "key": "0c95d76eef0b00",
@@ -5514,6 +6318,12 @@
   "text": "I get up at seven o’clock."
  },
  {
+  "key": "0ccd8e10a59221",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Could we see the menu?"
+ },
+ {
   "key": "0cce5eb46ecf75",
   "voice": "em_alex",
   "lang": "es",
@@ -5524,6 +6334,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "In my opinion, it’s too expensive."
+ },
+ {
+  "key": "0cd11f932b9da4",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We live in a flat."
  },
  {
   "key": "0cd18a7e32f185",
@@ -5544,6 +6360,12 @@
   "text": "Her career really took off."
  },
  {
+  "key": "0cd6513ecbbb28",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My throat hurts."
+ },
+ {
   "key": "0cd6bc63849a8f",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -5554,6 +6376,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I’d like the fish as a main course."
+ },
+ {
+  "key": "0cdac6d363bf16",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The sky is cloudy."
  },
  {
   "key": "0cdb410801fea4",
@@ -5620,6 +6448,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "That’s great, thanks for your help."
+ },
+ {
+  "key": "0d058e98f4de69",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I went to the beach last weekend."
  },
  {
   "key": "0d0880aff1e13f",
@@ -5694,6 +6528,12 @@
   "text": "El año pasado estuve en Italia."
  },
  {
+  "key": "0d306c4fb77db2",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The post office is closed today."
+ },
+ {
   "key": "0d38bd3f67dd28",
   "voice": "af_heart",
   "lang": "en-us",
@@ -5710,6 +6550,12 @@
   "voice": "am_michael",
   "lang": "en-us",
   "text": "Hi. I’ve got a reservation for two nights. My name is Hugo Martin."
+ },
+ {
+  "key": "0d3b164618af07",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My father is tall."
  },
  {
   "key": "0d40524bdde880",
@@ -5760,6 +6606,12 @@
   "text": "un plazo muy ajustado"
  },
  {
+  "key": "0d64d317fd95c2",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The keys are on the table."
+ },
+ {
   "key": "0d652f014e0ef2",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -5776,6 +6628,12 @@
   "voice": "em_santa",
   "lang": "es",
   "text": "Visto así, no te falta razón. Aunque la solución no es nada sencilla."
+ },
+ {
+  "key": "0d6e8c85c2b3f7",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "nice"
  },
  {
   "key": "0d6f78a3182a2f",
@@ -5898,10 +6756,22 @@
   "text": "get rid of"
  },
  {
+  "key": "0dae3e97b0f29b",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "sleep"
+ },
+ {
   "key": "0db6642baf0b7d",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "No more than"
+ },
+ {
+  "key": "0db73b2df62e8d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "They watch TV in the evening."
  },
  {
   "key": "0db85325ebab14",
@@ -5940,6 +6810,12 @@
   "text": "Hello. Can I help you?"
  },
  {
+  "key": "0dc0a0bf7035b1",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "When I was young, I had a dog."
+ },
+ {
   "key": "0dc176b1fd587f",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -5970,6 +6846,12 @@
   "text": "Thank you! You’re welcome."
  },
  {
+  "key": "0dca91c7bc22bc",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "used to"
+ },
+ {
   "key": "0dcb17d61f5350",
   "voice": "am_michael",
   "lang": "en-us",
@@ -5986,6 +6868,18 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "¿Nos trae la cuenta?"
+ },
+ {
+  "key": "0de37497a63ecf",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Is this dish spicy?"
+ },
+ {
+  "key": "0de4b3c05cabf1",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Have you ever travelled abroad?"
  },
  {
   "key": "0de726ea88ac6b",
@@ -6078,6 +6972,12 @@
   "text": "Don’t cut corners on safety."
  },
  {
+  "key": "0e2c1211593a2c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The hotel is next to the beach."
+ },
+ {
   "key": "0e2c1a219cbcc7",
   "voice": "ef_dora",
   "lang": "es",
@@ -6156,6 +7056,12 @@
   "text": "Next, please!"
  },
  {
+  "key": "0e6b23d8f83048",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Have you got a bag?"
+ },
+ {
   "key": "0e6e163c7d5254",
   "voice": "bm_george",
   "lang": "en-gb",
@@ -6174,6 +7080,12 @@
   "text": "That’s great to hear. Is there anything I can do to help?"
  },
  {
+  "key": "0e779a6893155d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I still remember that day."
+ },
+ {
   "key": "0e791b62d35aec",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -6184,6 +7096,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "médico"
+ },
+ {
+  "key": "0e7c4e683d46fc",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Take an umbrella."
  },
  {
   "key": "0e82cfcb29e3c4",
@@ -6202,6 +7120,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "The reform brought about major changes."
+ },
+ {
+  "key": "0e88ee03d9ba36",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "They play the guitar."
  },
  {
   "key": "0e8df120e3daf1",
@@ -6282,6 +7206,12 @@
   "text": "The video went viral overnight."
  },
  {
+  "key": "0eada692a636b2",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Go straight on."
+ },
+ {
   "key": "0eae81cde4fc39",
   "voice": "af_heart",
   "lang": "en-us",
@@ -6360,6 +7290,12 @@
   "text": "come up with"
  },
  {
+  "key": "0ecfedde72b95b",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The office is closed on Mondays."
+ },
+ {
   "key": "0ed00653afbd7f",
   "voice": "af_heart",
   "lang": "en-us",
@@ -6382,6 +7318,12 @@
   "voice": "em_alex",
   "lang": "es",
   "text": "Son veinticuatro euros. Sale del andén cinco."
+ },
+ {
+  "key": "0edb47a401a559",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "What is the weather like in London?"
  },
  {
   "key": "0ede5f71089aa2",
@@ -6486,6 +7428,12 @@
   "text": "It was Tom who called you, not me."
  },
  {
+  "key": "0f25644b499b6f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Is there a garden?"
+ },
+ {
   "key": "0f2567a6e5fb8f",
   "voice": "ef_dora",
   "lang": "es",
@@ -6564,6 +7512,12 @@
   "text": "I have a doctor's appointment at ten."
  },
  {
+  "key": "0f4aba2b41b9f6",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "station"
+ },
+ {
   "key": "0f4bb3d38895e9",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -6586,6 +7540,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "A ver… Tiene la garganta muy roja. Parece una infección vírica."
+ },
+ {
+  "key": "0f523c2bc444dc",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "What do you do at the weekend?"
  },
  {
   "key": "0f53495747ad28",
@@ -6628,6 +7588,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Please come in and sit down."
+ },
+ {
+  "key": "0f6a0dd38c90ad",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Can you play chess?"
  },
  {
   "key": "0f6ac3eec24721",
@@ -6696,6 +7662,12 @@
   "text": "Teaching students to question and verify what these tools produce. That, arguably, is the critical thinking of the future."
  },
  {
+  "key": "0f862bfbb4e4cd",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "invite"
+ },
+ {
   "key": "0f867e581819b2",
   "voice": "af_heart",
   "lang": "en-us",
@@ -6712,6 +7684,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I think so. Why?"
+ },
+ {
+  "key": "0f8c1a320ffc03",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I do not work on Sundays."
  },
  {
   "key": "0f8cb88d284b7b",
@@ -6756,6 +7734,12 @@
   "text": "Yes, it’s served from seven to ten in the restaurant."
  },
  {
+  "key": "0fa46de54ef29f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Do you have this in blue?"
+ },
+ {
   "key": "0fa5d44cf1d8d4",
   "voice": "em_alex",
   "lang": "es",
@@ -6766,6 +7750,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "What would you propose instead?"
+ },
+ {
+  "key": "0faa63b008b07b",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Where is the nearest pharmacy?"
  },
  {
   "key": "0faae3a81fa6bc",
@@ -6822,6 +7812,12 @@
   "text": "Great. If you need anything, I’m at number twelve."
  },
  {
+  "key": "0fcf63d09a5d84",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "That sounds great!"
+ },
+ {
   "key": "0fd2886f265e1f",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -6876,6 +7872,12 @@
   "text": "un"
  },
  {
+  "key": "0ff2db471369db",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My brother is ten."
+ },
+ {
   "key": "0ff778fcdf399a",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -6886,6 +7888,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "sostenible"
+ },
+ {
+  "key": "0ffa65d5a223fe",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I eat an apple."
  },
  {
   "key": "0ffa811073806e",
@@ -6936,6 +7944,12 @@
   "text": "Un momento… Sí, una habitación doble para tres noches. ¿Me deja su pasaporte?"
  },
  {
+  "key": "100a64bf2e5739",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "These shoes are cheap."
+ },
+ {
   "key": "100eae2f6b47df",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -6958,6 +7972,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "bag"
+ },
+ {
+  "key": "101d0dca692377",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Excuse me, where is the bus stop?"
  },
  {
   "key": "10238965113d54",
@@ -7080,6 +8100,12 @@
   "text": "I'm still on the fence about moving abroad."
  },
  {
+  "key": "1050e64f9592f6",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I work from home on Fridays."
+ },
+ {
   "key": "1051ffdce1f540",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -7090,6 +8116,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "el agua"
+ },
+ {
+  "key": "10555aa90dcfec",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The cat is under the chair."
  },
  {
   "key": "1056524c364fbd",
@@ -7122,10 +8154,22 @@
   "text": "embarazada"
  },
  {
+  "key": "106588e4a9f27c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "pharmacy"
+ },
+ {
   "key": "1069047b694d39",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Medium, please."
+ },
+ {
+  "key": "106b0caf600eea",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "shirt"
  },
  {
   "key": "106cd8b2988184",
@@ -7150,6 +8194,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "lived"
+ },
+ {
+  "key": "106ef646a71e6a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "last"
  },
  {
   "key": "107034d54a56e8",
@@ -7344,6 +8394,12 @@
   "text": "He eventually found a job."
  },
  {
+  "key": "110e15c27a41c5",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "booking"
+ },
+ {
   "key": "111041b14bd5fc",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -7360,6 +8416,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "I saw her last Monday."
+ },
+ {
+  "key": "111920abfc89f8",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "bank"
  },
  {
   "key": "111b57790a4877",
@@ -7408,6 +8470,18 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "bear in mind"
+ },
+ {
+  "key": "112ce272dd72d9",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Let’s meet at the café."
+ },
+ {
+  "key": "113507216f0745",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "stayed"
  },
  {
   "key": "113614d56ab375",
@@ -7492,6 +8566,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "alquilar"
+ },
+ {
+  "key": "115bf1b853b112",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My son loves chocolate."
  },
  {
   "key": "115c4b60ecdb7f",
@@ -7590,6 +8670,12 @@
   "text": "situation"
  },
  {
+  "key": "11ab51f310793c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "There is a lot of wind on the coast."
+ },
+ {
   "key": "11ab78a2a19739",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -7638,6 +8724,12 @@
   "text": "Don’t count your chickens before they’ve hatched."
  },
  {
+  "key": "11b807ad328142",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We used to play in the garden."
+ },
+ {
   "key": "11b9096672ff8a",
   "voice": "ef_dora",
   "lang": "es",
@@ -7678,6 +8770,12 @@
   "voice": "bm_george",
   "lang": "en-gb",
   "text": "It’s my birthday, and I’m having a small party at my flat."
+ },
+ {
+  "key": "11cdb20c37f55e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "plan"
  },
  {
   "key": "11d1bcb2f409a4",
@@ -7728,10 +8826,22 @@
   "text": "Thank you, that’s very kind."
  },
  {
+  "key": "11f922cbd235ca",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She buys fruit at the market."
+ },
+ {
   "key": "1201eea03cf3cb",
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "The story made the headlines."
+ },
+ {
+  "key": "1202baf7d44561",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "tomorrow"
  },
  {
   "key": "12056b24e62706",
@@ -7744,6 +8854,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "The reform will have far-reaching consequences."
+ },
+ {
+  "key": "120d882e12a0be",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "bathroom"
  },
  {
   "key": "121b7606e89f8b",
@@ -7762,6 +8878,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "A María le dije la verdad."
+ },
+ {
+  "key": "121de76ecd3099",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "village"
  },
  {
   "key": "12206535c5cd18",
@@ -7794,6 +8916,12 @@
   "text": "My sister is a nurse."
  },
  {
+  "key": "123fc7da519eae",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She cooks very well."
+ },
+ {
   "key": "12463601c27aaa",
   "voice": "ef_dora",
   "lang": "es",
@@ -7804,6 +8932,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Ha dado mucho que hablar."
+ },
+ {
+  "key": "124b1c4307127f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "How are you?"
  },
  {
   "key": "124d09ebc63673",
@@ -7828,6 +8962,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Have you got the receipt?"
+ },
+ {
+  "key": "1258fe2aac6464",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He does not eat meat."
  },
  {
   "key": "125a8ae72c736f",
@@ -7908,6 +9048,12 @@
   "text": "parra"
  },
  {
+  "key": "1288abdeb47e4f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "It was too hot to go out."
+ },
+ {
   "key": "128d2dc983fe92",
   "voice": "af_heart",
   "lang": "en-us",
@@ -7936,6 +9082,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "She said (that) she was tired."
+ },
+ {
+  "key": "12adb4427c04a2",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "There is a table in the kitchen."
  },
  {
   "key": "12b27d5eb94ccb",
@@ -7974,6 +9126,12 @@
   "text": "Los precios bajarán paulatinamente."
  },
  {
+  "key": "12ee0bec4e0b07",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I am having a party next Friday."
+ },
+ {
   "key": "12f2cb4f30ae19",
   "voice": "af_heart",
   "lang": "en-us",
@@ -7996,6 +9154,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "banana"
+ },
+ {
+  "key": "12fc9b9e6ab31d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "headache"
  },
  {
   "key": "130625b7820836",
@@ -8062,6 +9226,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "And why are you interested in this position?"
+ },
+ {
+  "key": "132599f429fbaf",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We are a big family."
  },
  {
   "key": "1328bb98d28fe1",
@@ -8140,6 +9310,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "peña"
+ },
+ {
+  "key": "1359a8a77948d6",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Does she start early?"
  },
  {
   "key": "13659faf2af262",
@@ -8316,6 +9492,12 @@
   "text": "We need to consult all the stakeholders."
  },
  {
+  "key": "13bb6a7000fec5",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "This is my mother."
+ },
+ {
   "key": "13c84c24a944de",
   "voice": "af_heart",
   "lang": "en-us",
@@ -8340,6 +9522,12 @@
   "text": "quitar"
  },
  {
+  "key": "13d3f7ec88df88",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He hurt his leg playing football."
+ },
+ {
   "key": "13d87c9b8aada5",
   "voice": "af_heart",
   "lang": "en-us",
@@ -8358,6 +9546,12 @@
   "text": "Vuelve a intentarlo."
  },
  {
+  "key": "13e2d144a1f6ad",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "How about seven o’clock?"
+ },
+ {
   "key": "13eac895b5de0b",
   "voice": "af_heart",
   "lang": "en-us",
@@ -8374,6 +9568,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "tired"
+ },
+ {
+  "key": "13ee809ad0f872",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "early"
  },
  {
   "key": "13f97fc181d7f9",
@@ -8418,6 +9618,12 @@
   "text": "Se lo agradezco."
  },
  {
+  "key": "1409d494fba9f3",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "evening"
+ },
+ {
   "key": "1409e36a6a4097",
   "voice": "af_heart",
   "lang": "en-us",
@@ -8458,6 +9664,18 @@
   "voice": "am_michael",
   "lang": "en-us",
   "text": "Of course. I apologise for the confusion. I’ll update the form now."
+ },
+ {
+  "key": "14238fb0a1e165",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "flight"
+ },
+ {
+  "key": "1425ae7d0a6353",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I would like a tea, please."
  },
  {
   "key": "142808a2ab8bf9",
@@ -8502,10 +9720,22 @@
   "text": "I see where you’re coming from, Daniel, but I’m not sure that’s the right move just now."
  },
  {
+  "key": "1439e799e3af6b",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The food was delicious."
+ },
+ {
   "key": "143aee5a2050f3",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "road"
+ },
+ {
+  "key": "143fd8e7e36fd4",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "It rained all day."
  },
  {
   "key": "14407685df3624",
@@ -8568,6 +9798,12 @@
   "text": "I’m looking for my keys."
  },
  {
+  "key": "1465d9d980d983",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "What did you do on Saturday?"
+ },
+ {
   "key": "146c646695b2c6",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -8620,6 +9856,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "obfuscate"
+ },
+ {
+  "key": "148b72e4a1fa87",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "medicine"
  },
  {
   "key": "148d6c408506f7",
@@ -8676,6 +9918,12 @@
   "text": "caught"
  },
  {
+  "key": "14be587025b1a8",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She is my friend."
+ },
+ {
   "key": "14bf254680ce8e",
   "voice": "ef_dora",
   "lang": "es",
@@ -8694,6 +9942,12 @@
   "text": "He gave the document a perfunctory glance."
  },
  {
+  "key": "14c9b8688664dd",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We went to the sea every summer."
+ },
+ {
   "key": "14c9fd22e935a8",
   "voice": "ef_dora",
   "lang": "es",
@@ -8706,6 +9960,12 @@
   "text": "I could live with that."
  },
  {
+  "key": "14cb4013022232",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Her parents live in London."
+ },
+ {
   "key": "14d0b1d272e237",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -8716,6 +9976,18 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "There are two cats in the garden."
+ },
+ {
+  "key": "14d179f75fe381",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My favourite toy was a red bike."
+ },
+ {
+  "key": "14d22978dd3832",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "They bought a new car."
  },
  {
   "key": "14d74905e6edba",
@@ -8734,6 +10006,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "We’re running behind schedule."
+ },
+ {
+  "key": "14e9078c9dc0bf",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My house is small."
  },
  {
   "key": "14e92cbadbd600",
@@ -8760,10 +10038,22 @@
   "text": "La empresa ha despedido a diez personas."
  },
  {
+  "key": "14faee64a00657",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "chair"
+ },
+ {
   "key": "14fb374ba80125",
   "voice": "ef_dora",
   "lang": "es",
   "text": "El ayuntamiento está en la plaza."
+ },
+ {
+  "key": "14fd034b6a312c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Where is the station?"
  },
  {
   "key": "14fde7c1d46f1e",
@@ -8848,6 +10138,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "The exam was a piece of cake."
+ },
+ {
+  "key": "15301370987420",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We are students."
  },
  {
   "key": "1530db849d29fc",
@@ -9006,6 +10302,12 @@
   "text": "Yes. These paracetamol tablets are good. Are you taking any other medicine?"
  },
  {
+  "key": "15851f1609187c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We are going to the cinema together."
+ },
+ {
   "key": "1588ed2c64f566",
   "voice": "ef_dora",
   "lang": "es",
@@ -9144,6 +10446,18 @@
   "text": "It rains a lot here."
  },
  {
+  "key": "15c966cf7f13b6",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I am too ill to go to work."
+ },
+ {
+  "key": "15cd0650065dbe",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "You must not drink alcohol with it."
+ },
+ {
   "key": "15d1637c4541a5",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -9160,6 +10474,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I can’t put up with this noise any more."
+ },
+ {
+  "key": "15dc4711cc5f88",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "waiter"
  },
  {
   "key": "15dd55d474ebb5",
@@ -9210,6 +10530,12 @@
   "text": "The government is grappling with inflation."
  },
  {
+  "key": "15f11de0323249",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Where are the changing rooms?"
+ },
+ {
   "key": "15f14896785941",
   "voice": "af_heart",
   "lang": "en-us",
@@ -9250,6 +10576,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "The actual cost was much higher."
+ },
+ {
+  "key": "160539c284ec7c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The museum is near the park."
  },
  {
   "key": "1607936af6e3fc",
@@ -9304,6 +10636,18 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "¿Tiene algo para eso?"
+ },
+ {
+  "key": "1624cb75b85656",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He is looking for a job."
+ },
+ {
+  "key": "16296fa0cbc12f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "You are very kind."
  },
  {
   "key": "162d39e2497eec",
@@ -9382,6 +10726,18 @@
   "voice": "em_santa",
   "lang": "es",
   "text": "Hecho. Y si necesita cualquier cosa, ya sabe dónde estamos."
+ },
+ {
+  "key": "166ca517f1249f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "street"
+ },
+ {
+  "key": "166dae81acf75f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "apple"
  },
  {
   "key": "166f8c6337d139",
@@ -9492,6 +10848,12 @@
   "text": "In the meantime"
  },
  {
+  "key": "16a9128815d195",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My name is Léa."
+ },
+ {
   "key": "16a9ed88c484ed",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -9508,6 +10870,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "I have breakfast at seven."
+ },
+ {
+  "key": "16cae9ffbe94fa",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "platform"
  },
  {
   "key": "16d298a3984838",
@@ -9564,6 +10932,18 @@
   "text": "My parents are in the kitchen."
  },
  {
+  "key": "17047b862cb4c2",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Maybe next time."
+ },
+ {
+  "key": "17084abc340180",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I would like the fish, please."
+ },
+ {
   "key": "17087796f8d74c",
   "voice": "ef_dora",
   "lang": "es",
@@ -9586,6 +10966,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "rent"
+ },
+ {
+  "key": "171ef80213c62c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We go to the cinema on Fridays."
  },
  {
   "key": "1722b29f09012d",
@@ -9672,6 +11058,12 @@
   "text": "sit"
  },
  {
+  "key": "1744e1df7da978",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "What time is it?"
+ },
+ {
   "key": "17454dcc7ddf09",
   "voice": "af_heart",
   "lang": "en-us",
@@ -9712,6 +11104,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Si tuviera dinero, me compraría una casa en la playa."
+ },
+ {
+  "key": "1753f8f6f53fa4",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "How much is this shirt?"
  },
  {
   "key": "175406db5b49ca",
@@ -9804,6 +11202,12 @@
   "text": "busy"
  },
  {
+  "key": "179fc6003366c4",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "football"
+ },
+ {
   "key": "17a1c71cf79c14",
   "voice": "af_heart",
   "lang": "en-us",
@@ -9826,6 +11230,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "todavía"
+ },
+ {
+  "key": "17ab801180ae1f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "There is a shop in this street."
  },
  {
   "key": "17ab88ab862a69",
@@ -9864,6 +11274,30 @@
   "text": "llamar"
  },
  {
+  "key": "17c4c0ff4bde63",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I met an old friend in town."
+ },
+ {
+  "key": "17c96aa4558883",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "film"
+ },
+ {
+  "key": "17cba5ec1fb95d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "swim"
+ },
+ {
+  "key": "17d25df52ae84d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Open the window."
+ },
+ {
   "key": "17d2a81dd3f5f6",
   "voice": "af_heart",
   "lang": "en-us",
@@ -9874,6 +11308,12 @@
   "voice": "em_alex",
   "lang": "es",
   "text": "Encantado, yo soy Pablo. ¿De dónde eres?"
+ },
+ {
+  "key": "17d6996740ceca",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Are you from Paris?"
  },
  {
   "key": "17dc24847d9dd6",
@@ -9948,6 +11388,12 @@
   "text": "coser"
  },
  {
+  "key": "1813286d05837f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "See you tomorrow!"
+ },
+ {
   "key": "18135fc82eb7af",
   "voice": "ef_dora",
   "lang": "es",
@@ -10012,6 +11458,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "soslayar"
+ },
+ {
+  "key": "183c2c726b56fc",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "abroad"
  },
  {
   "key": "183e5fdd000f1a",
@@ -10084,6 +11536,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "assist"
+ },
+ {
+  "key": "185cb3ba8c8be1",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We like cheese."
  },
  {
   "key": "18615969555853",
@@ -10170,6 +11628,12 @@
   "text": "It’s cheap. However, it’s not very good."
  },
  {
+  "key": "1886aba35bb529",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "There is no sofa in the living room."
+ },
+ {
   "key": "1889ba2cbb77ef",
   "voice": "am_michael",
   "lang": "en-us",
@@ -10194,10 +11658,28 @@
   "text": "La empresa va a ampliar la plantilla."
  },
  {
+  "key": "189a15d728929d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Do you have anything for a cold?"
+ },
+ {
+  "key": "189a2ebcea9229",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "shoes"
+ },
+ {
   "key": "189eeca3f5d7e0",
   "voice": "ef_dora",
   "lang": "es",
   "text": "Es caro; sin embargo, merece la pena."
+ },
+ {
+  "key": "18a271f774d883",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I will call you when I arrive."
  },
  {
   "key": "18a3777ccf457b",
@@ -10228,6 +11710,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "now"
+ },
+ {
+  "key": "18ab8bac0d22ad",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Can I have some water, please?"
  },
  {
   "key": "18b20854b40113",
@@ -10326,6 +11814,18 @@
   "text": "That would be great. But all my clothes are in it."
  },
  {
+  "key": "18d11199dd21d8",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "son"
+ },
+ {
+  "key": "18d248b99e2754",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "remember"
+ },
+ {
   "key": "18d5156c0fc385",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -10362,6 +11862,12 @@
   "text": "We met ten years ago."
  },
  {
+  "key": "18eeccfdcb0cc3",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "bedroom"
+ },
+ {
   "key": "18ef4e339f7d0c",
   "voice": "af_heart",
   "lang": "en-us",
@@ -10372,6 +11878,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I'm looking forward to seeing you."
+ },
+ {
+  "key": "18f134dd750293",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "cheese"
  },
  {
   "key": "18f18c68cb1756",
@@ -10420,6 +11932,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "grass"
+ },
+ {
+  "key": "190ebb81e82f33",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "met"
  },
  {
   "key": "1917c021011e20",
@@ -10506,6 +12024,12 @@
   "text": "How much is it?"
  },
  {
+  "key": "194f84a5f13718",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Do you like reading?"
+ },
+ {
   "key": "1951b6bf7a9c32",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -10516,6 +12040,18 @@
   "voice": "bm_lewis",
   "lang": "en-gb",
   "text": "Fair enough. Do you know anyone who might be up for it?"
+ },
+ {
+  "key": "1955ecefe53828",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The kitchen is very clean."
+ },
+ {
+  "key": "195a7fe2866935",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Call an ambulance!"
  },
  {
   "key": "195cabc2782383",
@@ -10536,10 +12072,22 @@
   "text": "needed"
  },
  {
+  "key": "1967f238545f3c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My colleagues are very friendly."
+ },
+ {
   "key": "196b797ef086cc",
   "voice": "ef_dora",
   "lang": "es",
   "text": "canción"
+ },
+ {
+  "key": "196db36474397c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "meet"
  },
  {
   "key": "196e37cb1ffae0",
@@ -10620,6 +12168,18 @@
   "text": "Can I assist you with your bags?"
  },
  {
+  "key": "19957a02a1e6aa",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The bathroom is upstairs."
+ },
+ {
+  "key": "19962da8f49eee",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We eat dinner at seven."
+ },
+ {
   "key": "1998d624e0c700",
   "voice": "af_heart",
   "lang": "en-us",
@@ -10636,6 +12196,12 @@
   "voice": "em_santa",
   "lang": "es",
   "text": "Hemos estudiado su propuesta y, sin ambages, le diré que el precio nos parece elevado."
+ },
+ {
+  "key": "199e0a01d06190",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "rest"
  },
  {
   "key": "199e4a4eef02dd",
@@ -10710,10 +12276,22 @@
   "text": "Actually, I prefer tea."
  },
  {
+  "key": "19b4a5fa58316f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I am going to visit Scotland in July."
+ },
+ {
   "key": "19b97512119c39",
   "voice": "bm_george",
   "lang": "en-gb",
   "text": "Teaching students to question and verify what these tools produce. That, arguably, is the critical thinking of the future."
+ },
+ {
+  "key": "19bf2c199c4672",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "This project is more difficult than the last one."
  },
  {
   "key": "19c1c894ac4ebc",
@@ -10944,6 +12522,12 @@
   "text": "You shouldn’t have! Red is perfect, we’re having lamb."
  },
  {
+  "key": "1a30de123af931",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "They have a son and a daughter."
+ },
+ {
   "key": "1a340c703c00d3",
   "voice": "ef_dora",
   "lang": "es",
@@ -10956,10 +12540,22 @@
   "text": "The weather is lovely today."
  },
  {
+  "key": "1a3aff5617bccb",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He plays football on Saturdays."
+ },
+ {
   "key": "1a3b052ab7046a",
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "She achieved her goal."
+ },
+ {
+  "key": "1a3e619331b1c9",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Are you ready to order?"
  },
  {
   "key": "1a4275ada8d664",
@@ -11070,6 +12666,12 @@
   "text": "world"
  },
  {
+  "key": "1a891a0b3ae352",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "table"
+ },
+ {
   "key": "1a898f5ef87602",
   "voice": "af_heart",
   "lang": "en-us",
@@ -11166,6 +12768,12 @@
   "text": "Si hubiera sabido que venías, habría preparado algo."
  },
  {
+  "key": "1abeaafa5891d5",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I did not order this."
+ },
+ {
   "key": "1abf8d450affc3",
   "voice": "af_heart",
   "lang": "en-us",
@@ -11182,6 +12790,18 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Me molesta que la gente hable durante la película."
+ },
+ {
+  "key": "1ac5cb0352550b",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He is a teacher."
+ },
+ {
+  "key": "1ac64a089fbab3",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Life was simpler then."
  },
  {
   "key": "1ac76149396eb6",
@@ -11214,6 +12834,12 @@
   "text": "Hay un tren a las diez y cuarto. Llega a las once menos diez."
  },
  {
+  "key": "1ad6e2e849af21",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Breakfast is ready."
+ },
+ {
   "key": "1ad769e669d50a",
   "voice": "em_alex",
   "lang": "es",
@@ -11238,6 +12864,12 @@
   "text": "¿Está lejos de aquí?"
  },
  {
+  "key": "1adf46071e1d18",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We are going to rent a car."
+ },
+ {
   "key": "1ae18f15e68cfb",
   "voice": "em_alex",
   "lang": "es",
@@ -11248,6 +12880,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "I’m a nurse."
+ },
+ {
+  "key": "1ae3e30c1fd88d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Her husband is from Spain."
  },
  {
   "key": "1ae63e06d06d75",
@@ -11368,6 +13006,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "She's not one to mince her words."
+ },
+ {
+  "key": "1b30e2c4f04ffd",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Did you have a nice weekend?"
  },
  {
   "key": "1b311e3ecca151",
@@ -11532,6 +13176,12 @@
   "text": "¿El libro? Lo tengo aquí."
  },
  {
+  "key": "1b6bd972d3ab24",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "visited"
+ },
+ {
   "key": "1b6d1858cdc294",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -11578,6 +13228,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Me pongo nervioso antes de los exámenes."
+ },
+ {
+  "key": "1b7fb3493aa979",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I am going to stay in and relax."
  },
  {
   "key": "1b8728c86b7306",
@@ -11706,6 +13362,12 @@
   "text": "general"
  },
  {
+  "key": "1bca3498eed67a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "yesterday"
+ },
+ {
   "key": "1bcb3ff4e0bd0f",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -11716,6 +13378,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "pena"
+ },
+ {
+  "key": "1bcd24881706a1",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "milk"
  },
  {
   "key": "1bcdbed039e65f",
@@ -11782,6 +13450,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "peso"
+ },
+ {
+  "key": "1beabf80277f2f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Hello, I am Tom."
  },
  {
   "key": "1beb81822505c7",
@@ -11862,6 +13536,12 @@
   "text": "En cuanto al precio, lo hablamos mañana."
  },
  {
+  "key": "1c1f6f23c08162",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I stayed at home on Sunday."
+ },
+ {
   "key": "1c25ad9c06d144",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -11934,6 +13614,12 @@
   "text": "I’ve applied for a job in Dublin."
  },
  {
+  "key": "1c51000d04b22c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We missed the last bus."
+ },
+ {
   "key": "1c5a6155b5a0d8",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -11994,6 +13680,12 @@
   "text": "She said she’d help, and she did."
  },
  {
+  "key": "1c6f6d09dd1d04",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Shall I book a table?"
+ },
+ {
   "key": "1c72cb489a9cdf",
   "voice": "ef_dora",
   "lang": "es",
@@ -12004,6 +13696,18 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "la vaca"
+ },
+ {
+  "key": "1c8211a6126abc",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "We visited my grandparents."
+ },
+ {
+  "key": "1c846ebd562725",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I think it will stop raining soon."
  },
  {
   "key": "1c86098c14f9c9",
@@ -12078,10 +13782,22 @@
   "text": "run"
  },
  {
+  "key": "1c983bab84d48e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I usually finish at half past five."
+ },
+ {
   "key": "1c986f0cf86a21",
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "Sorry, I'm busy right now."
+ },
+ {
+  "key": "1c99e123ff879d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My room is next to the bathroom."
  },
  {
   "key": "1c9a1c2bafcdeb",
@@ -12144,6 +13860,12 @@
   "text": "Me explicó que había perdido el móvil en el tren."
  },
  {
+  "key": "1cbb1b50097527",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The shop opens at nine."
+ },
+ {
   "key": "1cbbb9e58fddb5",
   "voice": "ef_dora",
   "lang": "es",
@@ -12190,6 +13912,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Desempeña un cargo de responsabilidad."
+ },
+ {
+  "key": "1ccd3327db3da0",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I feel much better today."
  },
  {
   "key": "1cd1ead770e3a0",
@@ -12294,6 +14022,12 @@
   "text": "church"
  },
  {
+  "key": "1cefb286adfaa1",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "This soup is hot."
+ },
+ {
   "key": "1cf00949676627",
   "voice": "ef_dora",
   "lang": "es",
@@ -12316,6 +14050,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "los entresijos"
+ },
+ {
+  "key": "1cfebc6e5e1087",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She is the best manager in the team."
  },
  {
   "key": "1d05406d86e8f0",
@@ -12444,10 +14184,22 @@
   "text": "fill"
  },
  {
+  "key": "1d45b9a12255c6",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I am from Lyon."
+ },
+ {
   "key": "1d48f11d514c04",
   "voice": "af_bella",
   "lang": "en-us",
   "text": "Hi there, can I help you?"
+ },
+ {
+  "key": "1d4f9e07235098",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I like music."
  },
  {
   "key": "1d513172a3b0f3",
@@ -12550,6 +14302,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "¿Has estado alguna vez en Cuba?"
+ },
+ {
+  "key": "1d740e8ef5f74f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I cleaned the whole flat."
  },
  {
   "key": "1d74b81d08b716",
@@ -12690,6 +14448,12 @@
   "text": "I drink coffee every morning."
  },
  {
+  "key": "1dca93baa710db",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I love my family."
+ },
+ {
   "key": "1dcbb6d53de29e",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -12718,6 +14482,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "What if we kept most of the budget but shifted it towards the channels that actually perform, like social media?"
+ },
+ {
+  "key": "1de33c3fe47c63",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Do you want some milk?"
  },
  {
   "key": "1ded4a5fe5be14",
@@ -12756,6 +14526,12 @@
   "text": "bed"
  },
  {
+  "key": "1df3f97457ce20",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "water"
+ },
+ {
   "key": "1df46c5da7c5e6",
   "voice": "af_heart",
   "lang": "en-us",
@@ -12772,6 +14548,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "development"
+ },
+ {
+  "key": "1dfa338b26cf23",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I want to buy a red dress."
  },
  {
   "key": "1dfa4e90486821",
@@ -12822,6 +14604,12 @@
   "text": "look forward to"
  },
  {
+  "key": "1e06bc854b1923",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "bought"
+ },
+ {
   "key": "1e0bc8654ee17f",
   "voice": "af_heart",
   "lang": "en-us",
@@ -12856,6 +14644,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "food"
+ },
+ {
+  "key": "1e22642cbb6804",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "starter"
  },
  {
   "key": "1e249c73d0f35f",
@@ -12946,6 +14740,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "We are witnessing the inexorable rise of online shopping."
+ },
+ {
+  "key": "1e56c7ef2e03f4",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "maybe"
  },
  {
   "key": "1e5b11281cc951",
@@ -13062,6 +14862,18 @@
   "text": "appointment"
  },
  {
+  "key": "1e89f725f6b841",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "It is too expensive."
+ },
+ {
+  "key": "1e8a7e8b988f0e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "His wife is a doctor."
+ },
+ {
   "key": "1e8c59f684b815",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -13072,6 +14884,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "El asunto resultó harto complicado."
+ },
+ {
+  "key": "1e927763186529",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The weather was beautiful."
  },
  {
   "key": "1e971d51faf2c1",
@@ -13188,6 +15006,12 @@
   "text": "I’m looking for a role with more responsibility, and your company has a great reputation for training its staff."
  },
  {
+  "key": "1edcb0f74da5c4",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Does this bus go to the centre?"
+ },
+ {
   "key": "1ee4ac2dd9b757",
   "voice": "ef_dora",
   "lang": "es",
@@ -13230,6 +15054,12 @@
   "text": "I have an apple in my bag."
  },
  {
+  "key": "1f0ea98714faca",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She has a fever."
+ },
+ {
   "key": "1f0fc635e7931a",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -13248,6 +15078,12 @@
   "text": "What did you have in mind?"
  },
  {
+  "key": "1f1584844e7054",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "left"
+ },
+ {
   "key": "1f1a5a69288534",
   "voice": "em_alex",
   "lang": "es",
@@ -13264,6 +15100,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "double-edged sword"
+ },
+ {
+  "key": "1f20ea8cd94d8e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "shop"
  },
  {
   "key": "1f276e9c0342eb",
@@ -13290,10 +15132,28 @@
   "text": "Hi! What can I get you?"
  },
  {
+  "key": "1f2c58574cd145",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I am allergic to nuts."
+ },
+ {
   "key": "1f35deee9332a4",
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "The comfortable vegetable is in the island."
+ },
+ {
+  "key": "1f37af9a04e144",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "friend"
+ },
+ {
+  "key": "1f3d37e4960e0e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Is it far from here?"
  },
  {
   "key": "1f3ec8379eb2aa",
@@ -13326,6 +15186,18 @@
   "text": "The exam was a piece of cake."
  },
  {
+  "key": "1f47fc2bc02e6d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "price"
+ },
+ {
+  "key": "1f5249604a754a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My boss is on holiday."
+ },
+ {
   "key": "1f552755492321",
   "voice": "ef_dora",
   "lang": "es",
@@ -13350,6 +15222,12 @@
   "text": "hair"
  },
  {
+  "key": "1f60ec0fc79f20",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "You should rest for a few days."
+ },
+ {
   "key": "1f61ba4402c329",
   "voice": "ef_dora",
   "lang": "es",
@@ -13372,6 +15250,18 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "hungry"
+ },
+ {
+  "key": "1f655cad8a8fae",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I remember my first teacher."
+ },
+ {
+  "key": "1f6bab045df68b",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I used to be very shy."
  },
  {
   "key": "1f6cbde5b4a84b",
@@ -13434,6 +15324,18 @@
   "text": "Mi hermano es tímido; yo, en cambio, hablo con todo el mundo."
  },
  {
+  "key": "1f914356632661",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "snow"
+ },
+ {
+  "key": "1f9183cf8f5d6d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Is service included?"
+ },
+ {
   "key": "1f93f86d5619a2",
   "voice": "ef_dora",
   "lang": "es",
@@ -13456,6 +15358,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "fill"
+ },
+ {
+  "key": "1f9a32c073b4f0",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "That is twelve pounds, please."
  },
  {
   "key": "1f9f65bd254086",
@@ -13506,6 +15414,12 @@
   "text": "Hang on"
  },
  {
+  "key": "1fb62a4c40b16c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "bread"
+ },
+ {
   "key": "1fb6f1b1673761",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -13534,6 +15448,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "el libro, los libros"
+ },
+ {
+  "key": "1fce39df819997",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I get up at seven."
  },
  {
   "key": "1fd029938d7a73",
@@ -13600,6 +15520,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Soy de Marsella, pero vivo en Madrid."
+ },
+ {
+  "key": "1ffd3fb2b6e6b1",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I am just looking, thank you."
  },
  {
   "key": "1ffdc504a6c7d6",

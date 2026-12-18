@@ -151,4 +151,39 @@ t('badges multilingues', () => {
   const es = badgeList({ langLevels: { es: { level: 'C1', detected: 'C1' } } })
   assert.ok(es.find((x) => x.id === 'boussole').earned && es.find((x) => x.id === 'sommet').earned, 'le test de niveau en espagnol compte')
 })
+const P = await import(R + 'lib/path.js')
+t('parcours : séances, examen, déblocage', () => {
+  for (const lvl of ['A1', 'A2']) {
+    const units = P.unitsOf('en', lvl)
+    assert.equal(units.length, 8, lvl)
+    assert.equal(new Set(units.map((u) => u.id)).size, 8)
+    for (const u of units) {
+      assert.ok(u.words.length >= 8 && u.sentences.length >= 12, u.id)
+      for (let k = 0; k < P.SESSIONS_PER_UNIT; k++) {
+        const ex = P.buildSession(u, k)
+        assert.ok(ex.length >= 10, `${u.id} séance ${k}`)
+        for (const e of ex) {
+          if (e.type === 'build' || e.type === 'listen') { const bank = [...e.bank]; for (const t of P.tokens(e.answer)) { const i = bank.indexOf(t); assert.ok(i >= 0, `${e.key} : mot « ${t} » absent`); bank.splice(i, 1) } }
+          if (e.type === 'choice' || e.type === 'blank') { assert.ok(e.options.includes(e.answer), e.key); assert.equal(new Set(e.options).size, e.options.length, e.key) }
+        }
+      }
+    }
+    assert.equal(P.buildExam('en', lvl).length, P.EXAM_SIZE)
+  }
+  assert.ok(P.sameAnswer("I'm fine, thank you", 'I am fine, thank you.') && P.sameAnswer('dont forget', "Don't forget") === false)
+  assert.ok(P.sameAnswer("Don't forget your passport", 'Do not forget your passport.'))
+  const empty = P.cleanPath(null)
+  assert.equal(P.unlockedLevel('en', empty, null), 'A1')
+  assert.equal(P.unlockedLevel('en', empty, 'B1'), 'B1', 'le test de niveau ouvre son niveau')
+  assert.equal(P.unlockedLevel('en', { done: {}, exams: ['en-A1'] }, null), 'A2', 'examen A1 réussi → A2 ouvert')
+  let st = P.levelState('en', 'A1', empty, null)
+  assert.ok(st.units[0].unlocked && !st.units[1].unlocked && !st.allDone)
+  st = P.levelState('en', 'A1', P.cleanPath({ done: { 'a1-hello': 5 } }), null)
+  assert.ok(st.units[1].unlocked && !st.units[2].unlocked, 'unité suivante ouverte après 5 séances')
+  assert.ok(!P.levelState('en', 'A2', empty, null).open, 'A2 fermé tant que l’examen A1 n’est pas réussi')
+  const all = Object.fromEntries(P.unitsOf('en', 'A1').map((u) => [u.id, 5]))
+  assert.deepEqual(P.nextSession('en', { done: all, exams: [] }, null), { level: 'A1', exam: true })
+  assert.deepEqual(P.mergePath({ done: { 'a1-hello': 2 }, exams: [] }, { done: { 'a1-hello': 4, 'a1-food': 1 }, exams: ['en-A1'] }), { done: { 'a1-food': 1, 'a1-hello': 4 }, exams: ['en-A1'] })
+  assert.deepEqual(P.cleanPath({ done: { 'a1-hello': 99, 'BAD ID': 2 }, exams: ['en-A1', 'x'] }), { done: { 'a1-hello': 5 }, exams: ['en-A1'] })
+})
 console.log(`\n${n} tests réussis`)

@@ -36,7 +36,12 @@ const EN = collect(content('en'), ['Break the ice', 'Could you tell me how to ge
 const ES = collect(content('es'), ['Ser pan comido', '¿Me podría decir cómo llegar a la estación, por favor?'])
 
 const out = new Map()
-const jobs = [...['UK', 'US'].flatMap((a) => EN.map((x) => [a, ...x])), ...ES.map((x) => ['ES', ...x])]
+// Parcours (séances) : mots et phrases, voix américaine (celle des séances).
+const { allUnits } = await import(R('lib/path.js'))
+const PATH = []
+for (const u of allUnits('en')) { u.words.forEach(([w]) => PATH.push([cleanText(w), 'f'])); u.sentences.forEach(([en]) => PATH.push([cleanText(en), 'f'])) }
+
+const jobs = [...PATH.map((x) => ['US', ...x]), ...['UK', 'US'].flatMap((a) => EN.map((x) => [a, ...x])), ...ES.map((x) => ['ES', ...x])]
 for (const [accent, text, role] of jobs) {
   const key = audioKey(text, accent, role)
   out.set(key, { key, voice: voiceFor(accent, role), lang: LANG[accent], text })

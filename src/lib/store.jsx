@@ -6,6 +6,7 @@ import { cleanProfile, mergeProfile, goalXp } from './profile.js'
 import { cleanLang, cleanLangLevels, mergeLangLevels } from './lang.js'
 import { resetToken } from './links.js'
 import { track } from './analytics.js'
+import { cleanPath, mergePath, SESSIONS_PER_UNIT } from './path.js'
 import { setSpeechLang } from './speech.js'
 
 const KEY = 'linguaflow:v1'
@@ -30,6 +31,8 @@ export function AppProvider({ children }) {
   const [profile, setProfile] = useState(() => cleanProfile(saved.profile))
   const [lang, setLangState] = useState(() => cleanLang(saved.lang))
   const [langLevels, setLangLevels] = useState(() => cleanLangLevels(saved.langLevels))
+  // Parcours : séances terminées par unité et examens de niveau réussis.
+  const [path, setPath] = useState(() => cleanPath(saved.path))
   const [placementOpen, setPlacementOpen] = useState(false)
   // Lien « mot de passe oublié » reçu par e-mail : la fenêtre du compte s'ouvre sur le choix du nouveau mot de passe.
   const [resetTok, setResetTok] = useState(resetToken)
@@ -43,21 +46,21 @@ export function AppProvider({ children }) {
     root.classList.toggle('dark', theme === 'dark')
     root.style.colorScheme = theme
   }, [theme])
-  useEffect(() => { write({ theme, level, detected, xp, learned, bestStreak, days, lessonsDone, review, pronDone, dialoguesDone, badgesSeen, profile, lang, langLevels }) }, [theme, level, detected, xp, learned, bestStreak, days, lessonsDone, review, pronDone, dialoguesDone, badgesSeen, profile, lang, langLevels])
+  useEffect(() => { write({ theme, level, detected, xp, learned, bestStreak, days, lessonsDone, review, pronDone, dialoguesDone, badgesSeen, profile, lang, langLevels, path }) }, [theme, level, detected, xp, learned, bestStreak, days, lessonsDone, review, pronDone, dialoguesDone, badgesSeen, profile, lang, langLevels, path])
   useEffect(() => { setSpeechLang(lang); document.documentElement.lang = 'fr'; document.documentElement.dataset.learn = lang }, [lang])
 
   /* ---------- Synchronisation de la progression avec le compte ---------- */
-  const snapshot = { level, detected, xp, learned, bestStreak, days, lessonsDone, review, pronDone, dialoguesDone, badgesSeen, profile, lang, langLevels, theme }
+  const snapshot = { level, detected, xp, learned, bestStreak, days, lessonsDone, review, pronDone, dialoguesDone, badgesSeen, profile, lang, langLevels, path, theme }
   const applyProgress = useCallback((p) => {
     if (!p) return
     setLevel(p.level); setDetected(p.detected); setXp(p.xp); setLearned(p.learned); setBestStreak(p.bestStreak); setDays(cleanDays(p.days)); setLessonsDone(cleanLessons(p.lessonsDone)); setReview(cleanReview(p.review))
-    setPronDone(cleanIds(p.pronDone, 'pron')); setDialoguesDone(cleanIds(p.dialoguesDone, 'dialogue')); setBadgesSeen(cleanIds(p.badgesSeen, 'badge')); setProfile(cleanProfile(p.profile)); setLangState(cleanLang(p.lang)); setLangLevels(cleanLangLevels(p.langLevels))
+    setPronDone(cleanIds(p.pronDone, 'pron')); setDialoguesDone(cleanIds(p.dialoguesDone, 'dialogue')); setBadgesSeen(cleanIds(p.badgesSeen, 'badge')); setProfile(cleanProfile(p.profile)); setLangState(cleanLang(p.lang)); setLangLevels(cleanLangLevels(p.langLevels)); setPath(cleanPath(p.path))
   }, [])
   // Réponse du serveur : ne fait jamais reculer ce qui a progressé pendant l'envoi.
   const absorb = useCallback((p) => {
     if (!p) return
     setXp((v) => Math.max(v, p.xp)); setLearned((v) => Math.max(v, p.learned)); setBestStreak((v) => Math.max(v, p.bestStreak)); setDays((d) => mergeDays(d, p.days)); setLessonsDone((l) => mergeLessons(l, p.lessonsDone)); setReview((r) => mergeReview(r, p.review))
-    setPronDone((l) => mergeIds(l, p.pronDone, 'pron')); setDialoguesDone((l) => mergeIds(l, p.dialoguesDone, 'dialogue')); setBadgesSeen((l) => mergeIds(l, p.badgesSeen, 'badge')); setProfile((pr) => mergeProfile(p.profile, pr)); setLangLevels((v) => mergeLangLevels(p.langLevels, v))
+    setPronDone((l) => mergeIds(l, p.pronDone, 'pron')); setDialoguesDone((l) => mergeIds(l, p.dialoguesDone, 'dialogue')); setBadgesSeen((l) => mergeIds(l, p.badgesSeen, 'badge')); setProfile((pr) => mergeProfile(p.profile, pr)); setLangLevels((v) => mergeLangLevels(p.langLevels, v)); setPath((v) => mergePath(v, p.path))
     setDetected((d) => d || p.detected)
   }, [])
   // Progression du compte + progression de cet appareil : les compteurs ne reculent jamais.
@@ -78,6 +81,7 @@ export function AppProvider({ children }) {
     // Comme le niveau : à la connexion, la langue et les niveaux enregistrés sur le compte priment.
     lang: cleanLang(server.lang || local.lang),
     langLevels: mergeLangLevels(local.langLevels, server.langLevels),
+    path: mergePath(server.path, local.path),
     theme: local.theme,
   } : local
   const signedIn = useCallback(async (data, local) => {
@@ -121,7 +125,7 @@ export function AppProvider({ children }) {
     return () => clearTimeout(t)
   }, [snapKey, account.status, absorb])
 
-  const resetProgress = () => { setLevel('A1'); setDetected(null); setXp(0); setLearned(0); setBestStreak(0); setDays({}); setLessonsDone([]); setReview({}); setPronDone([]); setDialoguesDone([]); setBadgesSeen([]); setProfile(cleanProfile(null)); setLangLevels(cleanLangLevels(null)) }
+  const resetProgress = () => { setLevel('A1'); setDetected(null); setXp(0); setLearned(0); setBestStreak(0); setDays({}); setLessonsDone([]); setReview({}); setPronDone([]); setDialoguesDone([]); setBadgesSeen([]); setProfile(cleanProfile(null)); setLangLevels(cleanLangLevels(null)); setPath(cleanPath(null)) }
   const accountActions = {
     register: async (email, password) => { const d = await api.register(email, password, snapshot); track('signup'); return signedIn(d, snapshot) },
     login: async (email, password) => signedIn(await api.login(email, password), snapshot),
@@ -166,6 +170,9 @@ export function AppProvider({ children }) {
   }, [lang])
   const value = {
     lang, setLang: (l) => setLangState(cleanLang(l)), langLevels, detectedEn: detected,
+    path,
+    completeSession: (unitId, n) => { track('lesson'); setPath((p) => cleanPath({ ...p, done: { ...p.done, [unitId]: Math.min(SESSIONS_PER_UNIT, Math.max(p.done[unitId] || 0, n + 1)) } })) },
+    passExam: (lg, lvl) => setPath((p) => cleanPath({ ...p, exams: [...p.exams, `${lg}-${lvl}`] })),
     theme, toggleTheme: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
     level: cur.level, setLevel: setCurLevel, detected: cur.detected, setDetected: setCurDetected, xp, addXp, days,
     lessonsDone, completeLesson: (id) => { track('lesson'); setLessonsDone((l) => mergeLessons(l, [id])) },

@@ -38,6 +38,8 @@ jobs:
         run: npm run test:voice
       - name: Accueil des nouveaux visiteurs
         run: npm run test:onboarding
+      - name: Parcours (séance complète)
+        run: npm run test:path
       - name: Couverture audio (voix enregistrées)
         run: |
           npm run test:audio

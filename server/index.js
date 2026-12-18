@@ -12,6 +12,7 @@ import { cleanDays, mergeDays, cleanLessons, mergeLessons, cleanIds, mergeIds } 
 import { cleanReview, mergeReview } from '../src/lib/review.js'
 import { cleanProfile, mergeProfile } from '../src/lib/profile.js'
 import { cleanLang, cleanLangLevels, mergeLangLevels } from '../src/lib/lang.js'
+import { cleanPath, mergePath } from '../src/lib/path.js'
 import { initReminders, reminderApi, notifyUser } from './reminders.js'
 import { initPasswordReset, passwordApi, accountApi, mailAvailable, cleanupResets } from './password.js'
 import { initSocial, socialApi } from './social.js'
@@ -129,6 +130,7 @@ function cleanProgress(p) {
     profile: cleanProfile(p.profile),
     lang: cleanLang(p.lang),
     langLevels: cleanLangLevels(p.langLevels),
+    path: cleanPath(p.path),
     theme: p.theme === 'light' ? 'light' : 'dark',
   }
 }
@@ -152,6 +154,7 @@ function mergeProgress(stored, incoming) {
     profile: mergeProfile(stored.profile, incoming.profile),
     lang: cleanLang(incoming.lang),
     langLevels: mergeLangLevels(stored.langLevels, incoming.langLevels),
+    path: mergePath(stored.path, incoming.path),
     theme: incoming.theme,
   }
 }
