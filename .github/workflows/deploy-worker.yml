@@ -51,16 +51,16 @@ jobs:
           key=$(printf '%s' "$ANTHROPIC_API_KEY" | tr -d '[:space:]')
           echo "::add-mask::$key"
           echo "ANTHROPIC_API_KEY=$key" >> "$GITHUB_ENV"
-          # Voix de Flo (facultatif) : les deux secrets doivent être présents.
+          # Voix de Flo (facultatif) : la clé ElevenLabs suffit, la voix est créée automatiquement.
           el=$(printf '%s' "$ELEVENLABS_API_KEY" | tr -d '[:space:]')
           vid=$(printf '%s' "$FLO_VOICE_ID" | tr -d '[:space:]')
-          if [ -n "$el" ] && [ -n "$vid" ]; then
+          if [ -n "$el" ]; then
             echo "::add-mask::$el"
             echo "ELEVENLABS_API_KEY=$el" >> "$GITHUB_ENV"
-            echo "FLO_VOICE_ID=$vid" >> "$GITHUB_ENV"
+            [ -n "$vid" ] && echo "FLO_VOICE_ID=$vid" >> "$GITHUB_ENV"
             echo "voice=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::Voix de Flo non configurée (secrets ELEVENLABS_API_KEY et FLO_VOICE_ID) : le site garde la voix du navigateur."
+            echo "::notice::Voix de Flo non configurée (secret ELEVENLABS_API_KEY absent) : le site garde la voix du navigateur."
           fi
           echo "ready=true" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
@@ -89,5 +89,19 @@ jobs:
         if: steps.check.outputs.ready == 'true' && steps.check.outputs.voice == 'true'
         working-directory: worker
         run: |
+          if [ -z "$FLO_VOICE_ID" ]; then
+            # Crée la voix de Flo (ou réutilise celle déjà créée) et récupère son identifiant.
+            node ../scripts/create-flo-voice.mjs ../flo-voice-previews | tee ../flo-voice.log
+            FLO_VOICE_ID=$(grep -o 'FLO_VOICE_ID=.*' ../flo-voice.log | tail -1 | cut -d= -f2)
+          fi
+          [ -n "$FLO_VOICE_ID" ] || { echo "::error::Identifiant de la voix de Flo introuvable."; exit 1; }
           printf '%s' "$ELEVENLABS_API_KEY" | npx wrangler secret put ELEVENLABS_API_KEY
           printf '%s' "$FLO_VOICE_ID" | npx wrangler secret put FLO_VOICE_ID
+          echo "::notice::Voix de Flo active (voix $FLO_VOICE_ID)."
+      - name: Extraits de la voix de Flo
+        if: always() && steps.check.outputs.voice == 'true' && hashFiles('flo-voice-previews/*.mp3') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: voix-de-flo-extraits
+          path: flo-voice-previews/
+          retention-days: 30

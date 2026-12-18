@@ -126,7 +126,7 @@ Le coach IA et Flo parlent avec une voix créée pour la mascotte sur [ElevenLab
    Texte d'essai : *Hi, I'm Flo! Let's learn English together. Five minutes a day is all it takes!*
 2. Écouter les propositions, enregistrer la préférée (nom : « Flo »), puis copier son **Voice ID**.
 3. Créer une **clé API** ElevenLabs (droit « Text to Speech » suffisant).
-4. Dans GitHub › Settings › Secrets and variables › Actions, ajouter `ELEVENLABS_API_KEY` et `FLO_VOICE_ID`.
+4. Dans GitHub › Settings › Secrets and variables › Actions, ajouter `ELEVENLABS_API_KEY` (et `FLO_VOICE_ID` seulement pour imposer une voix précise : sinon la voix de Flo est créée automatiquement par `scripts/create-flo-voice.mjs`).
 5. Relancer le workflow **Déploiement du coach IA** (Actions › Run workflow).
 
 Le Worker (`/tts`) garde la clé côté serveur, met chaque phrase en cache 30 jours (une phrase déjà dite n'est pas refacturée) et limite à 30 phrases nouvelles par minute et par adresse IP. Modèle utilisé : `eleven_flash_v2_5` (variable `TTS_MODEL` dans `worker/wrangler.toml`).
