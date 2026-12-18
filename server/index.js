@@ -294,7 +294,7 @@ const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
   '.ico': 'image/x-icon', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2',
-  '.webmanifest': 'application/manifest+json', '.xml': 'application/xml',
+  '.webmanifest': 'application/manifest+json', '.xml': 'application/xml', '.mp3': 'audio/mpeg',
 }
 const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.svg', '.json', '.txt', '.xml', '.webmanifest'])
 const cache = new Map()
@@ -324,12 +324,25 @@ async function serveStatic(req, res, url) {
     isIndex = true
     if (!entry) { res.writeHead(500).end('Site non compilé'); return }
   }
+  const cacheControl = isIndex || rel === '/sw.js' ? 'no-cache' : rel.startsWith('/assets/') || (rel.startsWith('/audio/') && rel.endsWith('.mp3')) ? 'public, max-age=31536000, immutable' : 'public, max-age=3600'
+  // Requêtes partielles (Range) : exigées par Safari (iPhone) pour lire l'audio.
+  const range = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range || ''))
+  if (range && entry.type.startsWith('audio/') && (range[1] !== '' || range[2] !== '')) {
+    const size = entry.raw.length
+    const start = range[1] === '' ? Math.max(0, size - Number(range[2])) : Number(range[1])
+    const end = range[1] === '' || range[2] === '' ? size - 1 : Math.min(Number(range[2]), size - 1)
+    if (!(start <= end && start < size)) { res.writeHead(416, { 'Content-Range': `bytes */${size}` }).end(); return }
+    res.writeHead(206, { 'Content-Type': entry.type, 'Content-Length': end - start + 1, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Accept-Ranges': 'bytes', 'Cache-Control': cacheControl })
+    res.end(req.method === 'HEAD' ? undefined : entry.raw.subarray(start, end + 1))
+    return
+  }
   const gzip = entry.gz && /\bgzip\b/.test(String(req.headers['accept-encoding'] || ''))
   const body = gzip ? entry.gz : entry.raw
   res.writeHead(200, {
     'Content-Type': entry.type,
     'Content-Length': body.length,
-    'Cache-Control': isIndex || rel === '/sw.js' ? 'no-cache' : rel.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
+    'Cache-Control': cacheControl,
+    ...(entry.type.startsWith('audio/') ? { 'Accept-Ranges': 'bytes' } : {}),
     Vary: 'Accept-Encoding',
     ...(gzip ? { 'Content-Encoding': 'gzip' } : {}),
   })

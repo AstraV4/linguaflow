@@ -36,5 +36,7 @@ jobs:
         run: npm run test:e2e
       - name: Tests de la voix de Flo
         run: npm run test:voice
+      - name: Couverture audio (voix enregistrées)
+        run: npm run test:audio
       - name: Contrôler l'affichage
         run: npm run check:ui

@@ -1,5 +1,5 @@
 // Dialogues audio : 2 mises en situation par niveau du CECR.
-// Chaque dialogue : répliques (en / fr), expressions clés, questions de compréhension,
+// Chaque dialogue : voix des personnages (f / f2 = femme, m / m2 = homme), répliques (en / fr), expressions clés, questions de compréhension,
 // et un rôle à rejouer avec Flo (le coach IA joue « partner », l'apprenant joue « learner »).
 // Les identifiants « dlg-… » sont aussi déclarés dans src/lib/prompt.js (scénarios du coach).
 
@@ -7,7 +7,7 @@ export const DIALOGUES = [
   /* ---------- A1 ---------- */
   {
     id: 'cafe-order', level: 'A1', title: 'Au café', fr: 'Commander une boisson et payer',
-    speakers: { A: 'Barista', B: 'Emma' },
+    voices: { A: 'm', B: 'f' }, speakers: { A: 'Barista', B: 'Emma' },
     lines: [
       ['A', 'Hi! What can I get you?', 'Bonjour ! Qu’est-ce que je vous sers ?'],
       ['B', 'Can I have a cappuccino, please?', 'Je peux avoir un cappuccino, s’il vous plaît ?'],
@@ -28,7 +28,7 @@ export const DIALOGUES = [
   },
   {
     id: 'new-neighbour', level: 'A1', title: 'Le nouveau voisin', fr: 'Se présenter à un voisin',
-    speakers: { A: 'Tom', B: 'Léa' },
+    voices: { A: 'm', B: 'f' }, speakers: { A: 'Tom', B: 'Léa' },
     lines: [
       ['A', 'Hello! Are you the new neighbour?', 'Bonjour ! Vous êtes la nouvelle voisine ?'],
       ['B', 'Yes, I am. I’m Léa. Nice to meet you.', 'Oui. Je m’appelle Léa. Enchantée.'],
@@ -51,7 +51,7 @@ export const DIALOGUES = [
   /* ---------- A2 ---------- */
   {
     id: 'hotel-checkin', level: 'A2', title: 'À la réception de l’hôtel', fr: 'Arriver à l’hôtel avec une réservation',
-    speakers: { A: 'Réceptionniste', B: 'Hugo' },
+    voices: { A: 'f', B: 'm' }, speakers: { A: 'Réceptionniste', B: 'Hugo' },
     lines: [
       ['A', 'Good evening. How can I help you?', 'Bonsoir. Que puis-je faire pour vous ?'],
       ['B', 'Hi. I’ve got a reservation for two nights. My name is Hugo Martin.', 'Bonjour. J’ai une réservation pour deux nuits. Je m’appelle Hugo Martin.'],
@@ -72,7 +72,7 @@ export const DIALOGUES = [
   },
   {
     id: 'train-ticket', level: 'A2', title: 'À la gare', fr: 'Acheter un billet de train',
-    speakers: { A: 'Guichetier', B: 'Chloé' },
+    voices: { A: 'm', B: 'f' }, speakers: { A: 'Guichetier', B: 'Chloé' },
     lines: [
       ['A', 'Next, please!', 'Au suivant !'],
       ['B', 'Hello. I’d like a ticket to Oxford, please.', 'Bonjour. Je voudrais un billet pour Oxford, s’il vous plaît.'],
@@ -96,7 +96,7 @@ export const DIALOGUES = [
   /* ---------- B1 ---------- */
   {
     id: 'doctor', level: 'B1', title: 'Chez le médecin', fr: 'Décrire ses symptômes',
-    speakers: { A: 'Médecin', B: 'Nathan' },
+    voices: { A: 'f', B: 'm' }, speakers: { A: 'Médecin', B: 'Nathan' },
     lines: [
       ['A', 'Come in and take a seat. What seems to be the problem?', 'Entrez et asseyez-vous. Qu’est-ce qui ne va pas ?'],
       ['B', 'I’ve had a sore throat and a temperature since Tuesday.', 'J’ai mal à la gorge et de la fièvre depuis mardi.'],
@@ -118,7 +118,7 @@ export const DIALOGUES = [
   },
   {
     id: 'shop-return', level: 'B1', title: 'Rapporter un article', fr: 'Échanger ou se faire rembourser',
-    speakers: { A: 'Vendeuse', B: 'Inès' },
+    voices: { A: 'f2', B: 'f' }, speakers: { A: 'Vendeuse', B: 'Inès' },
     lines: [
       ['A', 'Hi there, can I help you?', 'Bonjour, je peux vous aider ?'],
       ['B', 'Yes, I bought this jacket last week, but it’s too small.', 'Oui, j’ai acheté cette veste la semaine dernière, mais elle est trop petite.'],
@@ -141,7 +141,7 @@ export const DIALOGUES = [
   /* ---------- B2 ---------- */
   {
     id: 'job-interview', level: 'B2', title: 'Entretien d’embauche', fr: 'Parler de son parcours et de ses qualités',
-    speakers: { A: 'Recruteuse', B: 'Julien' },
+    voices: { A: 'f', B: 'm' }, speakers: { A: 'Recruteuse', B: 'Julien' },
     lines: [
       ['A', 'Thanks for coming in, Julien. Could you tell me a bit about your background?', 'Merci d’être venu, Julien. Pourriez-vous me parler un peu de votre parcours ?'],
       ['B', 'Sure. I’ve been working as a project coordinator for four years, mainly in the events industry.', 'Bien sûr. Je suis coordinateur de projets depuis quatre ans, surtout dans l’événementiel.'],
@@ -162,7 +162,7 @@ export const DIALOGUES = [
   },
   {
     id: 'landlord-complaint', level: 'B2', title: 'Un problème dans l’appartement', fr: 'Se plaindre poliment auprès du propriétaire',
-    speakers: { A: 'Propriétaire', B: 'Sarah' },
+    voices: { A: 'm', B: 'f' }, speakers: { A: 'Propriétaire', B: 'Sarah' },
     lines: [
       ['B', 'Hi Mr Clarke, it’s Sarah from flat 2. I’m calling about the heating.', 'Bonjour M. Clarke, c’est Sarah de l’appartement 2. Je vous appelle au sujet du chauffage.'],
       ['A', 'Oh, hello Sarah. What’s wrong with it?', 'Ah, bonjour Sarah. Qu’est-ce qu’il a ?'],
@@ -185,7 +185,7 @@ export const DIALOGUES = [
   /* ---------- C1 ---------- */
   {
     id: 'deadline-negotiation', level: 'C1', title: 'Négocier un délai', fr: 'Demander plus de temps à sa responsable',
-    speakers: { A: 'Rachel (manager)', B: 'Antoine' },
+    voices: { A: 'f', B: 'm' }, speakers: { A: 'Rachel (manager)', B: 'Antoine' },
     lines: [
       ['B', 'Have you got a minute, Rachel? It’s about the client report due on Friday.', 'Tu as une minute, Rachel ? C’est à propos du rapport client à rendre vendredi.'],
       ['A', 'Sure. Is everything on track?', 'Bien sûr. Tout se passe comme prévu ?'],
@@ -206,7 +206,7 @@ export const DIALOGUES = [
   },
   {
     id: 'meeting-disagree', level: 'C1', title: 'Exprimer un désaccord en réunion', fr: 'Contredire poliment un collègue',
-    speakers: { A: 'Daniel', B: 'Camille' },
+    voices: { A: 'm', B: 'f' }, speakers: { A: 'Daniel', B: 'Camille' },
     lines: [
       ['A', 'I think we should cut the marketing budget by half and invest in the new app instead.', 'Je pense qu’on devrait réduire le budget marketing de moitié et investir plutôt dans la nouvelle application.'],
       ['B', 'I see where you’re coming from, Daniel, but I’m not sure that’s the right move just now.', 'Je comprends ton point de vue, Daniel, mais je ne suis pas sûre que ce soit la bonne décision pour l’instant.'],
@@ -229,7 +229,7 @@ export const DIALOGUES = [
   /* ---------- C2 ---------- */
   {
     id: 'salary-negotiation', level: 'C2', title: 'Négocier son salaire', fr: 'Défendre sa valeur avec tact',
-    speakers: { A: 'Directrice', B: 'Mathieu' },
+    voices: { A: 'f', B: 'm' }, speakers: { A: 'Directrice', B: 'Mathieu' },
     lines: [
       ['A', 'We’d be delighted to offer you the position, Mathieu, with a starting salary of fifty-two thousand.', 'Nous serions ravis de vous proposer le poste, Mathieu, avec un salaire de départ de cinquante-deux mille.'],
       ['B', 'Thank you, I’m genuinely thrilled. Before I accept, though, I wonder if there’s any flexibility on the figure.', 'Merci, je suis vraiment ravi. Avant d’accepter, cependant, je me demande s’il existe une marge de manœuvre sur le montant.'],
@@ -250,7 +250,7 @@ export const DIALOGUES = [
   },
   {
     id: 'ai-debate', level: 'C2', title: 'Débat radio : l’IA à l’école', fr: 'Argumenter avec nuance en public',
-    speakers: { A: 'Animatrice', B: 'Dr Morel' },
+    voices: { A: 'f', B: 'm' }, speakers: { A: 'Animatrice', B: 'Dr Morel' },
     lines: [
       ['A', 'Dr Morel, critics argue that AI tools are undermining students’ ability to think for themselves. Is that fair?', 'Dr Morel, les critiques affirment que les outils d’IA nuisent à la capacité des élèves à penser par eux-mêmes. Est-ce justifié ?'],
       ['B', 'It’s a legitimate concern, but I’d argue it says more about how we assess students than about the technology itself.', 'C’est une inquiétude légitime, mais je dirais qu’elle en dit plus sur notre façon d’évaluer les élèves que sur la technologie elle-même.'],

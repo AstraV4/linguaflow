@@ -10,7 +10,7 @@ import { floRight, floWrong, floSay } from '../lib/flo.js'
 import { DIALOGUES, DIALOGUE_COUNT } from '../data/dialogues.js'
 import { LEVELS } from '../data/content.js'
 
-// Deux voix distinctes pour les deux personnages (même accent, hauteur différente).
+// Voix des personnages : enregistrements homme / femme (d.voices) ; hauteur différente en secours (voix du navigateur).
 const VOICE = { A: { pitch: .85, rate: .92 }, B: { pitch: 1.2, rate: .92 } }
 const shuffle = (a) => a.map((v, i) => [Math.random(), v, i]).sort((x, y) => x[0] - y[0]).map(([, v, i]) => ({ v, i }))
 
@@ -102,7 +102,7 @@ function Dialogue({ d, accent, onBack }) {
     setPlaying(i)
     lineRefs.current[i]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
     speak(en, {
-      accent, ...VOICE[who],
+      accent, ...VOICE[who], voice: d.voices?.[who] || 'f',
       onEnd: () => {
         if (run.current !== id) return
         if (chain !== undefined && i + 1 < d.lines.length) setTimeout(() => run.current === id && sayLine(i + 1, id), 350)

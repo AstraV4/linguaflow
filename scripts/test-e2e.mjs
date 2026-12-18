@@ -13,8 +13,15 @@ const check = (ok, msg) => { console.log(ok ? '  ✓' : '  ✗', msg); if (!ok) 
 // Voix simulée : on note ce qui est dit, et la lecture se termine aussitôt. Micro simulé : il « entend » window.__heard.
 const MOCKS = () => {
   window.__said = []
+  window.__missing = []
+  // Voix enregistrées : on note le texte lu, et la lecture du fichier se termine aussitôt.
+  window.addEventListener('lf:spoken', (e) => {
+    if (e.detail.via === 'recording') window.__said.push(e.detail.text)
+    if (e.detail.via === 'browser') { window.__missing.push(e.detail.text); const m = JSON.parse(sessionStorage.getItem('__missing') || '[]'); m.push(e.detail.text); sessionStorage.setItem('__missing', JSON.stringify(m)) }
+  })
+  HTMLMediaElement.prototype.play = function () { setTimeout(() => this.dispatchEvent(new Event('ended')), 30); return Promise.resolve() }
   const synth = { speaking: false, pending: false, paused: false, getVoices: () => [], cancel() {}, pause() {}, resume() {}, onvoiceschanged: null,
-    speak(u) { window.__said.push(u.text); setTimeout(() => { u.onstart && u.onstart(); setTimeout(() => u.onend && u.onend(), 30) }, 5) } }
+    speak(u) { window.__said.push(u.text.replace(/\s+/g, ' ').trim()); setTimeout(() => { u.onstart && u.onstart(); setTimeout(() => u.onend && u.onend(), 30) }, 5) } }
   Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true })
   window.SpeechSynthesisUtterance = function (t) { this.text = t }
   window.__heard = null
@@ -142,6 +149,8 @@ for (const [mode, dev] of [['site', { viewport: { width: 1280, height: 900 } }],
     await nx.click(); await p.waitForTimeout(300)
   }
   check(seenP && seenD, `révision : question de prononciation (${seenP}) et de dialogue (${seenD})`)
+  const missing = await p.evaluate(() => [...new Set(JSON.parse(sessionStorage.getItem('__missing') || '[]'))])
+  check(missing.length === 0, `chaque texte lu a son enregistrement ${missing.length ? JSON.stringify(missing.slice(0, 5)) : ''}`)
   check(errs.length === 0, `aucune erreur JavaScript ${errs.length ? JSON.stringify(errs.slice(0, 3)) : ''}`)
   await ctx.close()
 }

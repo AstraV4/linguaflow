@@ -130,3 +130,16 @@ Le coach IA et Flo parlent avec une voix créée pour la mascotte sur [ElevenLab
 5. Relancer le workflow **Déploiement du coach IA** (Actions › Run workflow).
 
 Le Worker (`/tts`) garde la clé côté serveur, met chaque phrase en cache 30 jours (une phrase déjà dite n'est pas refacturée) et limite à 30 phrases nouvelles par minute et par adresse IP. Modèle utilisé : `eleven_flash_v2_5` (variable `TTS_MODEL` dans `worker/wrangler.toml`).
+
+## Voix enregistrées (Kokoro)
+
+Tout l'audio des leçons, de la prononciation, des dialogues, des faux amis et du labo utilise des voix naturelles
+pré-enregistrées avec [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (modèle open source, licence Apache 2.0),
+via [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) (licence MIT). Aucun service payant ni clé.
+
+- Voix : UK `bf_emma` (principale), `bf_isabella`, `bm_george`, `bm_lewis` ; US `af_heart` (principale), `af_bella`, `am_michael`, `am_fenrir`.
+  Les personnages des dialogues ont chacun une voix d'homme ou de femme (`voices` dans `src/data/dialogues.js`).
+- Fichiers : `public/audio/<clé>.mp3` (une clé par voix et par texte, `src/lib/audioKey.js`) et `public/audio/manifest.json`.
+- Un texte sans enregistrement est lu par la voix du navigateur (repli) ; `npm run test:audio` vérifie que cela n'arrive jamais.
+- Après un changement de texte, le workflow **Voix enregistrées (Kokoro)** produit les fichiers manquants et les ajoute au dépôt.
+  En local : `node scripts/audio/texts.mjs` puis `python scripts/audio/generate.py kokoro-v1.0.onnx voices-v1.0.bin`.

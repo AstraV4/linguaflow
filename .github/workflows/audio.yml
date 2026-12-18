@@ -1,0 +1,65 @@
+name: Voix enregistrées (Kokoro)
+
+# Quand un texte du site change, produit les enregistrements manquants avec Kokoro
+# (modèle open source, licence Apache 2.0, via kokoro-onnx) et les ajoute au dépôt.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/data/**"
+      - "src/lib/ipa.js"
+      - "src/lib/audioKey.js"
+      - "scripts/audio/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: audio
+  cancel-in-progress: false
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Outils
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q "kokoro-onnx==0.6.1" numpy
+      - name: Modèle Kokoro (mis en cache)
+        id: model
+        uses: actions/cache@v4
+        with:
+          path: kokoro-model
+          key: kokoro-onnx-model-files-v1.1
+      - name: Télécharger le modèle
+        if: steps.model.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p kokoro-model
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do
+            curl -sSfL -o "kokoro-model/$f" "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/$f"
+          done
+      - name: Produire les enregistrements manquants
+        run: |
+          node scripts/audio/texts.mjs
+          python scripts/audio/generate.py kokoro-model/kokoro-v1.0.onnx kokoro-model/voices-v1.0.bin
+      - name: Ajouter au dépôt
+        run: |
+          git add -A public/audio scripts/audio/texts.json
+          if git diff --cached --quiet; then echo "Aucun changement."; exit 0; fi
+          git -c user.name="linguaflow-bot" -c user.email="linguaflow-bot@users.noreply.github.com" commit -m "Voix enregistrées : mise à jour automatique"
+          git push
+          # Un push fait avec GITHUB_TOKEN ne relance pas les autres workflows : on relance le site GitHub Pages.
+          gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
