@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Home, BookOpen, Dumbbell, Brain, User, Flame, Volume2, ArrowRight, Layers, ListChecks, Mic2, Bot, Compass, ChevronRight, Moon, Sun, UserCircle2, Target } from 'lucide-react'
 import Mascot from './Mascot.jsx'
@@ -65,7 +65,7 @@ function TopBar({ tab, onTab }) {
   const title = TABS.find((t) => t.id === tab)?.label
 
   return (
-    <header className="pt-safe fixed inset-x-0 top-0 z-40 border-b border-line/10 bg-bg/80 backdrop-blur-xl">
+    <header className="pt-safe fixed inset-x-0 top-0 z-40 border-b border-line/10 bg-bg/95">
       <div className="mx-auto flex h-14 max-w-xl items-center gap-2 px-4">
         <button type="button" onClick={tap} aria-label="Flo, ta mascotte : touche-la pour un conseil" className="relative -my-2 h-12 w-11 shrink-0">
           <Mascot mood={say?.mood || 'happy'} className="h-12 w-11" title="Flo" />
@@ -93,7 +93,7 @@ function TopBar({ tab, onTab }) {
 /* ---------- Barre d'onglets ---------- */
 function TabBar({ tab, onTab, due }) {
   return (
-    <nav aria-label="Navigation" className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line/10 bg-bg/85 backdrop-blur-xl">
+    <nav aria-label="Navigation" className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line/10 bg-bg/95">
       <div className="mx-auto grid max-w-xl grid-cols-5">
         {TABS.map((t) => {
           const on = tab === t.id
@@ -275,7 +275,7 @@ function ProfileScreen() {
         <Row icon={Compass} label="Test de niveau" value={detected ? `Niveau ${detected}` : 'À faire'} onClick={openPlacement} />
       </div>
       <Reminder />
-      <Dashboard />
+      <Dashboard app />
       <Faq />
       <p className="flex items-center justify-center gap-2 pb-4 text-xs text-muted"><Logo className="h-5 w-5" />LinguaFlow · Apprendre l’anglais du A1 au C2</p>
     </>
@@ -283,6 +283,7 @@ function ProfileScreen() {
 }
 
 /* ---------- L'application ---------- */
+const SCREENS = [['home', memo(HomeScreen)], ['cours', memo(CoursScreen)], ['train', memo(TrainScreen)], ['review', memo(ReviewScreen)], ['profile', memo(ProfileScreen)]]
 export default function AppShell() {
   const { review } = useApp()
   const due = reviewStats(review).due
@@ -292,14 +293,39 @@ export default function AppShell() {
       return sessionStorage.getItem('lf:tab') || 'home'
     } catch { return 'home' }
   })
+  // Les écrans déjà ouverts restent en mémoire (masqués) : revenir sur un onglet est instantané
+  // et garde son état (conversation avec Flo, quiz en cours, position de défilement).
+  const [visited, setVisited] = useState(() => new Set([tab]))
   const pos = useRef({})
-  const go = (t) => {
-    pos.current[tab] = window.scrollY
+  const tabRef = useRef(tab)
+  tabRef.current = tab
+  const go = useCallback((t) => {
+    const cur = tabRef.current
+    if (t === cur) { window.scrollTo({ top: 0, behavior: 'smooth' }); return }
+    pos.current[cur] = window.scrollY
+    setVisited((v) => (v.has(t) ? v : new Set(v).add(t)))
     setTab(t)
-  }
+  }, [])
+  // Après le démarrage, quand le téléphone est inactif, on prépare les autres onglets un par un :
+  // la première ouverture de chaque onglet devient aussi instantanée.
   useEffect(() => {
-    try { sessionStorage.setItem('lf:tab', tab) } catch {}
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200))
+    const cancel = window.cancelIdleCallback || clearTimeout
+    let h
+    const next = () => {
+      setVisited((v) => {
+        const missing = SCREENS.find(([id]) => !v.has(id))
+        if (!missing) return v
+        h = idle(next, { timeout: 2000 })
+        return new Set(v).add(missing[0])
+      })
+    }
+    const start = setTimeout(() => { h = idle(next, { timeout: 2000 }) }, 1200)
+    return () => { clearTimeout(start); cancel(h) }
+  }, [])
+  useLayoutEffect(() => {
     window.scrollTo(0, pos.current[tab] || 0)
+    try { sessionStorage.setItem('lf:tab', tab) } catch {}
   }, [tab])
   useEffect(() => {
     window.__lfApp = true
@@ -308,13 +334,14 @@ export default function AppShell() {
     const goto = (e) => {
       const id = e.detail
       const t = SECTION_TAB[id] || 'home'
+      setVisited((v) => (v.has(t) ? v : new Set(v).add(t)))
       setTab(t)
       setTimeout(() => {
         if (id === 'labo' || id === 'accueil' || id === 'cours' || id === 'progression') return window.scrollTo(0, 0)
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }, 120)
     }
-    const mode = (e) => { if (e.detail === 'review') setTab('review') }
+    const mode = (e) => { if (e.detail === 'review') { setVisited((v) => new Set(v).add('review')); setTab('review') } }
     window.addEventListener('lf:goto', goto); window.addEventListener('lf:mode', mode)
     return () => { window.__lfApp = false; document.documentElement.classList.remove('app-mode'); window.removeEventListener('lf:goto', goto); window.removeEventListener('lf:mode', mode) }
   }, [])
@@ -322,14 +349,12 @@ export default function AppShell() {
   return (
     <div className="noise relative min-h-[100dvh]">
       <TopBar tab={tab} onTab={go} />
-      <main className="app-screen mx-auto max-w-xl px-3 pb-[calc(84px+env(safe-area-inset-bottom))] pt-[calc(68px+env(safe-area-inset-top))]">
-        <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .25, ease: [.16, 1, .3, 1] }}>
-          {tab === 'home' && <HomeScreen go={go} />}
-          {tab === 'cours' && <CoursScreen />}
-          {tab === 'train' && <TrainScreen />}
-          {tab === 'review' && <ReviewScreen />}
-          {tab === 'profile' && <ProfileScreen />}
-        </motion.div>
+      <main className="app-screen mx-auto max-w-xl px-4 pb-[calc(84px+env(safe-area-inset-bottom))] pt-[calc(68px+env(safe-area-inset-top))]">
+        {SCREENS.map(([id, Screen]) => visited.has(id) && (
+          <div key={id} role="region" hidden={tab !== id} className={tab === id ? 'screen' : undefined} aria-label={TABS.find((t) => t.id === id).label}>
+            <Screen go={go} />
+          </div>
+        ))}
       </main>
       <TabBar tab={tab} onTab={go} due={due} />
     </div>

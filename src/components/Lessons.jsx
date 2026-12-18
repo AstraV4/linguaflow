@@ -162,7 +162,7 @@ export function Lessons() {
         <SectionHead icon={BookOpenCheck} eyebrow="Cours" title={<>{COURSE_COUNT} leçons, <span className="grad-text">du A1 au C2</span></>}
           sub="Grammaire, vocabulaire et expressions : la règle expliquée en français, des exemples à écouter, l’erreur typique des francophones et un mini-quiz pour vérifier." />
 
-        <div className="no-scrollbar -mx-4 mb-6 overflow-x-auto px-4">
+        <div className="no-scrollbar -mx-4 mb-6 overflow-x-auto px-4 pt-2 -mt-2">
           <div role="tablist" aria-label="Niveau des leçons" className="mx-auto flex w-max gap-1.5">
             {LEVELS.map((l) => {
               const d = (COURSE[l.id] || []).filter((x) => lessonsDone.includes(x.id)).length

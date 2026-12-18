@@ -67,7 +67,7 @@ function SrsCard() {
         {reviews.slice(1, -1).map((x, i) => (
           <motion.g key={x} initial={{ scale: 0, opacity: 0 }} animate={inView ? { scale: 1, opacity: 1 } : {}} transition={{ delay: (i + 1) * .55, type: 'spring' }} style={{ originX: `${x}px`, originY: '12px' }}>
             <circle cx={x} cy="12" r="6" fill="#10B981" /><line x1={x} x2={x} y1="20" y2={H - 16} stroke="#10B981" strokeOpacity=".25" strokeDasharray="2 4" />
-            <text x={x} y={H - 2} textAnchor="middle" fontSize="11" fontWeight="600" fill="currentColor" className="text-muted">{['J+1', 'J+3', 'J+7'][i]}</text>
+            <text x={x} y={H - 5} textAnchor="middle" fontSize="11" fontWeight="600" fill="currentColor" className="text-muted">{['J+1', 'J+3', 'J+7'][i]}</text>
           </motion.g>
         ))}
         <defs><linearGradient id="srs"><stop stopColor="#06B6D4" /><stop offset="1" stopColor="#10B981" /></linearGradient></defs>

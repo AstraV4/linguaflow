@@ -25,8 +25,8 @@ export default function Footer() {
       <div className="wrap">
         <Reveal>
           <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-indigo-600 via-indigo-500 to-cyan-500 p-8 text-white sm:p-14">
-            <motion.div aria-hidden animate={{ rotate: 360 }} transition={{ duration: 40, repeat: Infinity, ease: 'linear' }} className="absolute -right-32 -top-32 h-96 w-96 rounded-full border border-white/20" />
-            <motion.div aria-hidden animate={{ rotate: -360 }} transition={{ duration: 60, repeat: Infinity, ease: 'linear' }} className="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-dashed border-white/25" />
+            <div aria-hidden style={{ animation: 'spin 40s linear infinite' }} className="absolute -right-32 -top-32 h-96 w-96 rounded-full border border-white/20" />
+            <div aria-hidden style={{ animation: 'spin 60s linear infinite reverse' }} className="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-dashed border-white/25" />
             <div aria-hidden className="absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-emerald-400/40 blur-3xl" />
             <Mascot mood="wave" className="pointer-events-none absolute -bottom-4 right-4 hidden h-64 w-56 drop-shadow-2xl md:block lg:right-16 lg:h-72 lg:w-64" title="Flo vous salue" />
             <div className="relative max-w-2xl">

@@ -86,3 +86,37 @@ button { -webkit-tap-highlight-color: transparent; }
 .app-screen .wrap { padding-left: 0; padding-right: 0; }
 .app-screen .lesson-aside { display: none; }
 .app-screen .review-intro { display: none; }
+.app-screen .coach-grid { grid-template-columns: minmax(0, 1fr); }
+.app-screen .coach-grid > * { grid-column: auto; }
+.app-screen .coach-grid .lg\:grid { display: flex; }
+.app-screen .coach-grid .lg\:block { display: none; }
+
+/* ---------- Animations continues en CSS (carte graphique, pause automatique hors écran) ---------- */
+.orb-drift { animation-timing-function: ease-in-out; animation-iteration-count: infinite; will-change: transform; }
+@keyframes orb-0 { 33% { transform: translate(80px, 60px) } 66% { transform: translate(-30px, 120px) } }
+@keyframes orb-1 { 33% { transform: translate(-90px, 90px) } 66% { transform: translate(20px, -20px) } }
+@keyframes orb-2 { 33% { transform: translate(60px, -50px) } 66% { transform: translate(-70px, 30px) } }
+.float-y { animation: float-y 6s ease-in-out infinite; }
+@keyframes float-y { 50% { transform: translateY(var(--float, -10px)) } }
+.pulse-soft { animation: pulse-soft 1.6s ease-in-out infinite; }
+@keyframes pulse-soft { 50% { transform: scale(1.15) } }
+.flame-wiggle { animation: flame-wiggle 2.2s ease-in-out infinite; }
+@keyframes flame-wiggle { 0%,100% { transform: rotate(-4deg) } 50% { transform: rotate(4deg) scale(1.08) } }
+@media (prefers-reduced-motion: reduce) { .orb-drift, .float-y, .pulse-soft, .flame-wiggle { animation: none !important; } }
+
+/* ---------- Écrans tactiles et mode application : effets coûteux allégés ----------
+   Le flou d'arrière-plan (verre dépoli), les halos flous et le grain plein écran sont recalculés
+   à chaque image par le téléphone : on les remplace par des équivalents sans flou. */
+@media (hover: none) and (pointer: coarse) {
+  .noise::after { display: none; }
+  .glass, .dark .glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass { background-color: rgb(255 255 255 / .9); }
+  .dark .glass { background-color: rgb(255 255 255 / .045); }
+  [class*="backdrop-blur"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .orb-drift { animation: none; }
+}
+.app-mode .noise::after { display: none; }
+.app-mode .glass, .app-mode .dark .glass, .app-mode [class*="backdrop-blur"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.app-mode [aria-hidden="true"][class*="blur-"] { display: none; }
+.app-mode .screen { animation: screen-in .18s ease-out; }
+@keyframes screen-in { from { opacity: 0; transform: translateY(6px) } }

@@ -29,8 +29,9 @@ export function Orbs() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       {orbs.map((o, i) => (
-        <motion.div key={i} animate={o.a} transition={{ duration: o.d, repeat: Infinity, ease: 'easeInOut' }}
-          className={`absolute rounded-full opacity-40 blur-[90px] dark:opacity-35 ${o.s} ${o.pos}`} style={{ background: `radial-gradient(circle, ${o.c}, transparent 65%)` }} />
+        // Animation CSS (composée par la carte graphique) : pas de calcul à chaque image sur le fil principal.
+        <div key={i} className={`orb-drift absolute rounded-full opacity-40 dark:opacity-35 ${o.s} ${o.pos}`}
+          style={{ background: `radial-gradient(circle, ${o.c}, transparent 65%)`, animationDuration: `${o.d}s`, animationName: `orb-${i}` }} />
       ))}
       <div className="grid-bg absolute inset-0" />
     </div>
@@ -69,9 +70,9 @@ function FloatCard({ children, className, depth, mx, my, delay = 0, float = 10 }
   return (
     <motion.div style={{ x, y }} className={`absolute ${className}`}
       initial={{ opacity: 0, scale: .8, y: 40 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay, ease: [.16, 1, .3, 1] }}>
-      <motion.div animate={{ y: [0, -float, 0] }} transition={{ duration: 5 + delay * 2, repeat: Infinity, ease: 'easeInOut' }}>
+      <div className="float-y" style={{ '--float': `-${float}px`, animationDuration: `${5 + delay * 2}s` }}>
         <Tilt max={14} className="glass rounded-2xl">{children}</Tilt>
-      </motion.div>
+      </div>
     </motion.div>
   )
 }
@@ -164,9 +165,9 @@ function HeroVisual() {
 
       <FloatCard mx={smx} my={smy} depth={-60} delay={1.1} float={8} className="bottom-24 right-[-2%] hidden w-[150px] sm:block">
         <div className="flex items-center gap-3 p-4">
-          <motion.div animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 1.6, repeat: Infinity }} className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-rose-500 text-white">
+          <div className="pulse-soft flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-rose-500 text-white">
             <Flame size={22} />
-          </motion.div>
+          </div>
           <div><p className="font-display text-2xl font-extrabold leading-none">5 min</p><p className="text-xs text-muted">par jour</p></div>
         </div>
       </FloatCard>

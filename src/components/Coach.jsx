@@ -136,7 +136,7 @@ export default function Coach({ level, accent }) {
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[260px_1fr]">
+    <div className="coach-grid grid gap-5 lg:grid-cols-[260px_1fr]">
       <div>
         <p className="mb-2 text-sm font-semibold text-muted">Scénario</p>
         <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:grid lg:overflow-visible">
@@ -154,19 +154,19 @@ export default function Coach({ level, accent }) {
         </div>
       </div>
 
-      <div className="glass flex h-[560px] flex-col overflow-hidden rounded-3xl">
-        <div className="flex items-center justify-between gap-3 border-b border-line/10 px-4 py-3">
-          <div className="flex items-center gap-3">
+      <div className="glass flex h-[min(600px,calc(100dvh-200px))] min-h-[440px] flex-col overflow-hidden rounded-3xl lg:h-[560px]">
+        <div className="flex items-center justify-between gap-2 border-b border-line/10 px-3 py-3 sm:px-4">
+          <div className="flex min-w-0 items-center gap-3">
             <span className="relative flex h-11 w-11 items-end justify-center overflow-hidden rounded-xl bg-gradient-to-br from-indigo-500/30 to-cyan-500/30">
               <Mascot mood={busy ? 'think' : 'listen'} className="h-12 w-11 translate-y-1" title="Flo, votre coach" />
               <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-bg bg-emerald-400" />
             </span>
-            <div><p className="text-sm font-bold">Flo · coach IA</p><p className="text-xs text-muted">{scenario.fr} · niveau {level}</p></div>
+            <div className="min-w-0"><p className="text-sm font-bold">Flo · coach IA</p><p className="text-xs leading-snug text-muted">{scenario.fr} · niveau {level}</p></div>
           </div>
-          <button onClick={() => restart()} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold text-muted hover:bg-line/5 hover:text-fg"><RotateCcw size={14} />Recommencer</button>
+          <button onClick={() => restart()} aria-label="Recommencer la conversation" title="Recommencer" className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-muted hover:bg-line/5 hover:text-fg"><RotateCcw size={16} /><span className="hidden sm:inline">Recommencer</span></button>
         </div>
 
-        <div ref={scroller} className="flex flex-1 flex-col gap-4 overflow-y-auto p-4" aria-live="polite">
+        <div ref={scroller} className="flex flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-3 sm:p-4" aria-live="polite">
           {msgs.map((m, i) => <Bubble key={i} m={m} accent={accent} />)}
           <AnimatePresence>
             {busy && (
@@ -189,7 +189,7 @@ export default function Coach({ level, accent }) {
           )}
         </AnimatePresence>
 
-        <form onSubmit={(e) => { e.preventDefault(); send() }} className="flex items-end gap-2 border-t border-line/10 p-3">
+        <form onSubmit={(e) => { e.preventDefault(); send() }} className="flex items-end gap-2 border-t border-line/10 p-2.5 sm:p-3">
           {dict && (
             <motion.button type="button" onClick={toggleMic} whileTap={{ scale: .9 }} aria-label={listening ? 'Arrêter la dictée' : 'Parler en anglais'} aria-pressed={listening}
               className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-colors ${listening ? 'bg-rose-500 text-white' : 'bg-line/5 text-muted hover:text-fg'}`}>
@@ -199,10 +199,10 @@ export default function Coach({ level, accent }) {
           )}
           <div className="relative flex-1">
             <label htmlFor="coach-input" className="sr-only">Votre message en anglais</label>
-            <textarea id="coach-input" rows={1} value={listening && partial ? `${input} ${partial}`.trim() : input} onChange={(e) => setInput(e.target.value)}
+            <textarea id="coach-input" rows={1} value={listening && partial ? `${input} ${partial}`.trim() : input} onChange={(e) => { setInput(e.target.value); e.target.style.height = 'auto'; e.target.style.height = `${Math.min(e.target.scrollHeight, 128)}px` }}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
-              placeholder={listening ? 'Je vous écoute…' : sample === undefined ? 'Connexion au coach…' : 'Écrivez en anglais (ou en français si vous bloquez)'}
-              className="max-h-32 min-h-[48px] w-full resize-none rounded-2xl border border-line/10 bg-bg/60 px-4 py-3 text-[16px] outline-none placeholder:text-muted focus:border-indigo-400" />
+              placeholder={listening ? 'Je vous écoute…' : sample === undefined ? 'Connexion…' : 'Écrivez en anglais…'}
+              className="block max-h-32 min-h-[48px] w-full resize-none rounded-2xl border border-line/10 bg-bg/60 px-4 py-3 text-[16px] leading-6 outline-none placeholder:text-muted focus:border-indigo-400" />
           </div>
           <motion.button ref={sendRef} type="submit" disabled={busy || !input.trim() || !sample} whileTap={{ scale: .9 }} whileHover={{ scale: 1.05 }} aria-label="Envoyer"
             className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-lg disabled:opacity-40">
@@ -210,7 +210,7 @@ export default function Coach({ level, accent }) {
           </motion.button>
         </form>
       </div>
-      <p className="text-xs text-muted lg:col-start-2"><Sparkles size={12} className="mr-1 inline text-indigo-400" />Réponses générées par Claude (Anthropic) : elles peuvent contenir des erreurs. Vos messages servent uniquement à produire la réponse et ne sont pas conservés par LinguaFlow.</p>
+      <p className="text-xs text-muted lg:col-start-2">Astuce : vous pouvez aussi écrire en français si vous bloquez, Flo vous donnera la version anglaise. <Sparkles size={12} className="mr-1 inline text-indigo-400" />Réponses générées par Claude (Anthropic) : elles peuvent contenir des erreurs. Vos messages servent uniquement à produire la réponse et ne sont pas conservés par LinguaFlow.</p>
     </div>
   )
 }

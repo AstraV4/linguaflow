@@ -74,7 +74,7 @@ function Flashcards({ level, accent }) {
         </div>
         <LiquidBar value={(known / cards.length) * 100} />
 
-        <div className="persp relative mt-6 h-[360px] sm:h-[340px]">
+        <div className="persp relative mt-6 h-[400px] sm:h-[370px]">
           {/* pile derrière */}
           {queue.slice(1, 3).map((qi, i) => (
             <motion.div key={`ghost-${qi}`} className="glass absolute inset-0 rounded-3xl" initial={false}
@@ -102,7 +102,7 @@ function Flashcards({ level, accent }) {
                     <p className="relative text-center text-sm text-muted">Touchez la carte pour la retourner</p>
                   </div>
                   {/* Verso */}
-                  <div className="backface glass absolute inset-0 flex flex-col overflow-hidden rounded-3xl p-6 sm:p-8" style={{ transform: 'rotateY(180deg)' }}>
+                  <div className="backface glass absolute inset-0 flex flex-col overflow-y-auto overscroll-contain rounded-3xl p-5 sm:p-7" style={{ transform: 'rotateY(180deg)' }}>
                     <div aria-hidden className="absolute -bottom-20 -right-20 h-60 w-60 rounded-full bg-cyan-500/25 blur-3xl" />
                     <p className="relative text-xs font-semibold text-muted">Traduction</p>
                     <p className="relative font-display text-3xl font-extrabold sm:text-4xl">{current.fr}</p>
@@ -365,7 +365,7 @@ export default function Lab({ app = false }) {
         <SectionHead icon={FlaskConical} eyebrow="Entraînement" title={<>Le labo : <span className="grad-text">testez, ratez, retenez</span></>}
           sub="Flashcards, quiz, prononciation, coach IA et révision espacée de vos erreurs, au niveau de votre choix. L’audio utilise la synthèse vocale de votre navigateur, en accent américain ou britannique." />
 
-        <div className="glass rounded-[28px] p-3 sm:p-5">
+        <div className={app ? '' : 'glass rounded-[28px] p-3 sm:p-5'}>
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div role="tablist" aria-label="Mode d’exercice" className="no-scrollbar flex gap-0.5 overflow-x-auto sm:gap-1 rounded-2xl bg-line/5 p-1">
               {MODES.filter((m) => !(app && m.id === 'review')).map((m) => (
@@ -403,7 +403,7 @@ export default function Lab({ app = false }) {
 
           {!supported && <p className="mt-3 rounded-xl bg-amber-400/10 p-3 text-sm">La synthèse vocale n’est pas disponible dans ce navigateur : les exercices fonctionnent, mais sans audio.</p>}
 
-          <div className="mt-6 min-h-[520px] px-1 pb-2 sm:px-2">
+          <div className={app ? 'mt-4' : 'mt-6 min-h-[520px] px-1 pb-2 sm:px-2'}>
             <AnimatePresence mode="wait">
               <motion.div key={mode} initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -20, filter: 'blur(6px)' }} transition={{ duration: .35 }}>
                 {mode === 'cards' && <Flashcards key={level} level={level} accent={accent} />}

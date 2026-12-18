@@ -50,7 +50,7 @@ function Chart({ week }) {
   )
 }
 
-export default function Dashboard() {
+export default function Dashboard({ app = false }) {
   const { xp, days, lessonsDone, review, learned, bestStreak, detected, account, openAccount } = useApp()
   const week = lastWeek(days)
   const today = week[6].xp
@@ -73,7 +73,7 @@ export default function Dashboard() {
         <SectionHead icon={BarChart3} eyebrow="Progression" title={<>Votre progression, <span className="grad-text">visible chaque jour</span></>}
           sub="XP, série quotidienne et badges : les compteurs ci-dessous réagissent réellement à ce que vous faites dans le labo et le test de placement." />
 
-        {(account.status === 'guest' || account.status === 'user') && (
+        {!app && (account.status === 'guest' || account.status === 'user') && (
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
             className="glass mb-4 flex flex-col items-start gap-3 rounded-3xl p-5 sm:flex-row sm:items-center">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white">
@@ -90,15 +90,14 @@ export default function Dashboard() {
           </motion.div>
         )}
 
-        <Reminder />
+        {!app && <Reminder />}
 
         <motion.div variants={staggerParent} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} className="grid gap-4 lg:grid-cols-3">
           <motion.div variants={staggerChild}>
             <Tilt max={6} className="glass relative h-full overflow-hidden rounded-3xl p-6">
               <div aria-hidden className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-gradient-to-br from-amber-400/40 to-rose-500/30 blur-3xl" />
               <div className="relative flex items-center gap-4">
-                <motion.div animate={{ rotate: [-4, 4, -4], scale: [1, 1.08, 1] }} transition={{ duration: 2.2, repeat: Infinity }}
-                  className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 text-white shadow-[0_10px_40px_-10px_#F43F5E]"><Flame size={32} /></motion.div>
+                <div className="flame-wiggle flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 text-white shadow-[0_10px_40px_-10px_#F43F5E]"><Flame size={32} /></div>
                 <div><p className="font-display text-5xl font-extrabold leading-none"><Counter to={streakDays} /></p><p className="mt-1 text-sm text-muted">{streakDays > 1 ? 'jours de série' : 'jour de série'}</p></div>
               </div>
               <div className="relative mt-6 grid grid-cols-7 gap-1.5">
