@@ -6,6 +6,7 @@ import Method from './components/Method.jsx'
 import Dashboard from './components/Dashboard.jsx'
 import Footer from './components/Footer.jsx'
 import Placement from './components/Placement.jsx'
+import { Lessons, FalseFriends, Faq } from './components/Lessons.jsx'
 import AccountModal from './components/Account.jsx'
 
 export default function App() {
@@ -15,9 +16,12 @@ export default function App() {
       <main>
         <Hero />
         <Levels />
+        <Lessons />
         <Lab />
+        <FalseFriends />
         <Method />
         <Dashboard />
+        <Faq />
       </main>
       <Footer />
       <Placement />

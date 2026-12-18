@@ -5,6 +5,7 @@ import { Bot } from 'lucide-react'
 import Coach from './Coach.jsx'
 import { FLASHCARDS, QUIZ, PRONUNCIATION, LEVELS } from '../data/content.js'
 import { SectionHead, Button, LiquidBar, spring, shake } from './ui.jsx'
+import { IpaHelp } from './Ipa.jsx'
 import { useApp } from '../lib/store.jsx'
 import { speak, stopSpeaking, speechSupported } from '../lib/speech.js'
 import { burst, celebrate } from '../lib/fx.js'
@@ -90,7 +91,8 @@ function Flashcards({ level, accent }) {
                     </div>
                     <div className="relative my-auto text-center">
                       <p className="font-display text-5xl font-extrabold sm:text-6xl">{current.en}</p>
-                      <p className="mt-3 font-mono text-lg text-cyan-500">{current.ipa}</p>
+                      <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-muted">Prononciation</p>
+                      <p className="mt-1 font-mono text-lg text-cyan-600 dark:text-cyan-400">{current.ipa}</p>
                     </div>
                     <p className="relative text-center text-sm text-muted">Touchez la carte pour la retourner</p>
                   </div>
@@ -122,7 +124,10 @@ function Flashcards({ level, accent }) {
         </div>
 
         {current && (
-          <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className="mt-3 flex justify-center"><IpaHelp ipa={current.ipa} word={current.en} accent={accent} /></div>
+        )}
+        {current && (
+          <div className="mt-3 grid grid-cols-2 gap-3">
             <Button variant="ghost" onClick={() => answer(false)}><RotateCcw size={16} className="text-amber-400" />À revoir</Button>
             <Button variant="success" onClick={() => answer(true)}><Check size={16} />Je connais</Button>
           </div>

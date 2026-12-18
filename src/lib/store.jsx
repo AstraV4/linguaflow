@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react'
 import * as api from './account.js'
+import { dayKey, mergeDays, cleanDays } from './days.js'
 
 const KEY = 'linguaflow:v1'
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} } }
@@ -14,6 +15,7 @@ export function AppProvider({ children }) {
   const [xp, setXp] = useState(saved.xp || 0)
   const [learned, setLearned] = useState(saved.learned || 0)
   const [bestStreak, setBestStreak] = useState(saved.bestStreak || 0)
+  const [days, setDays] = useState(() => cleanDays(saved.days))
   const [placementOpen, setPlacementOpen] = useState(false)
   const [accountOpen, setAccountOpen] = useState(false)
   // Compte : checking | unavailable | guest | user ; sync : idle | saving | saved | error
@@ -25,18 +27,18 @@ export function AppProvider({ children }) {
     root.classList.toggle('dark', theme === 'dark')
     root.style.colorScheme = theme
   }, [theme])
-  useEffect(() => { write({ theme, level, detected, xp, learned, bestStreak }) }, [theme, level, detected, xp, learned, bestStreak])
+  useEffect(() => { write({ theme, level, detected, xp, learned, bestStreak, days }) }, [theme, level, detected, xp, learned, bestStreak, days])
 
   /* ---------- Synchronisation de la progression avec le compte ---------- */
-  const snapshot = { level, detected, xp, learned, bestStreak, theme }
+  const snapshot = { level, detected, xp, learned, bestStreak, days, theme }
   const applyProgress = useCallback((p) => {
     if (!p) return
-    setLevel(p.level); setDetected(p.detected); setXp(p.xp); setLearned(p.learned); setBestStreak(p.bestStreak)
+    setLevel(p.level); setDetected(p.detected); setXp(p.xp); setLearned(p.learned); setBestStreak(p.bestStreak); setDays(cleanDays(p.days))
   }, [])
   // Réponse du serveur : ne fait jamais reculer ce qui a progressé pendant l'envoi.
   const absorb = useCallback((p) => {
     if (!p) return
-    setXp((v) => Math.max(v, p.xp)); setLearned((v) => Math.max(v, p.learned)); setBestStreak((v) => Math.max(v, p.bestStreak))
+    setXp((v) => Math.max(v, p.xp)); setLearned((v) => Math.max(v, p.learned)); setBestStreak((v) => Math.max(v, p.bestStreak)); setDays((d) => mergeDays(d, p.days))
     setDetected((d) => d || p.detected)
   }, [])
   // Progression du compte + progression de cet appareil : les compteurs ne reculent jamais.
@@ -46,6 +48,7 @@ export function AppProvider({ children }) {
     xp: Math.max(server.xp, local.xp),
     learned: Math.max(server.learned, local.learned),
     bestStreak: Math.max(server.bestStreak, local.bestStreak),
+    days: mergeDays(server.days, local.days),
     theme: local.theme,
   } : local
   const signedIn = useCallback(async (data, local) => {
@@ -89,7 +92,7 @@ export function AppProvider({ children }) {
     return () => clearTimeout(t)
   }, [snapKey, account.status, absorb])
 
-  const resetProgress = () => { setLevel('A1'); setDetected(null); setXp(0); setLearned(0); setBestStreak(0) }
+  const resetProgress = () => { setLevel('A1'); setDetected(null); setXp(0); setLearned(0); setBestStreak(0); setDays({}) }
   const accountActions = {
     register: async (email, password) => signedIn(await api.register(email, password, snapshot), snapshot),
     login: async (email, password) => signedIn(await api.login(email, password), snapshot),
@@ -107,10 +110,13 @@ export function AppProvider({ children }) {
     },
   }
 
-  const addXp = useCallback((n) => setXp((x) => x + n), [])
+  const addXp = useCallback((n) => {
+    setXp((x) => x + n)
+    setDays((d) => { const k = dayKey(); return cleanDays({ ...d, [k]: (d[k] || 0) + n }) })
+  }, [])
   const value = {
     theme, toggleTheme: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
-    level, setLevel, detected, setDetected, xp, addXp,
+    level, setLevel, detected, setDetected, xp, addXp, days,
     learned, addLearned: () => setLearned((n) => n + 1),
     bestStreak, reportStreak: (s) => setBestStreak((b) => Math.max(b, s)),
     placementOpen, openPlacement: () => setPlacementOpen(true), closePlacement: () => setPlacementOpen(false),

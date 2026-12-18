@@ -5,6 +5,7 @@ import { PLACEMENT, LEVELS, LEVEL_IDS } from '../data/content.js'
 import { Button, LiquidBar, spring } from './ui.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
 import { celebrate } from '../lib/fx.js'
+import Mascot from './Mascot.jsx'
 
 const TOTAL = 5
 const START = 2 // B1
@@ -165,6 +166,7 @@ export default function Placement() {
 
                 {step === 'result' && L && (
                   <motion.div key="res" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-6 text-center">
+                    <Mascot mood="cheer" className="mx-auto -mb-6 h-32 w-28" title="Flo fête votre résultat" />
                     <p className="text-sm font-medium text-muted">Votre niveau estimé</p>
                     <motion.div initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 180, damping: 12, delay: .1 }}
                       className="relative mx-auto mt-4 flex h-36 w-36 items-center justify-center">

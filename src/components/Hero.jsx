@@ -5,6 +5,7 @@ import { Button, Magnetic, Tilt, Counter } from './ui.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
 import { COUNTS } from '../data/content.js'
 import { speak } from '../lib/speech.js'
+import Mascot from './Mascot.jsx'
 
 const WORDS = [
   { en: 'Speak', fr: 'Parlez-le' },
@@ -78,62 +79,95 @@ function FloatCard({ children, className, depth, mx, my, delay = 0, float = 10 }
 function HeroVisual() {
   const mx = useMotionValue(0), my = useMotionValue(0)
   const smx = useSpring(mx, { stiffness: 60, damping: 18 }), smy = useSpring(my, { stiffness: 60, damping: 18 })
+  const [mood, setMood] = useState('wave')
+  const [bubble, setBubble] = useState('Hi, I’m Flo!')
   useEffect(() => {
     const f = (e) => { mx.set(e.clientX / innerWidth - .5); my.set(e.clientY / innerHeight - .5) }
     window.addEventListener('pointermove', f)
-    return () => window.removeEventListener('pointermove', f)
+    const t = setTimeout(() => setMood('happy'), 4000)
+    return () => { window.removeEventListener('pointermove', f); clearTimeout(t) }
   }, [mx, my])
 
+  const LINES = [
+    ['Hi, I’m Flo! Let’s learn English together.', 'Salut, moi c’est Flo ! Apprenons l’anglais ensemble.'],
+    ['Five minutes a day is all it takes.', 'Cinq minutes par jour suffisent.'],
+    ['Practice makes perfect!', 'C’est en forgeant qu’on devient forgeron !'],
+  ]
+  const [k, setK] = useState(0)
+  const talk = () => {
+    const [en, fr] = LINES[k % LINES.length]
+    setK((n) => n + 1); setMood('cheer'); setBubble(en)
+    speak(en, { onEnd: () => setMood('happy') })
+    setTimeout(() => setMood((m) => (m === 'cheer' ? 'happy' : m)), 2600)
+    setFr(fr)
+  }
+  const [fr, setFr] = useState('Cliquez sur moi !')
+
   return (
-    <div className="relative mx-auto h-[440px] w-full max-w-[560px] sm:h-[520px]">
-      {/* Anneau central */}
-      <motion.div aria-hidden style={{ x: useTransform(smx, (v) => v * -20), y: useTransform(smy, (v) => v * -20) }}
-        className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 sm:h-[380px] sm:w-[380px]">
+    <div className="relative mx-auto h-[550px] w-full max-w-[560px] sm:h-[540px]">
+      {/* Halo et anneau */}
+      {/* Zone centrale (sous la carte du haut et au-dessus de celle du bas sur mobile) : le centrage est fait
+          par flex, car les transformations de Framer Motion remplaceraient un translate CSS. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-[150px] top-[104px] flex items-center justify-center sm:inset-0">
+      <motion.div aria-hidden style={{ x: useTransform(smx, (v) => v * -16), y: useTransform(smy, (v) => v * -16) }}
+        className="relative h-[290px] w-[290px] shrink-0 sm:h-[400px] sm:w-[400px]">
         <div className="spin-slow absolute inset-0 rounded-full border border-dashed border-line/15" />
-        <div className="absolute inset-8 rounded-full bg-gradient-to-br from-indigo-500/30 via-cyan-500/20 to-emerald-500/30 blur-2xl" />
-        <div className="absolute inset-[22%] rounded-full border border-line/10 bg-bg/40 backdrop-blur-md" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center">
-            <div className="font-display text-6xl font-extrabold grad-text sm:text-7xl">A1→C2</div>
-            <div className="mt-1 text-sm text-muted">6 niveaux du CECR</div>
-          </div>
-        </div>
+        <div className="absolute inset-6 rounded-full bg-gradient-to-br from-indigo-500/35 via-cyan-500/25 to-emerald-500/30 blur-2xl" />
+        <div className="absolute inset-[14%] rounded-full border border-line/10 bg-bg/40 backdrop-blur-md" />
       </motion.div>
+      </div>
 
-      <FloatCard mx={smx} my={smy} depth={-40} delay={.3} className="left-0 top-2 w-[230px] sm:left-[-4%]">
-        <div className="p-4">
-          <div className="flex items-center justify-between">
+      {/* Flo */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-[150px] top-[104px] z-10 flex items-center justify-center sm:inset-0">
+      <motion.div initial={{ opacity: 0, scale: .8, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ type: 'spring', stiffness: 120, damping: 14, delay: .3 }}
+        className="pointer-events-auto flex flex-col items-center">
+        <motion.div key={bubble} initial={{ opacity: 0, y: 8, scale: .9 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+          className="relative mb-1 max-w-[220px] rounded-2xl border border-line/15 bg-bg/90 px-3.5 py-2 text-center shadow-lg backdrop-blur-md sm:max-w-[260px]">
+          <p className="text-[13px] font-semibold leading-snug sm:text-sm">{bubble}</p>
+          <p className="text-[11px] text-muted sm:text-xs">{fr}</p>
+          <span aria-hidden className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-line/15 bg-bg" />
+        </motion.div>
+        <button onClick={talk} aria-label="Faire parler Flo, la mascotte (audio en anglais)" className="rounded-full focus-visible:outline-offset-4">
+          <Mascot mood={mood} className="h-[210px] w-[190px] drop-shadow-[0_20px_40px_rgba(99,102,241,.35)] sm:h-[290px] sm:w-[260px]" />
+        </button>
+        <span className="chip -mt-1 border border-line/10 bg-bg/70 font-semibold backdrop-blur"><span className="grad-text">A1 → C2</span> · 6 niveaux du CECR</span>
+      </motion.div>
+      </div>
+
+      <FloatCard mx={smx} my={smy} depth={-40} delay={.5} className="left-0 top-0 w-[158px] sm:left-[-6%] sm:top-4 sm:w-[210px]">
+        <div className="p-3 sm:p-4">
+          <div className="flex items-center justify-between gap-2">
             <span className="chip bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">Idiom · B2</span>
-            <button onClick={() => speak('Break the ice')} aria-label="Écouter « break the ice »" className="flex h-9 w-9 items-center justify-center rounded-full bg-line/5 hover:bg-indigo-500 hover:text-white transition-colors"><Volume2 size={16} /></button>
+            <button onClick={() => speak('Break the ice')} aria-label="Écouter « break the ice »" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-line/5 transition-colors hover:bg-indigo-500 hover:text-white"><Volume2 size={16} /></button>
           </div>
-          <p className="mt-3 font-display text-xl font-bold">Break the ice</p>
-          <p className="text-sm text-muted">Briser la glace</p>
+          <p className="mt-2 font-display text-lg font-bold sm:text-xl">Break the ice</p>
+          <p className="text-xs text-muted sm:text-sm">Briser la glace</p>
         </div>
       </FloatCard>
 
-      <FloatCard mx={smx} my={smy} depth={50} delay={.5} float={14} className="right-0 top-16 w-[200px] sm:right-[-6%]">
-        <div className="p-4">
-          <p className="text-xs font-medium text-muted">Phonétique</p>
-          <p className="mt-1 font-display text-3xl font-bold">think</p>
-          <p className="font-mono text-cyan-500">/θɪŋk/</p>
-          <p className="mt-2 text-xs text-muted">Langue entre les dents, pas de « s ».</p>
+      <FloatCard mx={smx} my={smy} depth={50} delay={.7} float={14} className="bottom-0 right-0 w-[150px] sm:bottom-auto sm:right-[-6%] sm:top-24 sm:w-[190px]">
+        <div className="p-3 sm:p-4">
+          <p className="text-[11px] font-medium text-muted">Prononciation (API)</p>
+          <p className="mt-0.5 font-display text-2xl font-bold sm:text-3xl">think</p>
+          <p className="font-mono text-cyan-600 dark:text-cyan-400">/θɪŋk/</p>
+          <p className="mt-1.5 text-[11px] leading-snug text-muted sm:text-xs">« th » : langue entre les dents, pas de « s ».</p>
         </div>
       </FloatCard>
 
-      <FloatCard mx={smx} my={smy} depth={30} delay={.7} className="bottom-10 left-0 w-[250px] sm:left-[-2%]">
+      <FloatCard mx={smx} my={smy} depth={30} delay={.9} className="bottom-6 left-[-4%] hidden w-[240px] sm:block">
         <div className="p-4">
           <p className="text-xs font-medium text-muted">Phrase à trous · B1</p>
-          <p className="mt-2 text-[15px]">I <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-500">have lived</span> here since 2019.</p>
-          <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-emerald-500"><Check size={14} /> Present perfect + since</div>
+          <p className="mt-2 text-[15px]">I <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-600 dark:text-emerald-400">have lived</span> here since 2019.</p>
+          <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400"><Check size={14} /> Present perfect + since</div>
         </div>
       </FloatCard>
 
-      <FloatCard mx={smx} my={smy} depth={-60} delay={.9} float={8} className="left-[-2%] top-[42%] w-[160px] sm:left-[-6%]">
+      <FloatCard mx={smx} my={smy} depth={-60} delay={1.1} float={8} className="bottom-24 right-[-2%] hidden w-[150px] sm:block">
         <div className="flex items-center gap-3 p-4">
           <motion.div animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 1.6, repeat: Infinity }} className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-rose-500 text-white">
             <Flame size={22} />
           </motion.div>
-          <div><p className="font-display text-2xl font-extrabold leading-none">x5</p><p className="text-xs text-muted">série en cours</p></div>
+          <div><p className="font-display text-2xl font-extrabold leading-none">5 min</p><p className="text-xs text-muted">par jour</p></div>
         </div>
       </FloatCard>
     </div>

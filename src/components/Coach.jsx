@@ -4,6 +4,7 @@ import { Send, Mic, MicOff, Volume2, Languages, Bot, Sparkles, RotateCcw, Wand2,
 import { SCENARIOS, getCoach, getDictation } from '../lib/ai.js'
 import { speak } from '../lib/speech.js'
 import { burst } from '../lib/fx.js'
+import Mascot from './Mascot.jsx'
 import { useApp } from '../lib/store.jsx'
 import { spring } from './ui.jsx'
 
@@ -156,11 +157,11 @@ export default function Coach({ level, accent }) {
       <div className="glass flex h-[560px] flex-col overflow-hidden rounded-3xl">
         <div className="flex items-center justify-between gap-3 border-b border-line/10 px-4 py-3">
           <div className="flex items-center gap-3">
-            <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-white">
-              <Bot size={20} />
+            <span className="relative flex h-11 w-11 items-end justify-center overflow-hidden rounded-xl bg-gradient-to-br from-indigo-500/30 to-cyan-500/30">
+              <Mascot mood={busy ? 'think' : 'listen'} className="h-12 w-11 translate-y-1" title="Flo, votre coach" />
               <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-bg bg-emerald-400" />
             </span>
-            <div><p className="text-sm font-bold">Coach LinguaFlow</p><p className="text-xs text-muted">{scenario.fr} · niveau {level}</p></div>
+            <div><p className="text-sm font-bold">Flo · coach IA</p><p className="text-xs text-muted">{scenario.fr} · niveau {level}</p></div>
           </div>
           <button onClick={() => restart()} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold text-muted hover:bg-line/5 hover:text-fg"><RotateCcw size={14} />Recommencer</button>
         </div>

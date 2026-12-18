@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { motion, useInView } from 'framer-motion'
 import { Headphones, BrainCircuit, MessagesSquare, Timer, ShieldAlert, Volume2, Bot, Sparkles } from 'lucide-react'
 import { SectionHead, Tilt, staggerParent, staggerChild } from './ui.jsx'
 import { speak } from '../lib/speech.js'
@@ -85,15 +85,22 @@ const CHAT = [
 ]
 function ChatCard() {
   const ref = useRef(null)
-  const inView = useInView(ref, { margin: '-80px' })
-  const [n, setN] = useState(0)
+  const inView = useInView(ref, { amount: 0.3 })
+  // Lecture en boucle, message par message. Pas de `layout` ni d'animation de sortie :
+  // cette combinaison figeait l'animation (exemple invisible sur mobile).
+  const [n, setN] = useState(CHAT.length)
+  const [cycle, setCycle] = useState(0)
   useEffect(() => {
     if (!inView) return
-    const t = setInterval(() => setN((v) => (v >= CHAT.length + 2 ? 0 : v + 1)), 1600)
+    setN(1)
+    const t = setInterval(() => setN((v) => {
+      if (v >= CHAT.length + 2) { setCycle((c) => c + 1); return 1 }
+      return v + 1
+    }), 1500)
     return () => clearInterval(t)
   }, [inView])
   const shown = CHAT.slice(0, Math.min(n, CHAT.length))
-  const typing = n < CHAT.length && n > 0 && !CHAT[n].me
+  const typing = n < CHAT.length && !CHAT[n].me
   return (
     <div ref={ref} className="relative flex h-full flex-col p-6">
       <div className="flex items-center justify-between">
@@ -103,19 +110,19 @@ function ChatCard() {
       <h3 className="mt-5 text-2xl font-extrabold">IA conversationnelle</h3>
       <p className="mt-2 text-[15px] text-muted">Jouez des scènes réelles avec Claude : il s’adapte à votre niveau, corrige avec bienveillance et explique la règle en français. Exemple ci-dessous.</p>
       <div className="mt-5 flex min-h-[220px] flex-col justify-end gap-2">
-        <AnimatePresence initial={false}>
+        <div key={cycle} className="flex flex-col gap-2">
           {shown.map((m, i) => (
-            <motion.div key={i} layout initial={{ opacity: 0, y: 14, scale: .9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }}
+            <motion.div key={i} initial={{ opacity: 0, y: 14, scale: .92 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .35 }}
               className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-sm ${m.me ? 'self-end rounded-br-md bg-indigo-500 text-white' : 'self-start rounded-bl-md border border-line/10 bg-bg/60'}`}>
               {!m.me && <Bot size={13} className="mb-0.5 inline text-emerald-500" />} {m.t}
             </motion.div>
           ))}
           {typing && (
-            <motion.div key="typing" layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex gap-1 self-start rounded-2xl border border-line/10 bg-bg/60 px-3.5 py-3">
+            <div aria-hidden className="flex gap-1 self-start rounded-2xl border border-line/10 bg-bg/60 px-3.5 py-3">
               {[0, 1, 2].map((d) => <motion.span key={d} className="h-1.5 w-1.5 rounded-full bg-muted" animate={{ y: [0, -4, 0] }} transition={{ duration: .6, repeat: Infinity, delay: d * .12 }} />)}
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
+        </div>
       </div>
     </div>
   )

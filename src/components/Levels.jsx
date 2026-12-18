@@ -42,7 +42,7 @@ export default function Levels() {
               const st = status(i), on = l.id === level
               return (
                 <button key={l.id} role="tab" aria-selected={on} onClick={() => setLevel(l.id)}
-                  className={`relative flex min-h-[52px] items-center gap-2 rounded-xl px-3.5 py-2 text-left transition-colors sm:px-5 ${on ? 'text-white' : 'text-muted hover:text-fg'}`}>
+                  className={`relative flex min-h-[52px] items-center gap-2 rounded-xl px-2.5 py-2 text-left transition-colors min-[380px]:px-3.5 sm:px-5 ${on ? 'text-white' : 'text-muted hover:text-fg'}`}>
                   {on && <motion.span layoutId="level-pill" transition={spring} className="absolute inset-0 rounded-xl shadow-lg" style={{ background: `linear-gradient(135deg, ${l.color}, #6366F1)` }} />}
                   <span className="relative font-display text-lg font-extrabold">{l.id}</span>
                   <span className="relative hidden text-sm font-medium md:inline">{l.name}</span>

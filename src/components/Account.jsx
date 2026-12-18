@@ -4,6 +4,7 @@ import { X, UserRound, Mail, Lock, Eye, EyeOff, Cloud, CloudOff, Check, Loader2,
 import { Button, spring, shake } from './ui.jsx'
 import { useApp } from '../lib/store.jsx'
 import { errorText } from '../lib/account.js'
+import Mascot from './Mascot.jsx'
 
 /* Bouton du header : « Se connecter » ou initiale de l'utilisateur */
 export function AccountButton({ className = '', full = false, onClick }) {
@@ -89,7 +90,8 @@ function AuthForm() {
   }
 
   return (
-    <div className="mt-6">
+    <div className="mt-4">
+      <Mascot mood={mode === 'login' ? 'wave' : 'happy'} className="-mb-2 h-24 w-20" title="Flo" />
       <h2 id="acc-title" className="text-3xl font-extrabold leading-tight">
         {mode === 'login' ? <>Bon retour <span className="grad-text">parmi nous</span></> : <>Sauvegardez <span className="grad-text">votre progression</span></>}
       </h2>

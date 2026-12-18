@@ -4,11 +4,11 @@ import { Flame, Award, Footprints, Zap, Compass, Layers, Crown, Lock, TrendingUp
 import { SectionHead, Counter, LiquidBar, Tilt, staggerParent, staggerChild } from './ui.jsx'
 import { useApp } from '../lib/store.jsx'
 import { LEVEL_IDS } from '../data/content.js'
+import { lastWeek, streakOf } from '../lib/days.js'
 
-const DAYS = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
-const DEMO_WEEK = [40, 65, 30, 80, 55, 95] // 6 jours précédents (démo)
+const DAY = ['D', 'L', 'M', 'M', 'J', 'V', 'S'] // getDay() : 0 = dimanche
 
-function Chart({ today }) {
+function Chart({ week }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-60px' })
   const [w, setW] = useState(600)
@@ -17,7 +17,7 @@ function Chart({ today }) {
     ref.current && ro.observe(ref.current)
     return () => ro.disconnect()
   }, [])
-  const data = [...DEMO_WEEK, today]
+  const data = week.map((d) => d.xp)
   const H = 180, pad = 24, max = Math.max(120, ...data)
   const pts = data.map((v, i) => [pad + (i * (w - pad * 2)) / (data.length - 1), H - pad - (v / max) * (H - pad * 2)])
   const line = pts.map((p, i) => {
@@ -39,7 +39,7 @@ function Chart({ today }) {
           <g key={i}>
             <motion.circle cx={x} cy={y} r={i === pts.length - 1 ? 7 : 4.5} fill={i === pts.length - 1 ? '#10B981' : '#6366F1'} stroke="rgb(var(--bg))" strokeWidth="2.5"
               initial={{ scale: 0 }} animate={inView ? { scale: 1 } : {}} transition={{ delay: .3 + i * .15, type: 'spring' }} />
-            <text x={x} y={H - 4} textAnchor="middle" fontSize="12" fill="currentColor" className="text-muted">{i === pts.length - 1 ? 'Auj.' : DAYS[i]}</text>
+            <text x={x} y={H - 4} textAnchor="middle" fontSize="12" fill="currentColor" className="text-muted">{i === pts.length - 1 ? 'Auj.' : DAY[week[i].date.getDay()]}</text>
             <text x={x} y={y - 12} textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">{data[i]}</text>
           </g>
         ))}
@@ -49,8 +49,11 @@ function Chart({ today }) {
 }
 
 export default function Dashboard() {
-  const { xp, learned, bestStreak, detected, account, openAccount } = useApp()
-  const streakDays = 12 + (xp > 0 ? 1 : 0)
+  const { xp, days, learned, bestStreak, detected, account, openAccount } = useApp()
+  const week = lastWeek(days)
+  const today = week[6].xp
+  const streakDays = streakOf(days)
+  const weekXp = week.reduce((a, d) => a + d.xp, 0)
   const goal = 50
   const badges = [
     { icon: Footprints, name: 'Premiers pas', desc: 'Gagner vos premiers XP', ok: xp > 0, c: 'from-emerald-400 to-emerald-600' },
@@ -92,26 +95,26 @@ export default function Dashboard() {
               <div className="relative flex items-center gap-4">
                 <motion.div animate={{ rotate: [-4, 4, -4], scale: [1, 1.08, 1] }} transition={{ duration: 2.2, repeat: Infinity }}
                   className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 text-white shadow-[0_10px_40px_-10px_#F43F5E]"><Flame size={32} /></motion.div>
-                <div><p className="font-display text-5xl font-extrabold leading-none"><Counter to={streakDays} /></p><p className="mt-1 text-sm text-muted">jours de série <span className="text-xs">(démo)</span></p></div>
+                <div><p className="font-display text-5xl font-extrabold leading-none"><Counter to={streakDays} /></p><p className="mt-1 text-sm text-muted">{streakDays > 1 ? 'jours de série' : 'jour de série'}</p></div>
               </div>
               <div className="relative mt-6 grid grid-cols-7 gap-1.5">
-                {DAYS.map((d, i) => {
-                  const lit = i < 6 || xp > 0
+                {week.map((d, i) => {
+                  const lit = d.xp > 0
                   return (
-                    <div key={i} className="text-center">
+                    <div key={d.key} className="text-center">
                       <motion.div initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: .3 + i * .06, type: 'spring' }}
                         className={`mx-auto flex aspect-square w-full max-w-[40px] items-center justify-center rounded-xl ${lit ? 'bg-gradient-to-br from-amber-400 to-rose-500 text-white' : 'border-2 border-dashed border-line/20 text-muted'}`}>
-                        {lit ? <Flame size={14} /> : '?'}
+                        {lit ? <Flame size={14} /> : i === 6 ? '?' : ''}
                       </motion.div>
-                      <span className="mt-1 block text-[11px] text-muted">{i === 6 ? 'Auj.' : d}</span>
+                      <span className="mt-1 block text-[11px] text-muted">{i === 6 ? 'Auj.' : DAY[d.date.getDay()]}</span>
                     </div>
                   )
                 })}
               </div>
               <div className="relative mt-6">
-                <div className="mb-2 flex justify-between text-sm"><span className="font-medium">Objectif du jour</span><span className="tabular-nums text-muted">{Math.min(xp, goal)} / {goal} XP</span></div>
-                <LiquidBar value={(xp / goal) * 100} className="h-4" color="from-amber-400 via-rose-500 to-indigo-500" />
-                <p className="mt-2 text-xs text-muted">{xp >= goal ? 'Objectif atteint, bravo !' : 'Faites quelques exercices dans le labo pour remplir la jauge.'}</p>
+                <div className="mb-2 flex justify-between text-sm"><span className="font-medium">Objectif du jour</span><span className="tabular-nums text-muted">{Math.min(today, goal)} / {goal} XP</span></div>
+                <LiquidBar value={(today / goal) * 100} className="h-4" color="from-amber-400 via-rose-500 to-indigo-500" />
+                <p className="mt-2 text-xs text-muted">{today >= goal ? 'Objectif atteint, bravo ! Revenez demain pour prolonger la série.' : 'Faites quelques exercices pour remplir la jauge et allumer la flamme du jour.'}</p>
               </div>
             </Tilt>
           </motion.div>
@@ -121,15 +124,15 @@ export default function Dashboard() {
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="flex items-center gap-2 text-sm text-muted"><TrendingUp size={15} className="text-emerald-500" />XP des 7 derniers jours</p>
-                  <p className="mt-1 font-display text-4xl font-extrabold"><Counter to={DEMO_WEEK.reduce((a, b) => a + b, 0) + xp} /> <span className="text-lg text-muted">XP</span></p>
+                  <p className="mt-1 font-display text-4xl font-extrabold"><Counter to={weekXp} /> <span className="text-lg text-muted">XP</span></p>
                 </div>
                 <div className="flex gap-2">
                   <span className="chip bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">Niveau {detected || '—'}</span>
                   <span className="chip bg-emerald-500/15 text-emerald-500">{learned} mots maîtrisés</span>
                 </div>
               </div>
-              <div className="mt-4"><Chart today={xp} /></div>
-              <p className="mt-2 text-xs text-muted">Les six jours précédents sont des données de démonstration ; « Auj. » affiche vos XP réels.</p>
+              <div className="mt-4"><Chart week={week} /></div>
+              <p className="mt-2 text-xs text-muted">{weekXp ? `Total depuis le début : ${xp} XP.` : 'Le graphique se remplit au fil de vos séances : chaque bonne réponse rapporte des XP.'}</p>
             </div>
           </motion.div>
 

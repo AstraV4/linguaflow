@@ -55,3 +55,21 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* ---------- Flo, la mascotte ---------- */
+@keyframes flo-bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-3px) } }
+@keyframes flo-jump { 0%, 100% { transform: translateY(0) } 45% { transform: translateY(-12px) } }
+@keyframes flo-shadow { 0%, 100% { transform: scaleX(1) } 50% { transform: scaleX(.88) } }
+@keyframes flo-tail { 0%, 100% { transform: rotate(-6deg) } 50% { transform: rotate(6deg) } }
+@keyframes flo-tail-fast { 0%, 100% { transform: rotate(-14deg) } 50% { transform: rotate(14deg) } }
+@keyframes flo-sway { 0%, 100% { transform: rotate(-4deg) } 50% { transform: rotate(4deg) } }
+@keyframes flo-head { 0%, 100% { transform: rotate(-2deg) } 50% { transform: rotate(2deg) } }
+@keyframes flo-ear-l { 0%, 78%, 92%, 100% { transform: rotate(0) } 85% { transform: rotate(-10deg) } }
+@keyframes flo-ear-r { 0%, 48%, 62%, 100% { transform: rotate(0) } 55% { transform: rotate(10deg) } }
+@keyframes flo-blink { 0%, 45%, 55%, 100% { transform: scaleY(1) } 50% { transform: scaleY(.1) } }
+@keyframes flo-wave { 0%, 100% { transform: rotate(-178deg) } 50% { transform: rotate(-140deg) } }
+@keyframes flo-wave-fast { 0%, 100% { transform: rotate(-185deg) } 50% { transform: rotate(-135deg) } }
+@keyframes flo-float { 0%, 100% { transform: translateY(0); opacity: .85 } 50% { transform: translateY(-4px); opacity: 1 } }
+@keyframes flo-pulse { 0%, 100% { opacity: 0 } 50% { opacity: 1 } }
+@keyframes flo-spark { 0%, 100% { transform: scale(0); opacity: 0 } 50% { transform: scale(1.2); opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { .flo * { animation: none !important } }

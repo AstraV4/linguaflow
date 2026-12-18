@@ -8,8 +8,8 @@ import { AccountButton } from './Account.jsx'
 export const NAV = [
   { id: 'accueil', label: 'Accueil' },
   { id: 'parcours', label: 'Parcours A1–C2' },
-  { id: 'labo', label: 'Démo interactive' },
-  { id: 'methode', label: 'Méthode' },
+  { id: 'cours', label: 'Cours' },
+  { id: 'labo', label: 'Entraînement' },
   { id: 'progression', label: 'Progression' },
 ]
 
