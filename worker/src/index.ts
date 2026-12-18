@@ -18,7 +18,9 @@ interface Env {
 
 const TTS_MAX_CHARS = 400;
 // Réglages de la voix de Flo : expressive (stabilité moyenne), fidèle à la voix créée, débit naturel.
-const FLO_VOICE_SETTINGS = { stability: 0.45, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true, speed: 1.0 };
+// Voix posée (stabilité plus haute, style plus sobre) pour éviter l'effet « cri ». Générée un peu plus vite (1,09) :
+// le site la rejoue à 0,92 sans conserver la hauteur, ce qui l'abaisse d'environ 1,4 demi-ton à rythme normal.
+const FLO_VOICE_SETTINGS = { stability: 0.65, similarity_boost: 0.8, style: 0, use_speaker_boost: true, speed: 1.09 };
 
 async function sha256(text: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));

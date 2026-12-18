@@ -1,10 +1,13 @@
 // Voix de Flo : voix ElevenLabs créée pour la mascotte, servie par le Worker du coach (/tts).
-// Repli automatique sur la synthèse du navigateur, réglée plus aiguë et enjouée, si la voix n'est pas disponible.
+// Repli automatique sur la synthèse du navigateur (hauteur naturelle) si la voix n'est pas disponible.
 import { speak, onSpeak } from './speech.js'
 import { playUrl, stopAudio } from './audioPlayer.js'
 
 const BASE = (import.meta.env.VITE_COACH_URL || '').replace(/\/+$/, '')
-const FALLBACK = { accent: 'UK', pitch: 1.35, rate: 1.02, recorded: false }
+const FALLBACK = { accent: 'UK', pitch: 1.0, rate: 1.0, recorded: false }
+// La voix ElevenLabs est rejouée à 0,92 sans conserver la hauteur : environ 1,4 demi-ton plus grave
+// (le Worker la génère à la vitesse 1,09 pour garder un rythme naturel).
+const FLO_RATE = 0.92
 const MAX = 400
 
 let status = null // Promise<boolean> : la voix de Flo est-elle disponible ?
@@ -53,6 +56,7 @@ export async function speakFlo(text, { onStart, onEnd, lang = 'en' } = {}) {
     if (job.cancelled) return
     job.playing = true
     playUrl(url, {
+      rate: FLO_RATE, keepPitch: false,
       onStart,
       onEnd: () => { if (current === job) current = null; onEnd?.() },
       onError: () => { if (current === job) current = null; job.playing = false; fallback() },

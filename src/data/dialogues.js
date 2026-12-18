@@ -1,4 +1,4 @@
-// Dialogues audio : 2 mises en situation par niveau du CECR.
+// Dialogues audio : 3 mises en situation par niveau du CECR.
 // Chaque dialogue : voix des personnages (f / f2 = femme, m / m2 = homme), répliques (en / fr), expressions clés, questions de compréhension,
 // et un rôle à rejouer avec Flo (le coach IA joue « partner », l'apprenant joue « learner »).
 // Les identifiants « dlg-… » sont aussi déclarés dans src/lib/prompt.js (scénarios du coach).
@@ -47,6 +47,29 @@ export const DIALOGUES = [
     ],
     roleplay: { learner: 'Léa, la nouvelle voisine', partner: 'Tom, a friendly British neighbour meeting the learner, who has just moved in next door', opener: 'Hello! Are you the new neighbour?' },
   },
+  {
+    id: 'pharmacy', level: 'A1', title: 'À la pharmacie', fr: 'Acheter un médicament contre le mal de tête',
+    voices: { A: 'f2', B: 'm' }, speakers: { A: 'Pharmacienne', B: 'Lucas' },
+    lines: [
+      ['A', 'Hello. Can I help you?', 'Bonjour. Je peux vous aider ?'],
+      ['B', 'Yes, please. I have a headache. Do you have something for it?', 'Oui, s’il vous plaît. J’ai mal à la tête. Vous avez quelque chose pour ça ?'],
+      ['A', 'Yes. These paracetamol tablets are good. Are you taking any other medicine?', 'Oui. Ces comprimés de paracétamol sont efficaces. Vous prenez d’autres médicaments ?'],
+      ['B', 'No, I’m not.', 'Non.'],
+      ['A', 'OK. Take one or two tablets every four to six hours, with water.', 'D’accord. Prenez un ou deux comprimés toutes les quatre à six heures, avec de l’eau.'],
+      ['B', 'How many can I take in one day?', 'Combien je peux en prendre par jour ?'],
+      ['A', 'No more than eight in twenty-four hours.', 'Pas plus de huit en vingt-quatre heures.'],
+      ['B', 'Thank you. How much are they?', 'Merci. Ils coûtent combien ?'],
+      ['A', 'They’re one pound twenty.', 'Une livre vingt.'],
+      ['B', 'Here you are. Thanks for your help!', 'Voilà. Merci pour votre aide !'],
+    ],
+    phrases: [['I have a headache.', 'J’ai mal à la tête.'], ['Do you have something for it?', 'Vous avez quelque chose pour ça ?'], ['every four to six hours', 'toutes les quatre à six heures'], ['No more than…', 'Pas plus de…']],
+    questions: [
+      { q: 'Quel est le problème de Lucas ?', o: ['Il a mal au ventre', 'Il a mal à la tête', 'Il a mal aux dents'], a: 1, why: '« I have a headache. »' },
+      { q: 'Combien de comprimés au maximum par jour ?', o: ['Quatre', 'Six', 'Huit'], a: 2, why: '« No more than eight in twenty-four hours. »' },
+      { q: 'Combien coûtent-ils ?', o: ['£1.20', '£2.10', '£12'], a: 0, why: '« one pound twenty » = 1,20 £.' },
+    ],
+    roleplay: { learner: 'Lucas, le client', partner: 'a kind pharmacist in a small British chemist’s who asks simple questions before recommending something; never give real medical advice beyond the role-play', opener: 'Hello. Can I help you?' },
+  },
 
   /* ---------- A2 ---------- */
   {
@@ -91,6 +114,27 @@ export const DIALOGUES = [
       { q: 'Doit-elle changer de train ?', o: ['Oui, une fois', 'Oui, deux fois', 'Non, c’est direct'], a: 2, why: '« it’s a direct train »' },
     ],
     roleplay: { learner: 'Chloé, la voyageuse', partner: 'a ticket office clerk at London Paddington station selling a train ticket', opener: 'Next, please! Where are you travelling to today?' },
+  },
+  {
+    id: 'party-invite', level: 'A2', title: 'Une invitation', fr: 'Être invité à un anniversaire',
+    voices: { A: 'm', B: 'f' }, speakers: { A: 'Sam', B: 'Chloé' },
+    lines: [
+      ['A', 'Hi Chloé! Are you free on Saturday evening?', 'Salut Chloé ! Tu es libre samedi soir ?'],
+      ['B', 'I think so. Why?', 'Je crois. Pourquoi ?'],
+      ['A', 'It’s my birthday, and I’m having a small party at my flat.', 'C’est mon anniversaire, et je fais une petite fête dans mon appartement.'],
+      ['B', 'Oh, happy birthday! I’d love to come. What time does it start?', 'Oh, joyeux anniversaire ! J’adorerais venir. Ça commence à quelle heure ?'],
+      ['A', 'At about eight. Can you bring something to drink?', 'Vers huit heures. Tu peux apporter quelque chose à boire ?'],
+      ['B', 'Of course. Can I bring my cousin? She’s staying with me this week.', 'Bien sûr. Je peux venir avec ma cousine ? Elle est chez moi cette semaine.'],
+      ['A', 'Sure, the more the merrier!', 'Bien sûr, plus on est de fous, plus on rit !'],
+      ['B', 'Great. See you on Saturday, then!', 'Super. À samedi, alors !'],
+    ],
+    phrases: [['Are you free on Saturday?', 'Tu es libre samedi ?'], ['I’d love to come.', 'J’adorerais venir.'], ['Can you bring something to drink?', 'Tu peux apporter quelque chose à boire ?'], ['The more the merrier!', 'Plus on est de fous, plus on rit !']],
+    questions: [
+      { q: 'Pourquoi Sam fait-il une fête ?', o: ['Il déménage', 'C’est son anniversaire', 'Il a un nouveau travail'], a: 1, why: '« It’s my birthday. »' },
+      { q: 'À quelle heure commence la fête ?', o: ['Vers 18 h', 'Vers 20 h', 'Vers 22 h'], a: 1, why: '« At about eight. »' },
+      { q: 'Avec qui Chloé veut-elle venir ?', o: ['Sa sœur', 'Sa cousine', 'Une collègue'], a: 1, why: '« Can I bring my cousin? »' },
+    ],
+    roleplay: { learner: 'Chloé', partner: 'Sam, a cheerful British friend inviting the learner to his birthday party at his flat', opener: 'Hi! Are you free on Saturday evening?' },
   },
 
   /* ---------- B1 ---------- */
@@ -137,6 +181,29 @@ export const DIALOGUES = [
     ],
     roleplay: { learner: 'Inès, la cliente', partner: 'a helpful shop assistant in a clothes shop handling a customer who wants to return an item', opener: 'Hi there, can I help you?' },
   },
+  {
+    id: 'lost-luggage', level: 'B1', title: 'Bagage perdu', fr: 'Signaler une valise perdue à l’aéroport',
+    voices: { A: 'f', B: 'm2' }, speakers: { A: 'Agente', B: 'Karim' },
+    lines: [
+      ['A', 'Good afternoon. How can I help?', 'Bonjour. Que puis-je faire pour vous ?'],
+      ['B', 'My suitcase didn’t arrive. I’ve been waiting at the carousel for forty minutes.', 'Ma valise n’est pas arrivée. J’attends au tapis depuis quarante minutes.'],
+      ['A', 'I’m sorry to hear that. Could I see your boarding pass and baggage tag?', 'Je suis désolée. Je peux voir votre carte d’embarquement et votre étiquette bagage ?'],
+      ['B', 'Here they are. I flew in from Lyon this morning.', 'Les voici. Je suis arrivé de Lyon ce matin.'],
+      ['A', 'Thank you. It looks like your bag was left in Lyon. It should arrive on the next flight.', 'Merci. Il semble que votre bagage soit resté à Lyon. Il devrait arriver par le prochain vol.'],
+      ['B', 'When is that?', 'C’est quand ?'],
+      ['A', 'This evening at seven. We can deliver it to your hotel tonight.', 'Ce soir à sept heures. Nous pouvons le livrer à votre hôtel ce soir.'],
+      ['B', 'That would be great. But all my clothes are in it.', 'Ce serait super. Mais tous mes vêtements sont dedans.'],
+      ['A', 'You can buy a few essentials and keep the receipts. The airline will refund reasonable expenses.', 'Vous pouvez acheter le nécessaire et garder les tickets. La compagnie remboursera les dépenses raisonnables.'],
+      ['B', 'OK, thank you. Here’s the address of my hotel.', 'D’accord, merci. Voici l’adresse de mon hôtel.'],
+    ],
+    phrases: [['My suitcase didn’t arrive.', 'Ma valise n’est pas arrivée.'], ['the baggage tag', 'l’étiquette bagage'], ['a few essentials', 'le strict nécessaire'], ['Keep the receipts.', 'Gardez les tickets de caisse.']],
+    questions: [
+      { q: 'Depuis combien de temps Karim attend-il ?', o: ['20 minutes', '40 minutes', 'Une heure'], a: 1, why: '« for forty minutes »' },
+      { q: 'Où est restée la valise ?', o: ['À Londres', 'À Lyon', 'À Paris'], a: 1, why: '« Your bag was left in Lyon. »' },
+      { q: 'Que doit faire Karim pour être remboursé ?', o: ['Remplir un formulaire en ligne', 'Garder les tickets de caisse', 'Appeler sa banque'], a: 1, why: '« Keep the receipts. »' },
+    ],
+    roleplay: { learner: 'Karim, le voyageur', partner: 'a helpful airline baggage-service agent at a UK airport dealing with a passenger whose suitcase did not arrive', opener: 'Good afternoon. How can I help?' },
+  },
 
   /* ---------- B2 ---------- */
   {
@@ -180,6 +247,29 @@ export const DIALOGUES = [
       { q: 'Que fera le propriétaire ce soir ?', o: ['Il réparera le chauffage', 'Il déposera un radiateur électrique', 'Il baissera le loyer'], a: 1, why: '« I’ll drop one off this evening. »' },
     ],
     roleplay: { learner: 'Sarah, la locataire', partner: 'a slightly busy but reasonable landlord receiving a phone call from a tenant about a problem in the flat', opener: 'Hello, this is Mike Clarke speaking.' },
+  },
+  {
+    id: 'dinner-party', level: 'B2', title: 'Un dîner chez des amis', fr: 'Être invité à dîner et faire la conversation',
+    voices: { A: 'f', B: 'm' }, speakers: { A: 'Hannah', B: 'Paul' },
+    lines: [
+      ['A', 'Come in, come in! Let me take your coat.', 'Entre, entre ! Donne-moi ton manteau.'],
+      ['B', 'Thanks. I brought you a bottle of wine. I hope red is all right.', 'Merci. Je t’ai apporté une bouteille de vin. J’espère que le rouge, ça te va.'],
+      ['A', 'You shouldn’t have! Red is perfect, we’re having lamb.', 'Il ne fallait pas ! Le rouge, c’est parfait : on mange de l’agneau.'],
+      ['B', 'Something smells amazing. Did you make it all yourself?', 'Ça sent délicieusement bon. Tu as tout fait toi-même ?'],
+      ['A', 'Most of it, but I must confess the dessert is from the bakery round the corner.', 'Presque tout, mais je dois avouer que le dessert vient de la boulangerie du coin.'],
+      ['B', 'Your secret’s safe with me. By the way, how’s the new job going?', 'Ton secret est bien gardé. Au fait, comment se passe ton nouveau travail ?'],
+      ['A', 'Busier than I expected, but I’m really enjoying it.', 'Plus chargé que prévu, mais ça me plaît vraiment.'],
+      ['B', 'That’s great to hear. Is there anything I can do to help?', 'Ça fait plaisir à entendre. Je peux t’aider pour quelque chose ?'],
+      ['A', 'You could open the wine, if you don’t mind.', 'Tu pourrais ouvrir le vin, si ça ne te dérange pas.'],
+      ['B', 'With pleasure.', 'Avec plaisir.'],
+    ],
+    phrases: [['You shouldn’t have!', 'Il ne fallait pas !'], ['I must confess…', 'Je dois avouer…'], ['Your secret’s safe with me.', 'Ton secret est bien gardé.'], ['if you don’t mind', 'si ça ne te dérange pas']],
+    questions: [
+      { q: 'Qu’apporte Paul ?', o: ['Des fleurs', 'Une bouteille de vin rouge', 'Un dessert'], a: 1, why: '« I brought you a bottle of wine. I hope red is all right. »' },
+      { q: 'D’où vient le dessert ?', o: ['Hannah l’a fait', 'D’une boulangerie', 'Paul l’a apporté'], a: 1, why: '« The dessert is from the bakery round the corner. »' },
+      { q: 'Que demande Hannah à Paul ?', o: ['De mettre la table', 'D’ouvrir le vin', 'De couper la viande'], a: 1, why: '« You could open the wine. »' },
+    ],
+    roleplay: { learner: 'Paul, l’invité', partner: 'Hannah, a warm British host welcoming a friend to a dinner party at her home and making small talk', opener: 'Come in, come in! Let me take your coat. Did you find the place all right?' },
   },
 
   /* ---------- C1 ---------- */
@@ -225,6 +315,29 @@ export const DIALOGUES = [
     ],
     roleplay: { learner: 'Camille, qui n’est pas d’accord', partner: 'Daniel, a confident colleague in a team meeting who proposes cutting the marketing budget and pushes back on objections, while staying polite', opener: 'I think we should cut the marketing budget by half and invest in the new app instead. What do you think?' },
   },
+  {
+    id: 'car-rental', level: 'C1', title: 'Litige de location de voiture', fr: 'Contester des frais imprévus',
+    voices: { A: 'm', B: 'f' }, speakers: { A: 'Agent', B: 'Laura' },
+    lines: [
+      ['A', 'Morning. You’re returning the car? Let me just check it over.', 'Bonjour. Vous rendez la voiture ? Je vais juste l’inspecter.'],
+      ['B', 'Sure. I’ve filled the tank, as agreed.', 'Bien sûr. J’ai fait le plein, comme convenu.'],
+      ['A', 'Thanks. I’m afraid there’s a scratch on the rear bumper, so there’ll be a charge of a hundred and fifty pounds.', 'Merci. Je crains qu’il y ait une rayure sur le pare-chocs arrière : il y aura donc des frais de cent cinquante livres.'],
+      ['B', 'Hang on, that scratch was already there when I picked the car up.', 'Attendez, cette rayure était déjà là quand j’ai pris la voiture.'],
+      ['A', 'It isn’t marked on the check-out form, though.', 'Elle ne figure pourtant pas sur la fiche de départ.'],
+      ['B', 'I took photos before I drove off. Here, you can see the date and time.', 'J’ai pris des photos avant de partir. Tenez, on voit la date et l’heure.'],
+      ['A', 'Ah. Yes, that does look like the same scratch.', 'Ah. Oui, ça ressemble bien à la même rayure.'],
+      ['B', 'So I trust the charge will be dropped?', 'Je suppose donc que les frais seront annulés ?'],
+      ['A', 'Of course. I apologise for the confusion. I’ll update the form now.', 'Bien sûr. Veuillez nous excuser pour ce malentendu. Je mets la fiche à jour tout de suite.'],
+      ['B', 'Thank you. Could you email me a copy for my records?', 'Merci. Pourriez-vous m’envoyer une copie par e-mail, pour mes dossiers ?'],
+    ],
+    phrases: [['Hang on…', 'Attendez…'], ['the rear bumper', 'le pare-chocs arrière'], ['I trust the charge will be dropped.', 'Je suppose que les frais seront annulés.'], ['for my records', 'pour mes dossiers']],
+    questions: [
+      { q: 'Que reproche l’agent à Laura ?', o: ['Le réservoir vide', 'Une rayure', 'Un retard'], a: 1, why: '« There’s a scratch on the rear bumper. »' },
+      { q: 'Combien voulait-il facturer ?', o: ['£50', '£115', '£150'], a: 2, why: '« a hundred and fifty pounds »' },
+      { q: 'Comment Laura prouve-t-elle sa bonne foi ?', o: ['Avec un témoin', 'Avec des photos datées', 'Avec la fiche de départ'], a: 1, why: '« I took photos before I drove off. »' },
+    ],
+    roleplay: { learner: 'Laura, la cliente', partner: 'a car-rental agent at a UK airport who claims the customer damaged the car and first insists on a charge, but stays professional', opener: 'Morning. You’re returning the car? I’m afraid there’s a scratch on the rear bumper that wasn’t there before.' },
+  },
 
   /* ---------- C2 ---------- */
   {
@@ -268,6 +381,28 @@ export const DIALOGUES = [
       { q: 'Que propose-t-il ?', o: ['Supprimer les dissertations', 'Apprendre à questionner et vérifier ce que produit l’IA', 'Surveiller les élèves'], a: 1, why: '« Teaching students to question and verify »' },
     ],
     roleplay: { learner: 'Dr Morel, l’invité', partner: 'a sharp radio presenter hosting a debate on artificial intelligence in schools, who asks probing follow-up questions', opener: 'Welcome to the programme. Critics argue that AI tools are undermining students’ ability to think for themselves. Is that fair?' },
+  },
+  {
+    id: 'awkward-favour', level: 'C2', title: 'Refuser un service', fr: 'Dire non à un ami avec tact',
+    voices: { A: 'm2', B: 'f' }, speakers: { A: 'Oliver', B: 'Manon' },
+    lines: [
+      ['A', 'Manon, I hate to ask, but could you possibly look after my dog for a fortnight? I’m off to Canada.', 'Manon, ça m’ennuie de te demander ça, mais pourrais-tu garder mon chien quinze jours ? Je pars au Canada.'],
+      ['B', 'Oh, Oliver, I’d genuinely love to help, but I’m not sure I’m the right person.', 'Oh, Oliver, j’aimerais sincèrement t’aider, mais je ne suis pas sûre d’être la bonne personne.'],
+      ['A', 'He’s no trouble, honestly. He mostly sleeps.', 'Il n’est pas embêtant, franchement. Il dort presque tout le temps.'],
+      ['B', 'I’m sure he’s an angel. It’s just that my landlord is rather strict about pets.', 'Je suis sûre que c’est un ange. C’est juste que mon propriétaire est assez strict sur les animaux.'],
+      ['A', 'Ah, I hadn’t thought of that. I’d hate to get you into hot water.', 'Ah, je n’y avais pas pensé. Je ne voudrais surtout pas te mettre dans le pétrin.'],
+      ['B', 'And to be perfectly honest, with my deadlines, I’d hardly be home to walk him.', 'Et pour être tout à fait honnête, avec mes échéances, je ne serais presque jamais là pour le promener.'],
+      ['A', 'Fair enough. Do you know anyone who might be up for it?', 'C’est compréhensible. Tu connais quelqu’un qui pourrait être partant ?'],
+      ['B', 'Actually, my sister adores dogs and works from home. Shall I put you in touch?', 'En fait, ma sœur adore les chiens et elle travaille de chez elle. Tu veux que je vous mette en contact ?'],
+      ['A', 'That would be a lifesaver. Thanks for being so straight with me.', 'Ce serait inespéré. Merci d’avoir été aussi franche avec moi.'],
+    ],
+    phrases: [['I hate to ask, but…', 'Ça m’ennuie de te demander, mais…'], ['to get someone into hot water', 'mettre quelqu’un dans le pétrin'], ['Fair enough.', 'C’est compréhensible.'], ['to be up for it', 'être partant']],
+    questions: [
+      { q: 'Combien de temps Oliver part-il ?', o: ['Une semaine', 'Quinze jours', 'Un mois'], a: 1, why: '« a fortnight » = quinze jours.' },
+      { q: 'Quelle première raison Manon donne-t-elle ?', o: ['Elle est allergique', 'Son propriétaire est strict', 'Elle part aussi en voyage'], a: 1, why: '« My landlord is rather strict about pets. »' },
+      { q: 'Quelle solution propose-t-elle ?', o: ['Une pension pour chiens', 'Sa sœur', 'Un voisin'], a: 1, why: '« My sister adores dogs and works from home. »' },
+    ],
+    roleplay: { learner: 'Manon', partner: 'Oliver, a close British friend who asks the learner a big favour (looking after his dog for two weeks) and gently insists, so the learner has to decline tactfully', opener: 'I hate to ask, but could you possibly look after my dog for a fortnight? I’m off to Canada.' },
   },
 ]
 

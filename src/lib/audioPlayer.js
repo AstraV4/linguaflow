@@ -38,11 +38,12 @@ export function stopAudio() {
 export const audioPlaying = () => !!job
 
 /**
- * Joue un fichier audio. rate : vitesse (la hauteur de la voix est conservée).
+ * Joue un fichier audio. rate : vitesse (la hauteur de la voix est conservée, sauf keepPitch: false :
+ * la voix devient alors plus grave quand rate < 1).
  * onProgress(fraction) est appelé à chaque image pendant la lecture (surlignage mot à mot).
  * onError est appelé si le fichier ne peut pas être lu (repli possible).
  */
-export function playUrl(url, { rate = 1, onStart, onEnd, onError, onProgress } = {}) {
+export function playUrl(url, { rate = 1, keepPitch = true, onStart, onEnd, onError, onProgress } = {}) {
   stopAudio()
   const a = player()
   if (!a) { onError?.(); return }
@@ -51,7 +52,9 @@ export function playUrl(url, { rate = 1, onStart, onEnd, onError, onProgress } =
   a.onended = () => { if (job === me) { job = null; cancelAnimationFrame(me.raf); onEnd?.() } }
   a.onerror = () => { if (job === me) { job = null; cancelAnimationFrame(me.raf); onError ? onError() : onEnd?.() } }
   a.src = url
-  a.preservesPitch = true
+  a.preservesPitch = keepPitch
+  if ('webkitPreservesPitch' in a) a.webkitPreservesPitch = keepPitch
+  if ('mozPreservesPitch' in a) a.mozPreservesPitch = keepPitch
   a.playbackRate = Math.min(2, Math.max(0.5, rate))
   a.play().then(() => {
     if (job !== me) return

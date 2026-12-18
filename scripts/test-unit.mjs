@@ -41,9 +41,9 @@ t('comparaison vocale', () => {
   assert.deepEqual(words('Its colour'), ['its', 'colour'])
 })
 t('données des dialogues', () => {
-  assert.equal(DIALOGUES.length, 12)
-  assert.equal(new Set(DIALOGUES.map((d) => d.id)).size, 12)
-  for (const L of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']) assert.equal(DIALOGUES.filter((d) => d.level === L).length, 2, L)
+  assert.equal(DIALOGUES.length, 18)
+  assert.equal(new Set(DIALOGUES.map((d) => d.id)).size, 18)
+  for (const L of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']) assert.equal(DIALOGUES.filter((d) => d.level === L).length, 3, L)
   for (const d of DIALOGUES) {
     assert.ok(/^[a-z0-9-]{2,40}$/.test(d.id))
     assert.ok(d.lines.length >= 8 && d.lines.every(([w, en, fr]) => (w === 'A' || w === 'B') && en && fr))
@@ -99,8 +99,8 @@ t('espagnol : intégrité du contenu', () => {
     for (const q of C.QUIZ[L]) assert.ok(cleanReview({ [keys.quiz(L, q.q, 'es')]: [0, '2026-01-01', 1] })[keys.quiz(L, q.q, 'es')])
   }
   for (const l of Object.values(C.COURSE).flat()) for (const q of l.quiz) assert.ok(q.a >= 0 && q.a < q.o.length && new Set(q.o).size === q.o.length, l.id)
-  assert.equal(C.DIALOGUES.length, 12)
-  for (const L of C.LEVEL_IDS) assert.equal(C.DIALOGUES.filter((d) => d.level === L).length, 2, L)
+  assert.equal(C.DIALOGUES.length, 18)
+  for (const L of C.LEVEL_IDS) assert.equal(C.DIALOGUES.filter((d) => d.level === L).length, 3, L)
   const allDlg = ALL_LANGS.flatMap((lg) => content(lg).DIALOGUES.map((d) => d.id))
   assert.equal(new Set(allDlg).size, allDlg.length, 'identifiants de dialogues uniques entre langues')
   for (const d of C.DIALOGUES) {

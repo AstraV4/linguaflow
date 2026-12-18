@@ -102,6 +102,12 @@
   "text": "I missed the bus this morning."
  },
  {
+  "key": "0043485b8a6416",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "Thank you. How much are they?"
+ },
+ {
   "key": "00439123c345c6",
   "voice": "af_heart",
   "lang": "en-us",
@@ -180,6 +186,18 @@
   "text": "Estoy leyendo un libro muy interesante."
  },
  {
+  "key": "0062744aab7e84",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "Ah. Yes, that does look like the same scratch."
+ },
+ {
+  "key": "0062aa8b733399",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "¡Pasa, pasa! Dame el abrigo."
+ },
+ {
   "key": "006c8a967aa113",
   "voice": "af_heart",
   "lang": "en-us",
@@ -256,6 +274,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Scientists have made a major breakthrough in cancer research."
+ },
+ {
+  "key": "00a4b4ff692624",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Busier than I expected, but I’m really enjoying it."
  },
  {
   "key": "00a71a522b5963",
@@ -354,6 +378,12 @@
   "text": "Se lo explico mañana."
  },
  {
+  "key": "00ce3e5655cea2",
+  "voice": "am_fenrir",
+  "lang": "en-us",
+  "text": "Ah, I hadn’t thought of that. I’d hate to get you into hot water."
+ },
+ {
   "key": "00d584987f41ec",
   "voice": "am_michael",
   "lang": "en-us",
@@ -414,6 +444,12 @@
   "text": "He has worked here since March."
  },
  {
+  "key": "010976698b193a",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "¡No tenías que haberte molestado! Va a ir genial con la carne."
+ },
+ {
   "key": "010a7408684207",
   "voice": "ef_dora",
   "lang": "es",
@@ -426,6 +462,12 @@
   "text": "Had it not been for her quiet perseverance, the project would never have seen the light of day."
  },
  {
+  "key": "011128c54f08fe",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Busier than I expected, but I’m really enjoying it."
+ },
+ {
   "key": "01119d0d134434",
   "voice": "bm_george",
   "lang": "en-gb",
@@ -436,6 +478,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "we"
+ },
+ {
+  "key": "0113e33559550b",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Hang on, that scratch was already there when I picked the car up."
  },
  {
   "key": "011626e56412b3",
@@ -516,6 +564,12 @@
   "text": "Quedo a su disposición."
  },
  {
+  "key": "014796b90e3b66",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "No, no tengo fiebre."
+ },
+ {
   "key": "014ed3ae8b7391",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -582,6 +636,12 @@
   "text": "termino"
  },
  {
+  "key": "01855174b89a2f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "You shouldn’t have!"
+ },
+ {
   "key": "0186e1bcde72c1",
   "voice": "af_heart",
   "lang": "en-us",
@@ -636,6 +696,18 @@
   "text": "¿De ida o de ida y vuelta?"
  },
  {
+  "key": "019e6dccef7716",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "It isn’t marked on the check-out form, though."
+ },
+ {
+  "key": "019eb163218fd9",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "Morning. You’re returning the car? Let me just check it over."
+ },
+ {
   "key": "01a0f41bda0ea2",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -658,6 +730,12 @@
   "voice": "bm_george",
   "lang": "en-gb",
   "text": "Great. If you need anything, I’m at number twelve."
+ },
+ {
+  "key": "01c12ae41a5e4b",
+  "voice": "bf_isabella",
+  "lang": "en-gb",
+  "text": "They’re one pound twenty."
  },
  {
   "key": "01c3ade78dd814",
@@ -688,6 +766,12 @@
   "voice": "bm_george",
   "lang": "en-gb",
   "text": "Sure. I’ve been working as a project coordinator for four years, mainly in the events industry."
+ },
+ {
+  "key": "01d4c499202c1c",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "I trust the charge will be dropped."
  },
  {
   "key": "01d68f2a27b3ac",
@@ -756,6 +840,12 @@
   "text": "awkward"
  },
  {
+  "key": "0201d23d12a888",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "to be up for it"
+ },
+ {
   "key": "02098fb3a1238a",
   "voice": "af_heart",
   "lang": "en-us",
@@ -816,6 +906,12 @@
   "text": "Hola, ¿qué hora es?"
  },
  {
+  "key": "021934c1c33439",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Great. See you on Saturday, then!"
+ },
+ {
   "key": "0220feec2ddd6e",
   "voice": "af_heart",
   "lang": "en-us",
@@ -862,6 +958,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "remind"
+ },
+ {
+  "key": "02389cd04c906c",
+  "voice": "am_fenrir",
+  "lang": "en-us",
+  "text": "Fair enough. Do you know anyone who might be up for it?"
  },
  {
   "key": "0239af9df47186",
@@ -954,6 +1056,18 @@
   "text": "quería un billete para"
  },
  {
+  "key": "0259804143926d",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Esta noche. Si nos deja su dirección, se la llevamos mañana por la mañana."
+ },
+ {
+  "key": "025c2efab0c466",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Oh, happy birthday! I’d love to come. What time does it start?"
+ },
+ {
   "key": "025c3c6d0a0194",
   "voice": "ef_dora",
   "lang": "es",
@@ -1020,6 +1134,12 @@
   "text": "Estudio español para trabajar en Madrid."
  },
  {
+  "key": "028615f8251c63",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Las instrucciones están en la caja. Y si en tres días no está mejor, vaya al médico."
+ },
+ {
   "key": "028afb903b399a",
   "voice": "ef_dora",
   "lang": "es",
@@ -1060,6 +1180,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Creo que tienes razón."
+ },
+ {
+  "key": "02b05b64c4886c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Of course. Can I bring my cousin? She’s staying with me this week."
  },
  {
   "key": "02b35d905bba89",
@@ -1120,6 +1246,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "They might have got lost."
+ },
+ {
+  "key": "02d1e519f10fc5",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Si no te importa, abre el vino mientras termino la ensalada."
  },
  {
   "key": "02d5f587fddd66",
@@ -1320,6 +1452,12 @@
   "text": "Yes, I bought this jacket last week, but it’s too small."
  },
  {
+  "key": "0353611da976cc",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "lo imprescindible"
+ },
+ {
   "key": "035494647b7841",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -1330,6 +1468,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "The client is expecting it on Friday, though. Could we send them a summary first?"
+ },
+ {
+  "key": "035eb933b50c46",
+  "voice": "am_fenrir",
+  "lang": "en-us",
+  "text": "My suitcase didn’t arrive. I’ve been waiting at the carousel for forty minutes."
  },
  {
   "key": "0361ee9aa6baad",
@@ -1374,6 +1518,12 @@
   "text": "achieve"
  },
  {
+  "key": "037805631bca23",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Cuantos más, mejor."
+ },
+ {
   "key": "037ba7fd239a44",
   "voice": "af_heart",
   "lang": "en-us",
@@ -1414,6 +1564,18 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Tengo que lavar la ropa."
+ },
+ {
+  "key": "0384f26d37effd",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "to be up for it"
+ },
+ {
+  "key": "038b0046c04966",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "You could open the wine, if you don’t mind."
  },
  {
   "key": "038bb2d40d35fb",
@@ -1458,6 +1620,18 @@
   "text": "la oficina"
  },
  {
+  "key": "03ab833eeb2ca2",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "Sure, the more the merrier!"
+ },
+ {
+  "key": "03af2e47c66903",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Hice fotos antes de salir del aparcamiento. Mire, aquí se ven la fecha y la hora."
+ },
+ {
   "key": "03b2047855889b",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -1500,6 +1674,12 @@
   "text": "I'm interested in photography."
  },
  {
+  "key": "03bb9b1a10ea62",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "So I trust the charge will be dropped?"
+ },
+ {
   "key": "03bba68a2b0fd5",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -1516,6 +1696,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "What do you do?"
+ },
+ {
+  "key": "03c1e878c6a410",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "It isn’t marked on the check-out form, though."
  },
  {
   "key": "03c37161ad71bd",
@@ -1584,6 +1770,12 @@
   "text": "If I had known, I would have come."
  },
  {
+  "key": "03e08689e294dc",
+  "voice": "am_fenrir",
+  "lang": "en-us",
+  "text": "OK, thank you. Here’s the address of my hotel."
+ },
+ {
   "key": "03e71f51b5245d",
   "voice": "af_heart",
   "lang": "en-us",
@@ -1606,6 +1798,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I study at the library."
+ },
+ {
+  "key": "03ecdea63d8942",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "Something smells amazing. Did you make it all yourself?"
  },
  {
   "key": "03f031dde0ceb4",
@@ -1648,6 +1846,18 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "The shop is open from Monday to Friday."
+ },
+ {
+  "key": "040a21409e5b3f",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "I’m sorry to hear that. Could I see your boarding pass and baggage tag?"
+ },
+ {
+  "key": "040c4c2f222e79",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Keep the receipts."
  },
  {
   "key": "0411b9cef43b18",
@@ -2094,6 +2304,12 @@
   "text": "The train leaves from platform 4."
  },
  {
+  "key": "052032890bf528",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Tranquilo, no se lo diré a nadie. Por cierto, ¿qué tal el trabajo nuevo?"
+ },
+ {
   "key": "0522f64527cbfd",
   "voice": "ef_dora",
   "lang": "es",
@@ -2238,6 +2454,12 @@
   "text": "My brother is twelve."
  },
  {
+  "key": "0588102fbfdf00",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Come in, come in! Let me take your coat."
+ },
+ {
   "key": "058894f9a02c98",
   "voice": "af_heart",
   "lang": "en-us",
@@ -2266,6 +2488,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Can you turn off the TV?"
+ },
+ {
+  "key": "058a7d73445434",
+  "voice": "bm_lewis",
+  "lang": "en-gb",
+  "text": "That would be great. But all my clothes are in it."
  },
  {
   "key": "058d55ed45ce7c",
@@ -2382,6 +2610,12 @@
   "text": "reliable"
  },
  {
+  "key": "05c04a725d78d9",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "¿Te echo una mano?"
+ },
+ {
   "key": "05c460d2038671",
   "voice": "af_heart",
   "lang": "en-us",
@@ -2442,6 +2676,12 @@
   "text": "Always check if the source is reliable."
  },
  {
+  "key": "05fc76329d7ace",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "las pastillas para chupar"
+ },
+ {
   "key": "05ff0341e64a76",
   "voice": "ef_dora",
   "lang": "es",
@@ -2464,6 +2704,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "yo"
+ },
+ {
+  "key": "060328c965609a",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "No tenías que haberte molestado."
  },
  {
   "key": "060e4b7da808d1",
@@ -2532,6 +2778,12 @@
   "text": "bird"
  },
  {
+  "key": "062fe6496d7ee8",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Buenos días. ¿En qué puedo ayudarle?"
+ },
+ {
   "key": "063255df7b1f82",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -2556,10 +2808,22 @@
   "text": "El desarrollo del proyecto va bien."
  },
  {
+  "key": "064dd519522de3",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "Morning. You’re returning the car? Let me just check it over."
+ },
+ {
   "key": "06506e6b76b194",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I’d like to book a double room."
+ },
+ {
+  "key": "06513eb00b90e3",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Are you free on Saturday?"
  },
  {
   "key": "0655a6d6de453a",
@@ -2572,6 +2836,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Me gusta bailar."
+ },
+ {
+  "key": "065acf3ea372a1",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Fair enough."
  },
  {
   "key": "065ae5ae4578f6",
@@ -2650,6 +2920,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Did you attend the meeting?"
+ },
+ {
+  "key": "068d5d73aab69c",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "No lo dudo, pero es que soy alérgica a los gatos y no quiero pasarme dos semanas estornudando."
  },
  {
   "key": "06908b1318f769",
@@ -2790,6 +3066,12 @@
   "text": "con un mes de antelación"
  },
  {
+  "key": "06ce0c24be72b2",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Gracias. Os he traído un vino de Rioja; espero que os guste."
+ },
+ {
   "key": "06d887919633c9",
   "voice": "ef_dora",
   "lang": "es",
@@ -2800,6 +3082,18 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "demand"
+ },
+ {
+  "key": "06e38c359e34a4",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "Thanks. I brought you a bottle of wine. I hope red is all right."
+ },
+ {
+  "key": "06e60904150aed",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Disculpe las molestias."
  },
  {
   "key": "06e96478feae8d",
@@ -2916,6 +3210,12 @@
   "text": "I’d like the fish as a main course."
  },
  {
+  "key": "0737d925684574",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "every four to six hours"
+ },
+ {
   "key": "073c3f7ccaf4b8",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -3018,6 +3318,12 @@
   "text": "el hermano"
  },
  {
+  "key": "077cdb85702573",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "if you don’t mind"
+ },
+ {
   "key": "07817b152d4c34",
   "voice": "ef_dora",
   "lang": "es",
@@ -3034,6 +3340,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "The minister equivocated when asked about the budget."
+ },
+ {
+  "key": "0791015a4a37ab",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "a few essentials"
  },
  {
   "key": "07948597e7f311",
@@ -3084,6 +3396,12 @@
   "text": "¡Menudo día he tenido!"
  },
  {
+  "key": "07b720364c503b",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "De acuerdo. Le apunto la dirección del hotel."
+ },
+ {
   "key": "07bd0e502899ad",
   "voice": "ef_dora",
   "lang": "es",
@@ -3118,6 +3436,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "sympathetic"
+ },
+ {
+  "key": "07d569d7433530",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Can you bring something to drink?"
  },
  {
   "key": "07d64b62e90446",
@@ -3222,6 +3546,12 @@
   "text": "car"
  },
  {
+  "key": "080cfb2c14fb24",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I trust the charge will be dropped."
+ },
+ {
   "key": "080e02a26c7ddb",
   "voice": "af_heart",
   "lang": "en-us",
@@ -3258,6 +3588,12 @@
   "text": "¡Buen viaje!"
  },
  {
+  "key": "081f4ebb9f2e73",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Fair enough."
+ },
+ {
   "key": "08236832583b5c",
   "voice": "af_heart",
   "lang": "en-us",
@@ -3282,6 +3618,12 @@
   "text": "Just do your best."
  },
  {
+  "key": "082f032c144a47",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "Thank you. How much are they?"
+ },
+ {
   "key": "0839ae34ede1a1",
   "voice": "ef_dora",
   "lang": "es",
@@ -3292,6 +3634,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "niño"
+ },
+ {
+  "key": "083a91d712b154",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I must confess"
  },
  {
   "key": "083e0979020322",
@@ -3310,6 +3658,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "leave"
+ },
+ {
+  "key": "084da0ad2e20ac",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Entonces doy por hecho que no me cobrarán nada."
  },
  {
   "key": "084e0d7328942b",
@@ -3340,6 +3694,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "The shop is open from Monday to Friday."
+ },
+ {
+  "key": "085a1c182e857c",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "¡Qué bien huele! ¿Lo has preparado todo tú?"
  },
  {
   "key": "0860a1d9b3ad2a",
@@ -3570,6 +3930,12 @@
   "text": "Hay una farmacia cerca."
  },
  {
+  "key": "08cfeb91cbad21",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "every four to six hours"
+ },
+ {
   "key": "08d125b9e736ab",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -3586,6 +3952,18 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "If it rains tomorrow, we will stay at home."
+ },
+ {
+  "key": "08d9697b1a58c7",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Es mi cumpleaños y voy a hacer una cena en casa con unos amigos."
+ },
+ {
+  "key": "08e1f61a21a681",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "A ver… Su maleta se ha quedado en Barcelona. Llegará en el próximo vuelo."
  },
  {
   "key": "08e438f3ab2fe9",
@@ -3630,10 +4008,22 @@
   "text": "I see. Have you been coughing as well?"
  },
  {
+  "key": "08fd40ba0a6bc8",
+  "voice": "am_fenrir",
+  "lang": "en-us",
+  "text": "That would be a lifesaver. Thanks for being so straight with me."
+ },
+ {
   "key": "08fe9b5c90c894",
   "voice": "ef_dora",
   "lang": "es",
   "text": "Dijo que estaba cansada."
+ },
+ {
+  "key": "08ff911455203c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "You shouldn’t have! Red is perfect, we’re having lamb."
  },
  {
   "key": "0900c806f49de9",
@@ -3658,6 +4048,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "He denied taking the money."
+ },
+ {
+  "key": "090540f4df3863",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "No more than"
  },
  {
   "key": "090c142e3b54d1",
@@ -3822,6 +4218,12 @@
   "text": "live"
  },
  {
+  "key": "09956f523f4727",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "¡Felicidades!"
+ },
+ {
   "key": "099920b4d1bd31",
   "voice": "ef_dora",
   "lang": "es",
@@ -3868,6 +4270,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I’m feeling a bit under the weather."
+ },
+ {
+  "key": "09b90e3f0d347d",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "Your secret’s safe with me. By the way, how’s the new job going?"
  },
  {
   "key": "09bac40b69a922",
@@ -3960,6 +4368,12 @@
   "text": "There is a two-hour delay."
  },
  {
+  "key": "09fdf1f91ccdb0",
+  "voice": "em_santa",
+  "lang": "es",
+  "text": "Margaux, me sabe fatal pedírtelo, pero ¿podrías cuidarme el gato dos semanas? Me voy a México."
+ },
+ {
   "key": "0a01354a7df430",
   "voice": "ef_dora",
   "lang": "es",
@@ -3970,6 +4384,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "sink"
+ },
+ {
+  "key": "0a02908a21f867",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Can you bring something to drink?"
  },
  {
   "key": "0a0e4b6c68e196",
@@ -4020,6 +4440,12 @@
   "text": "red"
  },
  {
+  "key": "0a2d3029ef1e74",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "Yes, please. I have a headache. Do you have something for it?"
+ },
+ {
   "key": "0a32501fbd6016",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -4054,6 +4480,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "quintessential"
+ },
+ {
+  "key": "0a466145fef1c1",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Más intenso de lo que esperaba, pero estoy muy contento."
  },
  {
   "key": "0a47e30230bb53",
@@ -4116,6 +4548,12 @@
   "text": "España"
  },
  {
+  "key": "0a62fa6a4f65db",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "Thanks. I brought you a bottle of wine. I hope red is all right."
+ },
+ {
   "key": "0a657c2bd49a77",
   "voice": "af_heart",
   "lang": "en-us",
@@ -4150,6 +4588,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "¿Qué haces el fin de semana?"
+ },
+ {
+  "key": "0a84d632cb1a88",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "Sure, the more the merrier!"
  },
  {
   "key": "0a89a330299769",
@@ -4192,6 +4636,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "How much is this jacket?"
+ },
+ {
+  "key": "0a9940fc16c79f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The more the merrier!"
  },
  {
   "key": "0a99b36b80b3f3",
@@ -4272,6 +4722,18 @@
   "text": "Not only did she win, but she also broke the record."
  },
  {
+  "key": "0ad478ae34caca",
+  "voice": "af_bella",
+  "lang": "en-us",
+  "text": "Yes. These paracetamol tablets are good. Are you taking any other medicine?"
+ },
+ {
+  "key": "0ad7b7c8963b38",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "una abolladura"
+ },
+ {
   "key": "0ad857c0f5d719",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -4294,6 +4756,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "phrase"
+ },
+ {
+  "key": "0ae51f983f551e",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Se lo agradezco. ¿Me lo podría enviar por correo electrónico?"
  },
  {
   "key": "0aebe22f8415de",
@@ -4374,6 +4842,12 @@
   "text": "I need a new bag."
  },
  {
+  "key": "0b173c504dac80",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Do you have something for it?"
+ },
+ {
   "key": "0b1a485b93f1a4",
   "voice": "ef_dora",
   "lang": "es",
@@ -4386,10 +4860,22 @@
   "text": "take for granted"
  },
  {
+  "key": "0b1d39213a573b",
+  "voice": "am_fenrir",
+  "lang": "en-us",
+  "text": "He’s no trouble, honestly. He mostly sleeps."
+ },
+ {
   "key": "0b1e99136f98e4",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "What would you say is your main weakness?"
+ },
+ {
+  "key": "0b2c8f25d44a43",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "I took photos before I drove off. Here, you can see the date and time."
  },
  {
   "key": "0b3480c56ef278",
@@ -4464,6 +4950,12 @@
   "text": "Lo entiendo. No obstante, tenga en cuenta que incluye dos años de mantenimiento."
  },
  {
+  "key": "0b58130260bb14",
+  "voice": "am_fenrir",
+  "lang": "en-us",
+  "text": "When is that?"
+ },
+ {
   "key": "0b5aad389028a0",
   "voice": "af_heart",
   "lang": "en-us",
@@ -4516,6 +5008,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Encantada / encantado."
+ },
+ {
+  "key": "0ba4e460c31875",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "You can buy a few essentials and keep the receipts. The airline will refund reasonable expenses."
  },
  {
   "key": "0ba8575c0779bb",
@@ -4572,6 +5070,18 @@
   "text": "boy"
  },
  {
+  "key": "0bc2ab80eb2a7f",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "You shouldn’t have!"
+ },
+ {
+  "key": "0bc44a0aee33a5",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Gracias. Me temo que hay una abolladura en la puerta trasera; tendremos que cobrarle doscientos euros."
+ },
+ {
   "key": "0bc63674700a13",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -4594,6 +5104,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "What seems to be the problem?"
+ },
+ {
+  "key": "0bda5370812d69",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Thank you. Could you email me a copy for my records?"
  },
  {
   "key": "0be5dfacbde496",
@@ -4624,6 +5140,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "We are cold."
+ },
+ {
+  "key": "0bf87585911e47",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Un momento: esa abolladura ya estaba cuando recogí el coche."
  },
  {
   "key": "0bfd053c772b77",
@@ -4836,10 +5358,22 @@
   "text": "el perro"
  },
  {
+  "key": "0c77dade22d1e8",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "You could open the wine, if you don’t mind."
+ },
+ {
   "key": "0c78132076ee0f",
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "deception"
+ },
+ {
+  "key": "0c799adc4e7597",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Most of it, but I must confess the dessert is from the bakery round the corner."
  },
  {
   "key": "0c81496a0f9597",
@@ -4906,6 +5440,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "mañana"
+ },
+ {
+  "key": "0c9f0049170728",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "¡Felicidades! Claro que voy. ¿A qué hora?"
  },
  {
   "key": "0ca69a2f18c9d3",
@@ -5028,6 +5568,12 @@
   "text": "He eventually found a job."
  },
  {
+  "key": "0cea05bb8cafd5",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I have a headache."
+ },
+ {
   "key": "0cea23243af9a7",
   "voice": "ef_dora",
   "lang": "es",
@@ -5038,6 +5584,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "This is arguably his best novel."
+ },
+ {
+  "key": "0cebc20575f44e",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "Thanks. I’m afraid there’s a scratch on the rear bumper, so there’ll be a charge of a hundred and fifty pounds."
  },
  {
   "key": "0ced6ff1efbd41",
@@ -5076,10 +5628,28 @@
   "text": "We are witnessing the inexorable rise of online shopping."
  },
  {
+  "key": "0d0949a23541cd",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "And to be perfectly honest, with my deadlines, I’d hardly be home to walk him."
+ },
+ {
   "key": "0d1327e30d2238",
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "How much is this jacket?"
+ },
+ {
+  "key": "0d169cd4e3f9b4",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "the baggage tag"
+ },
+ {
+  "key": "0d1b5d2a5d4120",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Thank you. It looks like your bag was left in Lyon. It should arrive on the next flight."
  },
  {
   "key": "0d1c72cad9425b",
@@ -5142,6 +5712,12 @@
   "text": "Hi. I’ve got a reservation for two nights. My name is Hugo Martin."
  },
  {
+  "key": "0d40524bdde880",
+  "voice": "bm_lewis",
+  "lang": "en-gb",
+  "text": "Ah, I hadn’t thought of that. I’d hate to get you into hot water."
+ },
+ {
   "key": "0d44ca054bf8d8",
   "voice": "ef_dora",
   "lang": "es",
@@ -5164,6 +5740,12 @@
   "voice": "bm_george",
   "lang": "en-gb",
   "text": "It’s a legitimate concern, but I’d argue it says more about how we assess students than about the technology itself."
+ },
+ {
+  "key": "0d5e67c1d483a2",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "¡Por supuesto! Cuantos más, mejor."
  },
  {
   "key": "0d5f492cba6816",
@@ -5244,6 +5826,12 @@
   "text": "By next June, I will have worked here for ten years."
  },
  {
+  "key": "0d87f0e09b1665",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "The more the merrier!"
+ },
+ {
   "key": "0d909c4b4c5c02",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -5310,6 +5898,12 @@
   "text": "get rid of"
  },
  {
+  "key": "0db6642baf0b7d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "No more than"
+ },
+ {
   "key": "0db85325ebab14",
   "voice": "ef_dora",
   "lang": "es",
@@ -5340,6 +5934,12 @@
   "text": "Vivo en Valencia y bebo vino blanco."
  },
  {
+  "key": "0dbec1db060081",
+  "voice": "af_bella",
+  "lang": "en-us",
+  "text": "Hello. Can I help you?"
+ },
+ {
   "key": "0dc176b1fd587f",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -5352,6 +5952,12 @@
   "text": "That’s true to some extent."
  },
  {
+  "key": "0dc374ce8c214e",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Do you have something for it?"
+ },
+ {
   "key": "0dc72b44688c68",
   "voice": "ef_dora",
   "lang": "es",
@@ -5362,6 +5968,18 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Thank you! You’re welcome."
+ },
+ {
+  "key": "0dcb17d61f5350",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "Thanks. I’m afraid there’s a scratch on the rear bumper, so there’ll be a charge of a hundred and fifty pounds."
+ },
+ {
+  "key": "0ddad8146308be",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "No caí en eso."
  },
  {
   "key": "0de07a8e2737ef",
@@ -5428,6 +6046,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "She can't have left already; her coat is still here."
+ },
+ {
+  "key": "0e1cc7a6163396",
+  "voice": "af_bella",
+  "lang": "en-us",
+  "text": "They’re one pound twenty."
  },
  {
   "key": "0e23c911631ea4",
@@ -5544,6 +6168,12 @@
   "text": "Aunque llueve, vamos a salir."
  },
  {
+  "key": "0e7646cd5cb450",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "That’s great to hear. Is there anything I can do to help?"
+ },
+ {
   "key": "0e791b62d35aec",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -5604,6 +6234,18 @@
   "text": "kitchen"
  },
  {
+  "key": "0e9762d8bb4f93",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Pues mira, mi vecina adora los gatos y trabaja desde casa. ¿Quieres que os ponga en contacto?"
+ },
+ {
+  "key": "0e9c1ba2d3f5f5",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Me alegro mucho. ¿Te echo una mano con algo?"
+ },
+ {
   "key": "0e9d554c6a6bd2",
   "voice": "af_heart",
   "lang": "en-us",
@@ -5658,6 +6300,12 @@
   "text": "load"
  },
  {
+  "key": "0eb48901766287",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "Something smells amazing. Did you make it all yourself?"
+ },
+ {
   "key": "0eb708b2c14fe9",
   "voice": "af_heart",
   "lang": "en-us",
@@ -5674,6 +6322,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "realise"
+ },
+ {
+  "key": "0ec09e5c037e43",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "¿Llevo algo?"
  },
  {
   "key": "0ec2024828d907",
@@ -5710,6 +6364,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I’m going to visit London next month."
+ },
+ {
+  "key": "0ed4559cff519a",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "¿Llevo algo? ¿Un postre, una botella de vino…?"
  },
  {
   "key": "0ed63c15ca8b39",
@@ -5806,6 +6466,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Smartphones have become ubiquitous."
+ },
+ {
+  "key": "0f1dbbb98e2b06",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "This evening at seven. We can deliver it to your hotel tonight."
  },
  {
   "key": "0f1fba78a19131",
@@ -5928,6 +6594,12 @@
   "text": "La obra fue un gran éxito."
  },
  {
+  "key": "0f561bc33e89da",
+  "voice": "bm_lewis",
+  "lang": "en-gb",
+  "text": "That would be a lifesaver. Thanks for being so straight with me."
+ },
+ {
   "key": "0f5895496dd5df",
   "voice": "af_heart",
   "lang": "en-us",
@@ -6036,6 +6708,12 @@
   "text": "Espera un rato, por favor."
  },
  {
+  "key": "0f8b47a585bb60",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I think so. Why?"
+ },
+ {
   "key": "0f8cb88d284b7b",
   "voice": "af_heart",
   "lang": "en-us",
@@ -6066,10 +6744,22 @@
   "text": "¿(Tú) me pasas la sal, por favor?"
  },
  {
+  "key": "0f97c33c653022",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Nada especial. ¿Por qué?"
+ },
+ {
   "key": "0fa3bd638b6c69",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Yes, it’s served from seven to ten in the restaurant."
+ },
+ {
+  "key": "0fa5d44cf1d8d4",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Puede comprar lo imprescindible y guardar los recibos. La compañía le devolverá los gastos razonables."
  },
  {
   "key": "0fa5e263b2fda8",
@@ -6132,6 +6822,12 @@
   "text": "Great. If you need anything, I’m at number twelve."
  },
  {
+  "key": "0fd2886f265e1f",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Sure. I’ve filled the tank, as agreed."
+ },
+ {
   "key": "0fd369c19c2449",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -6144,6 +6840,12 @@
   "text": "Single or return?"
  },
  {
+  "key": "0fd8f27312a32e",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Buenos días. ¿Viene a devolver el coche? Voy a revisarlo un momento."
+ },
+ {
   "key": "0fe2120df13ef9",
   "voice": "ef_dora",
   "lang": "es",
@@ -6154,6 +6856,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Si me lo hubieras dicho antes, habría venido."
+ },
+ {
+  "key": "0feb39ffd0fd34",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I hate to ask, but"
  },
  {
   "key": "0ff0b6f17aa825",
@@ -6232,6 +6940,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "today"
+ },
+ {
+  "key": "100f51c5fcc354",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Sure. I’ve filled the tank, as agreed."
  },
  {
   "key": "10120f5ac88c3d",
@@ -6444,6 +7158,12 @@
   "text": "breeze"
  },
  {
+  "key": "107bcb636afe4c",
+  "voice": "bm_lewis",
+  "lang": "en-gb",
+  "text": "When is that?"
+ },
+ {
   "key": "107e92156b2f8e",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -6496,6 +7216,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "la tesitura"
+ },
+ {
+  "key": "10aca9ce90696f",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "a few essentials"
  },
  {
   "key": "10b3371773afe3",
@@ -6720,6 +7446,12 @@
   "text": "Should you have any problems, please contact us."
  },
  {
+  "key": "113ed2e35ad47a",
+  "voice": "em_santa",
+  "lang": "es",
+  "text": "Si no da guerra, te lo prometo. Se pasa el día durmiendo."
+ },
+ {
   "key": "1141aa01674e7b",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -6822,6 +7554,12 @@
   "text": "Hi Mr Clarke, it’s Sarah from flat 2. I’m calling about the heating."
  },
  {
+  "key": "119a54d5be8211",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Keep the receipts."
+ },
+ {
   "key": "11a26a72081f1b",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -6840,6 +7578,12 @@
   "text": "I’m looking for my keys."
  },
  {
+  "key": "11a80405bec997",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Si no te importa"
+ },
+ {
   "key": "11a80f59cb7e1d",
   "voice": "af_heart",
   "lang": "en-us",
@@ -6850,6 +7594,18 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "to exchange it for a larger size"
+ },
+ {
+  "key": "11abfcc816007c",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Te confieso que"
+ },
+ {
+  "key": "11ace9a73e0337",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I’d love to come."
  },
  {
   "key": "11ae000057f80b",
@@ -6918,6 +7674,12 @@
   "text": "el entorno"
  },
  {
+  "key": "11cc1f1f4033b7",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "It’s my birthday, and I’m having a small party at my flat."
+ },
+ {
   "key": "11d1bcb2f409a4",
   "voice": "ef_dora",
   "lang": "es",
@@ -6952,6 +7714,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Buscamos un modelo de turismo sostenible."
+ },
+ {
+  "key": "11e948a4475a89",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Thank you. It looks like your bag was left in Lyon. It should arrive on the next flight."
  },
  {
   "key": "11f82c754634ba",
@@ -7006,6 +7774,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Mi hermano vive en Sevilla."
+ },
+ {
+  "key": "122ab90b0f42cd",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Vale. ¿Cuánto es?"
  },
  {
   "key": "122c8fbbd3cd4b",
@@ -7080,6 +7854,12 @@
   "text": "doze"
  },
  {
+  "key": "126b4e4e890332",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "for my records"
+ },
+ {
   "key": "1271ec6f86c74b",
   "voice": "af_heart",
   "lang": "en-us",
@@ -7090,6 +7870,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "saw"
+ },
+ {
+  "key": "1273fbd320e9b5",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "¡Hecho!"
  },
  {
   "key": "127b0d24d9e956",
@@ -7126,6 +7912,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I think three things."
+ },
+ {
+  "key": "129a98fb3c71e6",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Mi maleta no ha llegado."
  },
  {
   "key": "129bea13b89ecb",
@@ -7242,6 +8034,12 @@
   "text": "Despite being tired, she kept working."
  },
  {
+  "key": "1314a0bf25b823",
+  "voice": "em_santa",
+  "lang": "es",
+  "text": "Normal. ¿Se te ocurre alguien que pueda echarme un cable?"
+ },
+ {
   "key": "13199564fc19e2",
   "voice": "af_heart",
   "lang": "en-us",
@@ -7302,10 +8100,22 @@
   "text": "Cuando llegues, llámame."
  },
  {
+  "key": "13490d5530ec0f",
+  "voice": "bf_isabella",
+  "lang": "en-gb",
+  "text": "OK. Take one or two tablets every four to six hours, with water."
+ },
+ {
   "key": "13510200c1574a",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "mouse"
+ },
+ {
+  "key": "135313be17beba",
+  "voice": "af_bella",
+  "lang": "en-us",
+  "text": "OK. Take one or two tablets every four to six hours, with water."
  },
  {
   "key": "13541314f9244a",
@@ -7416,6 +8226,12 @@
   "text": "Busco un piso que tenga terraza."
  },
  {
+  "key": "139b9d570e7747",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "No, I’m not."
+ },
+ {
   "key": "139c3a3535a6a4",
   "voice": "ef_dora",
   "lang": "es",
@@ -7428,16 +8244,34 @@
   "text": "Great. And what’s the Wi-Fi password?"
  },
  {
+  "key": "13a31f91dbfdb1",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "That’s great to hear. Is there anything I can do to help?"
+ },
+ {
   "key": "13a4f2ff156867",
   "voice": "ef_dora",
   "lang": "es",
   "text": "cana"
  },
  {
+  "key": "13a78f845bb96d",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "el depósito lleno"
+ },
+ {
   "key": "13a860684aa1db",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I’d really appreciate it if"
+ },
+ {
+  "key": "13a8f9ffc62035",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "I have a headache."
  },
  {
   "key": "13a968523a1775",
@@ -7492,6 +8326,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "Under no circumstances should you open this door."
+ },
+ {
+  "key": "13cf750bba3bb8",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Actually, my sister adores dogs and works from home. Shall I put you in touch?"
  },
  {
   "key": "13d34848e7d9aa",
@@ -7560,6 +8400,12 @@
   "text": "Can I assist you with your bags?"
  },
  {
+  "key": "14078f00d46a35",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "My suitcase didn’t arrive."
+ },
+ {
   "key": "1407e6db833f8b",
   "voice": "af_heart",
   "lang": "en-us",
@@ -7606,6 +8452,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Leí el suceso en el periódico."
+ },
+ {
+  "key": "14216d733d8f8e",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "Of course. I apologise for the confusion. I’ll update the form now."
  },
  {
   "key": "142808a2ab8bf9",
@@ -7690,6 +8542,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "rude"
+ },
+ {
+  "key": "145e914a7ac24a",
+  "voice": "bm_lewis",
+  "lang": "en-gb",
+  "text": "OK, thank you. Here’s the address of my hotel."
  },
  {
   "key": "1461caadb56da4",
@@ -7792,6 +8650,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "The committee recommended that he be dismissed."
+ },
+ {
+  "key": "14a753fd4b34ec",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Aquí las tiene. Vengo de París, con escala en Barcelona."
  },
  {
   "key": "14aa76f31f6298",
@@ -8064,16 +8928,34 @@
   "text": "Actually, I prefer tea."
  },
  {
+  "key": "155be93d616b76",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "the rear bumper"
+ },
+ {
   "key": "155d391aa14fcf",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Hi Mr Clarke, it’s Sarah from flat 2. I’m calling about the heating."
  },
  {
+  "key": "1563e93d02f682",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "Hi Chloé! Are you free on Saturday evening?"
+ },
+ {
   "key": "15696a80999235",
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "She glanced at her watch."
+ },
+ {
+  "key": "156b5033012e3e",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "With pleasure."
  },
  {
   "key": "156b805dd44f99",
@@ -8118,10 +9000,22 @@
   "text": "drawback"
  },
  {
+  "key": "158463dd11011a",
+  "voice": "bf_isabella",
+  "lang": "en-gb",
+  "text": "Yes. These paracetamol tablets are good. Are you taking any other medicine?"
+ },
+ {
   "key": "1588ed2c64f566",
   "voice": "ef_dora",
   "lang": "es",
   "text": "de ida y vuelta"
+ },
+ {
+  "key": "158941ec4c86cf",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "to get someone into hot water"
  },
  {
   "key": "158aa87a6accd1",
@@ -8200,6 +9094,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "If it lasts more than a week, come back and see me."
+ },
+ {
+  "key": "15ba2ba3ecea85",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "Yes, please. I have a headache. Do you have something for it?"
  },
  {
   "key": "15bc68684912e8",
@@ -8400,6 +9300,12 @@
   "text": "The ceremony will commence at noon."
  },
  {
+  "key": "161b53d70b83b1",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "¿Tiene algo para eso?"
+ },
+ {
   "key": "162d39e2497eec",
   "voice": "af_heart",
   "lang": "en-us",
@@ -8466,6 +9372,12 @@
   "text": "thank"
  },
  {
+  "key": "16535cd9c925ce",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "Ah. Yes, that does look like the same scratch."
+ },
+ {
   "key": "166132e60027bc",
   "voice": "em_santa",
   "lang": "es",
@@ -8488,6 +9400,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "Had it not been for your help, I would have failed."
+ },
+ {
+  "key": "1671002ee6141b",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "for my records"
  },
  {
   "key": "1674064eb94641",
@@ -8518,6 +9436,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "He obtained the money by deception."
+ },
+ {
+  "key": "1688af973a642d",
+  "voice": "af_bella",
+  "lang": "en-us",
+  "text": "No more than eight in twenty-four hours."
  },
  {
   "key": "16915bc05339a6",
@@ -8598,6 +9522,12 @@
   "text": "three"
  },
  {
+  "key": "16edfab45e9781",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "It’s my birthday, and I’m having a small party at my flat."
+ },
+ {
   "key": "16ee4540282351",
   "voice": "af_heart",
   "lang": "en-us",
@@ -8622,6 +9552,12 @@
   "text": "el desarrollo"
  },
  {
+  "key": "170086a72b2131",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "So I trust the charge will be dropped?"
+ },
+ {
   "key": "1703ee3af73ab7",
   "voice": "af_heart",
   "lang": "en-us",
@@ -8638,6 +9574,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "at loggerheads"
+ },
+ {
+  "key": "170c80ba54f196",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Si quieres, trae un postre. La bebida ya la he comprado."
  },
  {
   "key": "171e32d28c4924",
@@ -8682,6 +9624,12 @@
   "text": "The company downplayed the risks."
  },
  {
+  "key": "1736432f9c497c",
+  "voice": "bm_lewis",
+  "lang": "en-gb",
+  "text": "Manon, I hate to ask, but could you possibly look after my dog for a fortnight? I’m off to Canada."
+ },
+ {
   "key": "173725f8a15b94",
   "voice": "ef_dora",
   "lang": "es",
@@ -8692,6 +9640,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "She's the kindest person I know."
+ },
+ {
+  "key": "173af8bd52db58",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Perfecto. ¿Puedo ir con mi novia?"
  },
  {
   "key": "173bb56265fcce",
@@ -8730,6 +9684,12 @@
   "text": "wet"
  },
  {
+  "key": "174bfc6647c1cd",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Of course. Can I bring my cousin? She’s staying with me this week."
+ },
+ {
   "key": "174ce37c89b506",
   "voice": "ef_dora",
   "lang": "es",
@@ -8758,6 +9718,12 @@
   "voice": "em_alex",
   "lang": "es",
   "text": "Setenta metros, con dos habitaciones y un baño."
+ },
+ {
+  "key": "1754e8592722d4",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "At about eight. Can you bring something to drink?"
  },
  {
   "key": "1755cacb163d32",
@@ -8820,6 +9786,12 @@
   "text": "the going rate"
  },
  {
+  "key": "1778a268e50d59",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "¿Tiene fiebre?"
+ },
+ {
   "key": "178cd9e32e71fa",
   "voice": "af_heart",
   "lang": "en-us",
@@ -8830,6 +9802,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "busy"
+ },
+ {
+  "key": "17a1c71cf79c14",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Thank you. Could you email me a copy for my records?"
  },
  {
   "key": "17a3f2f311cf7f",
@@ -8856,6 +9834,12 @@
   "text": "unprecedented"
  },
  {
+  "key": "17ad4575751113",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Buenas tardes. ¿En qué puedo ayudarla?"
+ },
+ {
   "key": "17b17bd6876454",
   "voice": "af_heart",
   "lang": "en-us",
@@ -8866,6 +9850,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Tickets may be purchased online."
+ },
+ {
+  "key": "17bd5fc73a9ea4",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "With pleasure."
  },
  {
   "key": "17c1f964ab7544",
@@ -9042,6 +10032,18 @@
   "text": "Un billete de ida y vuelta a Sevilla, por favor."
  },
  {
+  "key": "184295f0522273",
+  "voice": "bf_isabella",
+  "lang": "en-gb",
+  "text": "Hello. Can I help you?"
+ },
+ {
+  "key": "18440255a3074e",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "Of course. I apologise for the confusion. I’ll update the form now."
+ },
+ {
   "key": "1844f939f7a037",
   "voice": "af_heart",
   "lang": "en-us",
@@ -9096,10 +10098,22 @@
   "text": "gigante"
  },
  {
+  "key": "1863ece30c9777",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "echar un cable"
+ },
+ {
   "key": "186416f414dafc",
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "I have lived here since 2019."
+ },
+ {
+  "key": "1865a7d40987b9",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "the rear bumper"
  },
  {
   "key": "186dea8e3d72e1",
@@ -9192,6 +10206,12 @@
   "text": "Have you ever been to Canada?"
  },
  {
+  "key": "18a923f41ea989",
+  "voice": "am_fenrir",
+  "lang": "en-us",
+  "text": "Manon, I hate to ask, but could you possibly look after my dog for a fortnight? I’m off to Canada."
+ },
+ {
   "key": "18a92abfcb58d0",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -9234,6 +10254,12 @@
   "text": "get rid of"
  },
  {
+  "key": "18bc281f3641da",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Oh, Oliver, I’d genuinely love to help, but I’m not sure I’m the right person."
+ },
+ {
   "key": "18c183087eec4d",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -9256,6 +10282,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Me interesa mucho. Se lo envío esta misma tarde."
+ },
+ {
+  "key": "18c570aa3f4d17",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Por supuesto. Disculpe las molestias; ahora mismo actualizo el documento."
  },
  {
   "key": "18c5964038a7af",
@@ -9288,6 +10320,12 @@
   "text": "The decision will be announced tomorrow."
  },
  {
+  "key": "18cf220c779cf6",
+  "voice": "am_fenrir",
+  "lang": "en-us",
+  "text": "That would be great. But all my clothes are in it."
+ },
+ {
   "key": "18d5156c0fc385",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -9304,6 +10342,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "I can’t put up with this noise any more."
+ },
+ {
+  "key": "18e063320f3226",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Ay, Diego, ojalá pudiera, de verdad, pero no sé si soy la persona más indicada."
  },
  {
   "key": "18e279f7ba2aa0",
@@ -9342,10 +10386,34 @@
   "text": "drawback"
  },
  {
+  "key": "18f965e4fb3a26",
+  "voice": "bm_lewis",
+  "lang": "en-gb",
+  "text": "My suitcase didn’t arrive. I’ve been waiting at the carousel for forty minutes."
+ },
+ {
+  "key": "18f9de1e1a93a8",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Mi maleta no ha llegado. Llevo media hora esperando en la cinta."
+ },
+ {
   "key": "18fed68dc7ca1a",
   "voice": "am_michael",
   "lang": "en-us",
   "text": "I’ve had a sore throat and a temperature since Tuesday."
+ },
+ {
+  "key": "1901c64ff5cf96",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "¿Qué haces el sábado?"
+ },
+ {
+  "key": "190615e8230f3e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I’m sorry to hear that. Could I see your boarding pass and baggage tag?"
  },
  {
   "key": "190c26b52c7ea2",
@@ -9390,6 +10458,12 @@
   "text": "sensible"
  },
  {
+  "key": "1931f7452e2efd",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "the baggage tag"
+ },
+ {
   "key": "19334de3cc3e18",
   "voice": "em_alex",
   "lang": "es",
@@ -9406,6 +10480,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "coin"
+ },
+ {
+  "key": "193c4c243275d2",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "You can buy a few essentials and keep the receipts. The airline will refund reasonable expenses."
  },
  {
   "key": "1941c1c5a9f0e0",
@@ -9430,6 +10510,18 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "busy"
+ },
+ {
+  "key": "19550f23710150",
+  "voice": "bm_lewis",
+  "lang": "en-gb",
+  "text": "Fair enough. Do you know anyone who might be up for it?"
+ },
+ {
+  "key": "195cabc2782383",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Pues no consta en el documento de recogida."
  },
  {
   "key": "195da0880b4059",
@@ -9474,6 +10566,12 @@
   "text": "day"
  },
  {
+  "key": "197d07e8081bc3",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Good afternoon. How can I help?"
+ },
+ {
   "key": "197ea38c26e21e",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -9502,6 +10600,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "thick"
+ },
+ {
+  "key": "198b8a2df2acd6",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Aquí tiene. Muchas gracias."
  },
  {
   "key": "198c623764f07c",
@@ -9582,6 +10686,12 @@
   "text": "Estaba en la ducha cuando sonó el teléfono."
  },
  {
+  "key": "19a7c94f723aa0",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Most of it, but I must confess the dessert is from the bakery round the corner."
+ },
+ {
   "key": "19accbd4bae996",
   "voice": "ef_dora",
   "lang": "es",
@@ -9622,6 +10732,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "La tienda abre a las diez."
+ },
+ {
+  "key": "19ce5f73a88dda",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Your secret’s safe with me."
  },
  {
   "key": "19d683d216c5da",
@@ -9666,6 +10782,12 @@
   "text": "He likes tea, whereas I prefer coffee."
  },
  {
+  "key": "19ecf5296f30c1",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Vaya… Efectivamente, parece la misma abolladura."
+ },
+ {
   "key": "19efc8fcf10193",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -9706,6 +10828,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "El precio de la vivienda no deja de subir."
+ },
+ {
+  "key": "19ffc795ff9bcc",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "And to be perfectly honest, with my deadlines, I’d hardly be home to walk him."
  },
  {
   "key": "1a01fdc6e86ab7",
@@ -9810,6 +10938,12 @@
   "text": "The meeting will resume after lunch."
  },
  {
+  "key": "1a2a6007968f29",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "You shouldn’t have! Red is perfect, we’re having lamb."
+ },
+ {
   "key": "1a340c703c00d3",
   "voice": "ef_dora",
   "lang": "es",
@@ -9892,6 +11026,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Pase lo que pase, estaré a tu lado."
+ },
+ {
+  "key": "1a64cdb9c3a156",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "I’d love to come."
  },
  {
   "key": "1a69a36d11bb9f",
@@ -10002,6 +11142,12 @@
   "text": "She asked me where I lived."
  },
  {
+  "key": "1aaf369233b452",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Good afternoon. How can I help?"
+ },
+ {
   "key": "1aafa0d239ffbd",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -10036,6 +11182,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Me molesta que la gente hable durante la película."
+ },
+ {
+  "key": "1ac76149396eb6",
+  "voice": "em_santa",
+  "lang": "es",
+  "text": "Me salvas la vida. Gracias por ser tan clara conmigo."
  },
  {
   "key": "1ac99df871d81f",
@@ -10164,6 +11316,12 @@
   "text": "Para la boda tiraron la casa por la ventana."
  },
  {
+  "key": "1b0c03a443220a",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "A las nueve y media. En España cenamos tarde, ya sabes."
+ },
+ {
   "key": "1b128beed03387",
   "voice": "ef_dora",
   "lang": "es",
@@ -10182,10 +11340,22 @@
   "text": "—Gracias. —De nada."
  },
  {
+  "key": "1b1f748d634781",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Hola. Me duele la garganta. ¿Tiene algo para eso?"
+ },
+ {
   "key": "1b215dc7e75c1f",
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "I promise I’ll call you."
+ },
+ {
+  "key": "1b223d31beac05",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Are you free on Saturday?"
  },
  {
   "key": "1b27c8fdebd747",
@@ -10212,6 +11382,12 @@
   "text": "ˈwater"
  },
  {
+  "key": "1b32cce2c70464",
+  "voice": "bm_lewis",
+  "lang": "en-gb",
+  "text": "He’s no trouble, honestly. He mostly sleeps."
+ },
+ {
   "key": "1b34251915a58e",
   "voice": "af_heart",
   "lang": "en-us",
@@ -10236,6 +11412,12 @@
   "text": "We need more renewable energy."
  },
  {
+  "key": "1b417010635b2d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "if you don’t mind"
+ },
+ {
   "key": "1b432873c7bb18",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -10258,6 +11440,24 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "equivocate"
+ },
+ {
+  "key": "1b475cda88f6bd",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Claro. Lo traigo con el depósito lleno, tal y como acordamos."
+ },
+ {
+  "key": "1b49be5fb29f57",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Entonces estas pastillas para chupar van muy bien."
+ },
+ {
+  "key": "1b4c20e19b8961",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "con escala en"
  },
  {
   "key": "1b4e0930c990d3",
@@ -10290,10 +11490,34 @@
   "text": "Could you tell me how to get to the station, please?"
  },
  {
+  "key": "1b5afc766035fa",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I’m sure he’s an angel. It’s just that my landlord is rather strict about pets."
+ },
+ {
+  "key": "1b5bbdf0a786b7",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Actually, my sister adores dogs and works from home. Shall I put you in touch?"
+ },
+ {
+  "key": "1b5bf3008cd676",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Hang on, that scratch was already there when I picked the car up."
+ },
+ {
   "key": "1b5e6c6b8595e0",
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "He gave a wry smile."
+ },
+ {
+  "key": "1b621fcae12954",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "I think so. Why?"
  },
  {
   "key": "1b62a19892f740",
@@ -10372,6 +11596,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "el suceso"
+ },
+ {
+  "key": "1b8fa77e96acb5",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Lo siento mucho. ¿Me enseña la tarjeta de embarque y la etiqueta de la maleta?"
  },
  {
   "key": "1b90cf2f34f4e8",
@@ -10542,6 +11772,12 @@
   "text": "I'm hungry. Let's eat!"
  },
  {
+  "key": "1be55a16710199",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Doy por hecho que"
+ },
+ {
   "key": "1bea5170d19ddd",
   "voice": "ef_dora",
   "lang": "es",
@@ -10608,6 +11844,12 @@
   "text": "la plantilla"
  },
  {
+  "key": "1c17a462a33fa9",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "Hi Chloé! Are you free on Saturday evening?"
+ },
+ {
   "key": "1c18ba1c202725",
   "voice": "em_santa",
   "lang": "es",
@@ -10632,6 +11874,12 @@
   "text": "sink"
  },
  {
+  "key": "1c2b5e907a2173",
+  "voice": "bf_isabella",
+  "lang": "en-gb",
+  "text": "No more than eight in twenty-four hours."
+ },
+ {
   "key": "1c2d87748f1dfe",
   "voice": "af_heart",
   "lang": "en-us",
@@ -10650,10 +11898,22 @@
   "text": "Little did he know that his life was about to change."
  },
  {
+  "key": "1c34d06e9adcad",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "I must confess"
+ },
+ {
   "key": "1c36f44023ccb9",
   "voice": "ef_dora",
   "lang": "es",
   "text": "Perdona que te moleste."
+ },
+ {
+  "key": "1c392b7f020b5c",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "¿Y cuándo llega el próximo vuelo?"
  },
  {
   "key": "1c3c1aa4accb2d",
@@ -10752,10 +12012,22 @@
   "text": "No es que no quiera, es que no puedo."
  },
  {
+  "key": "1c88bb2c187e8c",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "to get someone into hot water"
+ },
+ {
   "key": "1c8a9dbac7dace",
   "voice": "ef_dora",
   "lang": "es",
   "text": "Tras firmar el contrato, se marchó."
+ },
+ {
+  "key": "1c8be921829912",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "I hate to ask, but"
  },
  {
   "key": "1c8bee30ff0015",
@@ -10782,6 +12054,12 @@
   "text": "I wish I hadn’t said that."
  },
  {
+  "key": "1c9091f693d2b0",
+  "voice": "am_fenrir",
+  "lang": "en-us",
+  "text": "Here they are. I flew in from Lyon this morning."
+ },
+ {
   "key": "1c913bd6b4786f",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -10804,6 +12082,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "Sorry, I'm busy right now."
+ },
+ {
+  "key": "1c9a1c2bafcdeb",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My suitcase didn’t arrive."
  },
  {
   "key": "1c9c6aa531eea4",
@@ -10950,6 +12234,12 @@
   "text": "ˈwater"
  },
  {
+  "key": "1cd8b760e3ae1b",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "How many can I take in one day?"
+ },
+ {
   "key": "1cda8761e875b9",
   "voice": "af_heart",
   "lang": "en-us",
@@ -10960,6 +12250,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "The report seemed designed to obfuscate the truth."
+ },
+ {
+  "key": "1cdc413130b8c4",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Vale, pero esta noche no tengo ni cepillo de dientes."
  },
  {
   "key": "1cdd955813fc4a",
@@ -11020,6 +12316,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "los entresijos"
+ },
+ {
+  "key": "1d05406d86e8f0",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "At about eight. Can you bring something to drink?"
  },
  {
   "key": "1d07b236a74c15",
@@ -11190,10 +12492,28 @@
   "text": "Sure. Small, medium or large?"
  },
  {
+  "key": "1d62e8defeffc4",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "Your secret’s safe with me. By the way, how’s the new job going?"
+ },
+ {
+  "key": "1d65307a2822b6",
+  "voice": "bm_lewis",
+  "lang": "en-gb",
+  "text": "Here they are. I flew in from Lyon this morning."
+ },
+ {
   "key": "1d6532166ebb0b",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "The museum is closed on Wednesday."
+ },
+ {
+  "key": "1d6934d984c4cf",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Oh, Oliver, I’d genuinely love to help, but I’m not sure I’m the right person."
  },
  {
   "key": "1d69a3f3df89bd",
@@ -11238,6 +12558,12 @@
   "text": "el reto"
  },
  {
+  "key": "1d7a3feb3d3720",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Y, para serte sincera, con las entregas que tengo, apenas pisaría tu casa."
+ },
+ {
   "key": "1d7ab891f4c42c",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -11280,6 +12606,12 @@
   "text": "Oh, hello Sarah. What’s wrong with it?"
  },
  {
+  "key": "1d9a4763781d2f",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "No da guerra."
+ },
+ {
   "key": "1d9b4ece6eec0e",
   "voice": "ef_dora",
   "lang": "es",
@@ -11296,6 +12628,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "There is a two-hour delay."
+ },
+ {
+  "key": "1da23eebe74032",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "Here you are. Thanks for your help!"
  },
  {
   "key": "1da7d84348410b",
@@ -11364,6 +12702,12 @@
   "text": "Fue un desliz sin importancia."
  },
  {
+  "key": "1ddab0cf236677",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "la cinta de equipajes"
+ },
+ {
   "key": "1ddfa551c99111",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -11392,6 +12736,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I’m still on the fence about the offer."
+ },
+ {
+  "key": "1df15b569624b8",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Me sabe fatal"
  },
  {
   "key": "1df32041b5cdd6",
@@ -11538,6 +12888,12 @@
   "text": "thorough"
  },
  {
+  "key": "1e31fc15a0a53a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I took photos before I drove off. Here, you can see the date and time."
+ },
+ {
   "key": "1e32d421a10b0c",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -11604,6 +12960,12 @@
   "text": "El desayuno está en la mesa."
  },
  {
+  "key": "1e5be346271bd9",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Son cinco euros con veinte."
+ },
+ {
   "key": "1e5f705e49bddc",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -11656,6 +13018,18 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Si lo hubiera sabido antes, habría reservado otro vuelo."
+ },
+ {
+  "key": "1e7d3b505ae7e5",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Come in, come in! Let me take your coat."
+ },
+ {
+  "key": "1e80eb82fcccf2",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Your secret’s safe with me."
  },
  {
   "key": "1e818261fe4ad3",
@@ -11748,6 +13122,12 @@
   "text": "The story made the headlines."
  },
  {
+  "key": "1ebff414dd8339",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "¿Cuántas tomo al día?"
+ },
+ {
   "key": "1ec13142eef840",
   "voice": "ef_dora",
   "lang": "es",
@@ -11770,6 +13150,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "What if we?"
+ },
+ {
+  "key": "1ec98232e9cb45",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "I’m sure he’s an angel. It’s just that my landlord is rather strict about pets."
  },
  {
   "key": "1eca8ddc81771e",
@@ -11844,6 +13230,18 @@
   "text": "I have an apple in my bag."
  },
  {
+  "key": "1f0fc635e7931a",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "Hang on"
+ },
+ {
+  "key": "1f104538254ac5",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "Here you are. Thanks for your help!"
+ },
+ {
   "key": "1f12e425c7a2bc",
   "voice": "af_heart",
   "lang": "en-us",
@@ -11910,6 +13308,12 @@
   "text": "The company downplayed the risks."
  },
  {
+  "key": "1f4324c5737649",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "text": "This evening at seven. We can deliver it to your hotel tonight."
+ },
+ {
   "key": "1f43cce548f37d",
   "voice": "af_heart",
   "lang": "en-us",
@@ -11920,6 +13324,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "The exam was a piece of cake."
+ },
+ {
+  "key": "1f552755492321",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "¡Hola, Mathis! ¿Qué haces el sábado por la noche?"
  },
  {
   "key": "1f57f826867a87",
@@ -11970,6 +13380,12 @@
   "text": "She’s interested in history."
  },
  {
+  "key": "1f756eac629611",
+  "voice": "em_santa",
+  "lang": "es",
+  "text": "Uf, no caí en eso. Olvídalo, no quiero ponerte en un aprieto."
+ },
+ {
   "key": "1f75b38613f152",
   "voice": "ef_dora",
   "lang": "es",
@@ -11988,10 +13404,28 @@
   "text": "I can come to the party at seven."
  },
  {
+  "key": "1f8158dba28178",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Great. See you on Saturday, then!"
+ },
+ {
+  "key": "1f825123efd52b",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Oh, happy birthday! I’d love to come. What time does it start?"
+ },
+ {
   "key": "1f849ef8c75361",
   "voice": "ef_dora",
   "lang": "es",
   "text": "En esta tesitura, más vale esperar."
+ },
+ {
+  "key": "1f87df6f0722e4",
+  "voice": "em_alex",
+  "lang": "es",
+  "text": "Casi todo. Te confieso que la tarta es de la pastelería de abajo."
  },
  {
   "key": "1f87e093b649ea",
@@ -12066,6 +13500,12 @@
   "text": "Photograph, photography, photographic."
  },
  {
+  "key": "1fb3cf6e8e3f83",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Hang on"
+ },
+ {
   "key": "1fb6f1b1673761",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -12120,6 +13560,12 @@
   "text": "Thank you, that’s very kind."
  },
  {
+  "key": "1fde4e9636fde9",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "text": "No, I’m not."
+ },
+ {
   "key": "1fe3105d1c6a8b",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -12136,6 +13582,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "heat"
+ },
+ {
+  "key": "1ffc0526af20ae",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "text": "How many can I take in one day?"
  },
  {
   "key": "1ffcc03e1e5a5b",

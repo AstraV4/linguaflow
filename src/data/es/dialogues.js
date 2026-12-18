@@ -1,4 +1,4 @@
-// Dialogues audio en espagnol (Espagne), 2 par niveau de A1 à C2. Même format que l'anglais.
+// Dialogues audio en espagnol (Espagne), 3 par niveau de A1 à C2. Même format que l'anglais.
 // Les identifiants « dlg-es-… » sont déclarés comme scénarios du coach dans src/lib/prompt.js.
 
 export const DIALOGUES_ES = [
@@ -45,6 +45,29 @@ export const DIALOGUES_ES = [
     ],
     roleplay: { learner: 'Chloé, la nouvelle colocataire', partner: 'Pablo, a friendly student from Seville meeting his new flatmate for the first time', opener: 'Hola, ¿eres la nueva compañera de piso?' },
   },
+  {
+    id: 'es-farmacia', level: 'A1', title: 'En la farmacia', fr: 'Acheter quelque chose contre le mal de gorge',
+    voices: { A: 'f', B: 'm' }, speakers: { A: 'Farmacéutica', B: 'Théo' },
+    lines: [
+      ['A', 'Buenos días. ¿En qué puedo ayudarle?', 'Bonjour. Que puis-je faire pour vous ?'],
+      ['B', 'Hola. Me duele la garganta. ¿Tiene algo para eso?', 'Bonjour. J’ai mal à la gorge. Vous avez quelque chose pour ça ?'],
+      ['A', '¿Tiene fiebre?', 'Vous avez de la fièvre ?'],
+      ['B', 'No, no tengo fiebre.', 'Non, je n’ai pas de fièvre.'],
+      ['A', 'Entonces estas pastillas para chupar van muy bien.', 'Alors ces pastilles à sucer sont très efficaces.'],
+      ['B', '¿Cuántas tomo al día?', 'J’en prends combien par jour ?'],
+      ['A', 'Las instrucciones están en la caja. Y si en tres días no está mejor, vaya al médico.', 'Les instructions sont sur la boîte. Et si dans trois jours ça ne va pas mieux, allez chez le médecin.'],
+      ['B', 'Vale. ¿Cuánto es?', 'D’accord. C’est combien ?'],
+      ['A', 'Son cinco euros con veinte.', 'Ça fait cinq euros vingt.'],
+      ['B', 'Aquí tiene. Muchas gracias.', 'Voilà. Merci beaucoup.'],
+    ],
+    phrases: [['Me duele la garganta.', 'J’ai mal à la gorge.'], ['¿Tiene algo para eso?', 'Vous avez quelque chose pour ça ?'], ['las pastillas para chupar', 'les pastilles à sucer'], ['Aquí tiene.', 'Voilà (en tendant quelque chose).']],
+    questions: [
+      { q: 'Où Théo a-t-il mal ?', o: ['À la tête', 'À la gorge', 'Au ventre'], a: 1, why: '« Me duele la garganta. »' },
+      { q: 'A-t-il de la fièvre ?', o: ['Oui', 'Non', 'Il ne sait pas'], a: 1, why: '« No tengo fiebre. »' },
+      { q: 'Combien paie-t-il ?', o: ['2,50 €', '5,20 €', '15,20 €'], a: 1, why: '« Cinco euros con veinte » = 5,20 €.' },
+    ],
+    roleplay: { learner: 'Théo, le client', partner: 'a kind pharmacist in a Spanish pharmacy who uses usted, asks simple questions and never gives real medical advice beyond the role-play', opener: 'Buenos días. ¿En qué puedo ayudarle?' },
+  },
 
   /* ---------- A2 ---------- */
   {
@@ -88,6 +111,28 @@ export const DIALOGUES_ES = [
       { q: 'De quel quai part-il ?', o: ['Quai 2', 'Quai 5', 'Quai 15'], a: 1, why: '« Sale del andén cinco. »' },
     ],
     roleplay: { learner: 'Inès, la voyageuse', partner: 'a ticket office clerk at Madrid Atocha station selling a train ticket', opener: 'Buenos días, ¿adónde viaja?' },
+  },
+  {
+    id: 'es-cumple', level: 'A2', title: 'Una invitación', fr: 'Être invité à un anniversaire',
+    voices: { A: 'f', B: 'm' }, speakers: { A: 'Lucía', B: 'Mathis' },
+    lines: [
+      ['A', '¡Hola, Mathis! ¿Qué haces el sábado por la noche?', 'Salut Mathis ! Qu’est-ce que tu fais samedi soir ?'],
+      ['B', 'Nada especial. ¿Por qué?', 'Rien de spécial. Pourquoi ?'],
+      ['A', 'Es mi cumpleaños y voy a hacer una cena en casa con unos amigos.', 'C’est mon anniversaire et je vais faire un dîner chez moi avec des amis.'],
+      ['B', '¡Felicidades! Claro que voy. ¿A qué hora?', 'Joyeux anniversaire ! Bien sûr que je viens. À quelle heure ?'],
+      ['A', 'A las nueve y media. En España cenamos tarde, ya sabes.', 'À neuf heures et demie. En Espagne, on dîne tard, tu sais.'],
+      ['B', '¿Llevo algo? ¿Un postre, una botella de vino…?', 'J’apporte quelque chose ? Un dessert, une bouteille de vin… ?'],
+      ['A', 'Si quieres, trae un postre. La bebida ya la he comprado.', 'Si tu veux, apporte un dessert. Les boissons, je les ai déjà achetées.'],
+      ['B', 'Perfecto. ¿Puedo ir con mi novia?', 'Parfait. Je peux venir avec ma copine ?'],
+      ['A', '¡Por supuesto! Cuantos más, mejor.', 'Bien sûr ! Plus on est de fous, plus on rit.'],
+    ],
+    phrases: [['¿Qué haces el sábado?', 'Qu’est-ce que tu fais samedi ?'], ['¡Felicidades!', 'Joyeux anniversaire ! (ou : félicitations !)'], ['¿Llevo algo?', 'J’apporte quelque chose ?'], ['Cuantos más, mejor.', 'Plus on est de fous, plus on rit.']],
+    questions: [
+      { q: 'Pourquoi Lucía organise-t-elle un dîner ?', o: ['Elle déménage', 'C’est son anniversaire', 'Elle a réussi un examen'], a: 1, why: '« Es mi cumpleaños. »' },
+      { q: 'À quelle heure commence le dîner ?', o: ['19 h 30', '20 h 30', '21 h 30'], a: 2, why: '« A las nueve y media. »' },
+      { q: 'Qu’est-ce que Mathis doit apporter ?', o: ['Du vin', 'Un dessert', 'Des boissons'], a: 1, why: '« Si quieres, trae un postre. »' },
+    ],
+    roleplay: { learner: 'Mathis', partner: 'Lucía, a cheerful friend from Madrid inviting the learner to her birthday dinner at home, using tú', opener: '¡Hola! ¿Qué haces el sábado por la noche?' },
   },
 
   /* ---------- B1 ---------- */
@@ -133,6 +178,29 @@ export const DIALOGUES_ES = [
       { q: 'Que doit envoyer Sarah ?', o: ['Son passeport', 'Son contrat de travail', 'Une lettre de motivation'], a: 1, why: '« Necesito que me envíe su contrato de trabajo. »' },
     ],
     roleplay: { learner: 'Sarah, la locataire', partner: 'a landlord in Valencia showing a flat for rent to a prospective tenant, using usted', opener: 'Pase, pase. Este es el salón. ¿Qué le parece?' },
+  },
+  {
+    id: 'es-maleta', level: 'B1', title: 'La maleta perdida', fr: 'Signaler une valise perdue à l’aéroport',
+    voices: { A: 'm', B: 'f' }, speakers: { A: 'Empleado', B: 'Camille' },
+    lines: [
+      ['A', 'Buenas tardes. ¿En qué puedo ayudarla?', 'Bonjour. Que puis-je faire pour vous ?'],
+      ['B', 'Mi maleta no ha llegado. Llevo media hora esperando en la cinta.', 'Ma valise n’est pas arrivée. J’attends au tapis depuis une demi-heure.'],
+      ['A', 'Lo siento mucho. ¿Me enseña la tarjeta de embarque y la etiqueta de la maleta?', 'Je suis vraiment désolé. Vous me montrez votre carte d’embarquement et l’étiquette de la valise ?'],
+      ['B', 'Aquí las tiene. Vengo de París, con escala en Barcelona.', 'Les voici. Je viens de Paris, avec une escale à Barcelone.'],
+      ['A', 'A ver… Su maleta se ha quedado en Barcelona. Llegará en el próximo vuelo.', 'Voyons… Votre valise est restée à Barcelone. Elle arrivera par le prochain vol.'],
+      ['B', '¿Y cuándo llega el próximo vuelo?', 'Et quand arrive le prochain vol ?'],
+      ['A', 'Esta noche. Si nos deja su dirección, se la llevamos mañana por la mañana.', 'Ce soir. Si vous nous laissez votre adresse, nous vous l’apportons demain matin.'],
+      ['B', 'Vale, pero esta noche no tengo ni cepillo de dientes.', 'D’accord, mais ce soir, je n’ai même pas de brosse à dents.'],
+      ['A', 'Puede comprar lo imprescindible y guardar los recibos. La compañía le devolverá los gastos razonables.', 'Vous pouvez acheter le strict nécessaire et garder les reçus. La compagnie vous remboursera les dépenses raisonnables.'],
+      ['B', 'De acuerdo. Le apunto la dirección del hotel.', 'D’accord. Je vous note l’adresse de l’hôtel.'],
+    ],
+    phrases: [['Mi maleta no ha llegado.', 'Ma valise n’est pas arrivée.'], ['la cinta de equipajes', 'le tapis à bagages'], ['con escala en…', 'avec une escale à…'], ['lo imprescindible', 'le strict nécessaire']],
+    questions: [
+      { q: 'Depuis combien de temps Camille attend-elle ?', o: ['Dix minutes', 'Une demi-heure', 'Une heure'], a: 1, why: '« Llevo media hora esperando. »' },
+      { q: 'Où est restée la valise ?', o: ['À Paris', 'À Barcelone', 'À Madrid'], a: 1, why: '« Su maleta se ha quedado en Barcelona. »' },
+      { q: 'Quand recevra-t-elle sa valise ?', o: ['Ce soir', 'Demain matin', 'Dans trois jours'], a: 1, why: '« Se la llevamos mañana por la mañana. »' },
+    ],
+    roleplay: { learner: 'Camille, la voyageuse', partner: 'a helpful airline baggage-service employee at Madrid-Barajas airport, using usted, dealing with a passenger whose suitcase did not arrive', opener: 'Buenas tardes. ¿En qué puedo ayudarla?' },
   },
 
   /* ---------- B2 ---------- */
@@ -180,6 +248,29 @@ export const DIALOGUES_ES = [
     ],
     roleplay: { learner: 'Inès, la voisine', partner: 'Mr. Ruiz, a neighbour in a Madrid apartment building who threw a noisy party last night; he is apologetic but a little defensive, and uses usted', opener: 'Ah, hola. ¿Pasa algo?' },
   },
+  {
+    id: 'es-cena', level: 'B2', title: 'Cena en casa de amigos', fr: 'Être invité à dîner et faire la conversation',
+    voices: { A: 'm', B: 'f' }, speakers: { A: 'Jorge', B: 'Pauline' },
+    lines: [
+      ['A', '¡Pasa, pasa! Dame el abrigo.', 'Entre, entre ! Donne-moi ton manteau.'],
+      ['B', 'Gracias. Os he traído un vino de Rioja; espero que os guste.', 'Merci. Je vous ai apporté un vin de la Rioja ; j’espère qu’il vous plaira.'],
+      ['A', '¡No tenías que haberte molestado! Va a ir genial con la carne.', 'Il ne fallait pas te donner cette peine ! Il ira parfaitement avec la viande.'],
+      ['B', '¡Qué bien huele! ¿Lo has preparado todo tú?', 'Ça sent drôlement bon ! Tu as tout préparé toi-même ?'],
+      ['A', 'Casi todo. Te confieso que la tarta es de la pastelería de abajo.', 'Presque tout. Je t’avoue que le gâteau vient de la pâtisserie d’en bas.'],
+      ['B', 'Tranquilo, no se lo diré a nadie. Por cierto, ¿qué tal el trabajo nuevo?', 'T’inquiète, je ne le dirai à personne. Au fait, comment se passe le nouveau travail ?'],
+      ['A', 'Más intenso de lo que esperaba, pero estoy muy contento.', 'Plus intense que je ne l’imaginais, mais je suis très content.'],
+      ['B', 'Me alegro mucho. ¿Te echo una mano con algo?', 'J’en suis ravie. Je te donne un coup de main pour quelque chose ?'],
+      ['A', 'Si no te importa, abre el vino mientras termino la ensalada.', 'Si ça ne te dérange pas, ouvre le vin pendant que je termine la salade.'],
+      ['B', '¡Hecho!', 'Ça marche !'],
+    ],
+    phrases: [['No tenías que haberte molestado.', 'Il ne fallait pas te donner cette peine.'], ['Te confieso que…', 'Je t’avoue que…'], ['¿Te echo una mano?', 'Je te donne un coup de main ?'], ['Si no te importa…', 'Si ça ne te dérange pas…']],
+    questions: [
+      { q: 'Qu’apporte Pauline ?', o: ['Des fleurs', 'Un vin de la Rioja', 'Un gâteau'], a: 1, why: '« Os he traído un vino de Rioja. »' },
+      { q: 'D’où vient le gâteau ?', o: ['Jorge l’a fait', 'De la pâtisserie d’en bas', 'Pauline l’a apporté'], a: 1, why: '« La tarta es de la pastelería de abajo. »' },
+      { q: 'Que fait Jorge pendant que Pauline ouvre le vin ?', o: ['Il met la table', 'Il termine la salade', 'Il sort la viande du four'], a: 1, why: '« Mientras termino la ensalada. »' },
+    ],
+    roleplay: { learner: 'Pauline, l’invitée', partner: 'Jorge, a warm host in Madrid welcoming a friend to dinner at his home and making small talk, using tú', opener: '¡Pasa, pasa! Dame el abrigo. ¿Has encontrado bien la casa?' },
+  },
 
   /* ---------- C1 ---------- */
   {
@@ -225,6 +316,29 @@ export const DIALOGUES_ES = [
     ],
     roleplay: { learner: 'Marta', partner: 'Javier, a friend in Madrid with nuanced opinions who debates mass tourism with the learner, pushing back politely and asking them to justify their arguments, using tú', opener: 'Oye, ¿tú qué piensas del turismo masivo? Yo creo que, en el fondo, es bueno para la economía.' },
   },
+  {
+    id: 'es-coche', level: 'C1', title: 'El coche de alquiler', fr: 'Contester des frais imprévus',
+    voices: { A: 'f', B: 'm' }, speakers: { A: 'Empleada', B: 'Nicolas' },
+    lines: [
+      ['A', 'Buenos días. ¿Viene a devolver el coche? Voy a revisarlo un momento.', 'Bonjour. Vous venez rendre la voiture ? Je vais la vérifier un instant.'],
+      ['B', 'Claro. Lo traigo con el depósito lleno, tal y como acordamos.', 'Bien sûr. Je la ramène avec le plein, comme convenu.'],
+      ['A', 'Gracias. Me temo que hay una abolladura en la puerta trasera; tendremos que cobrarle doscientos euros.', 'Merci. Je crains qu’il y ait une bosse sur la portière arrière ; nous allons devoir vous facturer deux cents euros.'],
+      ['B', 'Un momento: esa abolladura ya estaba cuando recogí el coche.', 'Un instant : cette bosse était déjà là quand j’ai pris la voiture.'],
+      ['A', 'Pues no consta en el documento de recogida.', 'Elle ne figure pourtant pas sur le document de prise en charge.'],
+      ['B', 'Hice fotos antes de salir del aparcamiento. Mire, aquí se ven la fecha y la hora.', 'J’ai pris des photos avant de quitter le parking. Regardez, on voit la date et l’heure.'],
+      ['A', 'Vaya… Efectivamente, parece la misma abolladura.', 'Ah… Effectivement, ça ressemble à la même bosse.'],
+      ['B', 'Entonces doy por hecho que no me cobrarán nada.', 'Alors je pars du principe que vous ne me facturerez rien.'],
+      ['A', 'Por supuesto. Disculpe las molestias; ahora mismo actualizo el documento.', 'Bien sûr. Veuillez nous excuser pour le désagrément ; je mets le document à jour tout de suite.'],
+      ['B', 'Se lo agradezco. ¿Me lo podría enviar por correo electrónico?', 'Je vous en remercie. Pourriez-vous me l’envoyer par e-mail ?'],
+    ],
+    phrases: [['el depósito lleno', 'le plein (d’essence)'], ['una abolladura', 'une bosse (sur la carrosserie)'], ['Doy por hecho que…', 'Je pars du principe que…'], ['Disculpe las molestias.', 'Veuillez nous excuser pour le désagrément.']],
+    questions: [
+      { q: 'Que reproche l’employée à Nicolas ?', o: ['Le réservoir vide', 'Une bosse sur la portière', 'Un retard'], a: 1, why: '« Hay una abolladura en la puerta trasera. »' },
+      { q: 'Combien voulait-elle facturer ?', o: ['100 €', '200 €', '300 €'], a: 1, why: '« Doscientos euros. »' },
+      { q: 'Comment Nicolas prouve-t-il sa bonne foi ?', o: ['Avec un témoin', 'Avec des photos datées', 'Avec son contrat'], a: 1, why: '« Hice fotos antes de salir del aparcamiento. »' },
+    ],
+    roleplay: { learner: 'Nicolas, le client', partner: 'a car-rental employee at Málaga airport who claims the customer damaged the car and first insists on a charge, but stays professional and uses usted', opener: 'Buenos días. ¿Viene a devolver el coche? Me temo que hay una abolladura en la puerta trasera.' },
+  },
 
   /* ---------- C2 ---------- */
   {
@@ -268,5 +382,27 @@ export const DIALOGUES_ES = [
       { q: 'À quelle condition ?', o: ['Un paiement immédiat', 'Un contrat de trois ans', 'Une commande plus importante'], a: 1, why: '« Si se comprometieran a un contrato de tres años. »' },
     ],
     roleplay: { learner: 'Élodie, la commerciale', partner: 'Mr. Ortega, a tough but courteous purchasing director in Madrid negotiating a service contract; he uses usted and sophisticated vocabulary and pushes for a lower price', opener: 'Hemos estudiado su propuesta y, sin ambages, le diré que el precio nos parece elevado.' },
+  },
+  {
+    id: 'es-favor', level: 'C2', title: 'Decir que no a un amigo', fr: 'Refuser un service avec tact',
+    voices: { A: 'm2', B: 'f' }, speakers: { A: 'Diego', B: 'Margaux' },
+    lines: [
+      ['A', 'Margaux, me sabe fatal pedírtelo, pero ¿podrías cuidarme el gato dos semanas? Me voy a México.', 'Margaux, ça m’embête vraiment de te le demander, mais pourrais-tu garder mon chat deux semaines ? Je pars au Mexique.'],
+      ['B', 'Ay, Diego, ojalá pudiera, de verdad, pero no sé si soy la persona más indicada.', 'Oh, Diego, j’aimerais tellement pouvoir, vraiment, mais je ne sais pas si je suis la personne la mieux placée.'],
+      ['A', 'Si no da guerra, te lo prometo. Se pasa el día durmiendo.', 'Mais il ne fait pas d’histoires, je te le promets. Il passe ses journées à dormir.'],
+      ['B', 'No lo dudo, pero es que soy alérgica a los gatos y no quiero pasarme dos semanas estornudando.', 'Je n’en doute pas, mais c’est que je suis allergique aux chats et je ne veux pas passer deux semaines à éternuer.'],
+      ['A', 'Uf, no caí en eso. Olvídalo, no quiero ponerte en un aprieto.', 'Oh là, je n’y avais pas pensé. Oublie, je ne veux pas te mettre dans l’embarras.'],
+      ['B', 'Y, para serte sincera, con las entregas que tengo, apenas pisaría tu casa.', 'Et, pour être franche, avec tous les rendus que j’ai, je ne mettrais presque pas les pieds chez toi.'],
+      ['A', 'Normal. ¿Se te ocurre alguien que pueda echarme un cable?', 'C’est normal. Tu vois quelqu’un qui pourrait me dépanner ?'],
+      ['B', 'Pues mira, mi vecina adora los gatos y trabaja desde casa. ¿Quieres que os ponga en contacto?', 'Eh bien, ma voisine adore les chats et elle travaille de chez elle. Tu veux que je vous mette en contact ?'],
+      ['A', 'Me salvas la vida. Gracias por ser tan clara conmigo.', 'Tu me sauves la vie. Merci d’avoir été aussi franche avec moi.'],
+    ],
+    phrases: [['Me sabe fatal…', 'Ça m’embête vraiment…'], ['No da guerra.', 'Il ne fait pas d’histoires.'], ['No caí en eso.', 'Je n’y avais pas pensé.'], ['echar un cable', 'donner un coup de main, dépanner']],
+    questions: [
+      { q: 'Pour combien de temps Diego part-il ?', o: ['Une semaine', 'Deux semaines', 'Un mois'], a: 1, why: '« Dos semanas. »' },
+      { q: 'Quelle raison Margaux donne-t-elle d’abord ?', o: ['Elle déménage', 'Elle est allergique aux chats', 'Elle part aussi en voyage'], a: 1, why: '« Soy alérgica a los gatos. »' },
+      { q: 'Quelle solution propose-t-elle ?', o: ['Une pension pour chats', 'Sa voisine', 'Sa sœur'], a: 1, why: '« Mi vecina adora los gatos y trabaja desde casa. »' },
+    ],
+    roleplay: { learner: 'Margaux', partner: 'Diego, a close friend from Madrid who asks the learner a big favour (looking after his cat for two weeks) and gently insists, so the learner has to decline tactfully; he uses tú and colloquial Spanish from Spain', opener: 'Me sabe fatal pedírtelo, pero ¿podrías cuidarme el gato dos semanas? Me voy a México.' },
   },
 ]

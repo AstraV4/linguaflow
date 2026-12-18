@@ -34,7 +34,7 @@ let fails = 0; const check = (ok, m) => { console.log(ok ? '  ✓' : '  ✗', m)
       check((await p.evaluate(() => window.__said.length)) === 0, 'la voix du navigateur n’est pas utilisée')
     } else {
       const said = await p.evaluate(() => window.__said)
-      check(said.length === 1 && said[0].pitch === 1.35, `repli sur la voix du navigateur, plus aiguë (pitch ${said[0]?.pitch})`)
+      check(said.length === 1 && said[0].pitch === 1, `repli sur la voix du navigateur, hauteur naturelle (pitch ${said[0]?.pitch})`)
     }
     // 2. Coach : réponse lue automatiquement
     await p.evaluate(() => { window.dispatchEvent(new CustomEvent('lf:mode', { detail: 'chat' })); document.getElementById('labo').scrollIntoView() })
