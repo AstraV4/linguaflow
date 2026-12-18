@@ -13,6 +13,7 @@ const TABS = ['Accueil', 'Cours', 'S’entraîner', 'Révision', 'Profil']
 const LAB_MODES = ['cards', 'quiz', 'voice', 'chat', 'review']
 // État de démonstration : pastilles, série, leçons et révisions présentes, comme chez un vrai utilisateur.
 const SEED = {
+  profile: { onboarded: true, tourDone: true, checklistHidden: false, goal: 'travel', minutes: 10 },
   level: 'A1', xp: 1234, learned: 12, bestStreak: 7,
   lessonsDone: ['A1-le-verbe-to-be', 'A1-there-is-there-are', 'A1-la-famille', 'B1-le-travail'],
   review: { 'F:A1:kitchen': [0, '2000-01-01', 1], 'Q:A1:i-coffee-every-morning': [0, '2000-01-01', 2], 'L:A1-la-famille:1': [1, '2999-01-01', 3] },
@@ -88,8 +89,16 @@ function audit() {
     }
     // 3. Texte tronqué dans sa propre boîte.
     const cs = getComputedStyle(el)
-    if (el.tagName !== 'TEXTAREA' && el.tagName !== 'SELECT' && (cs.overflowX !== 'visible' || cs.textOverflow === 'ellipsis') && el.scrollWidth > el.clientWidth + 1 && !(cs.overflowX === 'auto' || cs.overflowX === 'scroll')) {
-      issues.push(`${label(el)} a un texte tronqué (${el.scrollWidth} > ${el.clientWidth} px)`)
+    // On mesure le texte lui-même (et non les décors animés, comme le reflet des boutons).
+    if (el.tagName !== 'TEXTAREA' && el.tagName !== 'SELECT' && (cs.overflowX !== 'visible' || cs.textOverflow === 'ellipsis') && !(cs.overflowX === 'auto' || cs.overflowX === 'scroll')) {
+      const box = el.getBoundingClientRect()
+      for (const n of el.childNodes) {
+        if (n.nodeType !== 3 || !n.textContent.trim()) continue
+        const range = document.createRange(); range.selectNodeContents(n)
+        const t = range.getBoundingClientRect()
+        if (t.right > box.right + 1 || t.left < box.left - 1) { issues.push(`${label(el)} a un texte tronqué (${Math.round(t.width)} > ${Math.round(box.width)} px)`); break }
+      }
+      if (cs.textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth + 1) issues.push(`${label(el)} est coupé par des points de suspension`)
     }
     // 4. Texte d'aide (placeholder) trop long pour son champ.
     if ((el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && el.placeholder && !el.value) {
@@ -158,6 +167,25 @@ function audit() {
     }
     if (errors.length) report[`${w}px · erreurs JavaScript`] = errors
     await ctx.close()
+
+    // Accueil d'un nouveau visiteur (navigateur vierge) : chaque écran, puis la visite de l'application.
+    const fresh = await b.newContext({ viewport: { width: w, height: w < 768 ? 800 : 900 }, isMobile: w < 768, hasTouch: w < 768, reducedMotion: 'reduce' })
+    const q = await fresh.newPage()
+    await q.goto(BASE + '?app=1', { waitUntil: 'networkidle' })
+    const dlg = q.getByRole('dialog')
+    await dlg.first().waitFor({ timeout: 5000 })
+    add(`accueil ${w}px · bienvenue`, await q.evaluate(audit))
+    await dlg.getByRole('button', { name: /C’est parti/ }).click(); await q.waitForTimeout(300)
+    add(`accueil ${w}px · objectif`, await q.evaluate(audit))
+    await dlg.getByRole('button', { name: /Voyager/ }).click(); await dlg.getByRole('button', { name: 'Continuer', exact: true }).click(); await q.waitForTimeout(300)
+    add(`accueil ${w}px · temps par jour`, await q.evaluate(audit))
+    await dlg.getByRole('button', { name: 'Continuer', exact: true }).click(); await q.waitForTimeout(300)
+    add(`accueil ${w}px · niveau`, await q.evaluate(audit))
+    await dlg.getByRole('button', { name: /Je débute/ }).click(); await q.waitForTimeout(300)
+    add(`accueil ${w}px · plan`, await q.evaluate(audit))
+    await dlg.getByRole('button', { name: /Commencer ma première leçon/ }).click(); await q.waitForTimeout(700)
+    add(`accueil ${w}px · visite`, await q.evaluate(audit))
+    await fresh.close()
   }
   await b.close()
   const n = Object.values(report).reduce((s, l) => s + l.length, 0)

@@ -52,12 +52,12 @@ function Chart({ week }) {
 }
 
 export default function Dashboard({ app = false }) {
-  const { xp, days, lessonsDone, review, learned, bestStreak, detected, account, openAccount } = useApp()
+  const { xp, days, lessonsDone, review, dailyGoal, learned, bestStreak, detected, account, openAccount } = useApp()
   const week = lastWeek(days)
   const today = week[6].xp
   const streakDays = streakOf(days)
   const weekXp = week.reduce((a, d) => a + d.xp, 0)
-  const goal = 50
+  const goal = dailyGoal
 
   return (
     <section id="progression" className="relative py-24 sm:py-32">

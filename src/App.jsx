@@ -12,12 +12,13 @@ import AppShell from './components/AppShell.jsx'
 import Pronunciation from './components/Pronunciation.jsx'
 import Dialogues from './components/Dialogues.jsx'
 import { Celebrations } from './components/Badges.jsx'
+import { Onboarding, Checklist } from './components/Onboarding.jsx'
 import { isAppMode } from './lib/flo.js'
 
 const APP = isAppMode()
 
 export default function App() {
-  if (APP) return <><AppShell /><Placement /><AccountModal /><Celebrations /></>
+  if (APP) return <><AppShell /><Placement /><AccountModal /><Onboarding /><Celebrations /></>
   return (
     <div className="noise relative">
       <Header />
@@ -36,6 +37,8 @@ export default function App() {
       <Footer />
       <Placement />
       <AccountModal />
+      <Onboarding />
+      <Checklist variant="float" />
       <Celebrations />
     </div>
   )

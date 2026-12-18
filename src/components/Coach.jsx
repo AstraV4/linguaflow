@@ -51,7 +51,7 @@ function Bubble({ m, accent, speaking, onSay }) {
 }
 
 export default function Coach({ level, accent }) {
-  const { addXp, setLevel } = useApp()
+  const { addXp, setLevel, profile, updateProfile } = useApp()
   // Voix de Flo : lecture automatique des réponses (réglable, mémorisée sur l'appareil).
   const [autoVoice, setAutoVoice] = useState(() => { try { return localStorage.getItem('lf:flo-voice') !== 'off' } catch { return true } })
   const [saying, setSaying] = useState(null) // texte en cours de lecture
@@ -132,6 +132,7 @@ export default function Coach({ level, accent }) {
         return copy
       })
       setSuggestions(r.suggestions)
+      if (!profile.coachUsed) updateProfile({ coachUsed: true })
       if (autoVoice) say(r.reply)
       addXp(correction ? 5 : 10)
       if (!correction) burst(sendRef.current)

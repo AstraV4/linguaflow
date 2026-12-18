@@ -7,6 +7,7 @@ const BASE = process.argv[2] || 'http://localhost:8099/'
   const b = await chromium.launch()
   const ctx = await b.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, reducedMotion: 'reduce' })
   await ctx.addInitScript(() => {
+    if (!localStorage.getItem('linguaflow:v1')) localStorage.setItem('linguaflow:v1', JSON.stringify({ profile: { onboarded: true, tourDone: true, checklistHidden: true } }))
     window.__spoken = []
     window.addEventListener('lf:spoken', (e) => window.__spoken.push(e.detail))
     HTMLMediaElement.prototype.play = function () { setTimeout(() => this.dispatchEvent(new Event('ended')), 1); return Promise.resolve() }

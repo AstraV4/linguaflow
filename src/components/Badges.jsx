@@ -81,7 +81,11 @@ const INIT = 'lf:badges-init'
 const LEVEL = 'lf:player-level'
 export function Celebrations() {
   const p = useProgress()
-  const { account, markBadges } = useApp()
+  const { account, markBadges, profile } = useApp()
+  // Pas de fête pendant l'accueil ni pendant la visite de l'application : elle attend la fin.
+  const paused = !profile.onboarded || (typeof window !== 'undefined' && !!window.__lfApp && !profile.tourDone)
+  const pausedRef = useRef(paused)
+  pausedRef.current = paused
   const [toast, setToast] = useState(null)
   const queue = useRef([])
   const timer = useRef(null)
@@ -91,7 +95,7 @@ export function Celebrations() {
 
   const showing = useRef(false)
   const show = () => {
-    if (showing.current || !queue.current.length) return
+    if (showing.current || pausedRef.current || !queue.current.length) return
     const next = queue.current.shift()
     showing.current = true
     setToast(next); celebrate()
@@ -105,6 +109,7 @@ export function Celebrations() {
     return () => clearTimeout(t)
   }, [toast]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => clearTimeout(timer.current), [])
+  useEffect(() => { if (!paused) { const t = setTimeout(show, 600); return () => clearTimeout(t) } }, [paused]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Badges : au tout premier passage, les badges déjà mérités sont enregistrés sans fête.
   useEffect(() => {

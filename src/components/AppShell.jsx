@@ -12,6 +12,7 @@ import Pronunciation from './Pronunciation.jsx'
 import Dialogues from './Dialogues.jsx'
 import { playerLevel } from '../lib/badges.js'
 import { PlayerCard, BadgeGrid } from './Badges.jsx'
+import { Checklist, AppTour } from './Onboarding.jsx'
 import { useApp } from '../lib/store.jsx'
 import { reviewStats } from '../lib/review.js'
 import { dayKey, lastWeek, streakOf } from '../lib/days.js'
@@ -19,7 +20,6 @@ import { speak } from '../lib/speech.js'
 import { FLASHCARDS, LEVELS } from '../data/content.js'
 import { COURSE } from '../data/course.js'
 
-const GOAL = 50
 const TABS = [
   { id: 'home', label: 'Accueil', icon: Home },
   { id: 'cours', label: 'Cours', icon: BookOpen },
@@ -54,6 +54,7 @@ function FloHello({ mood = 'happy', title, text, children }) {
 /* ---------- Barre du haut : Flo vous suit partout et réagit ---------- */
 function TopBar({ tab, onTab }) {
   const { today, streak, due } = useStats()
+  const { dailyGoal: GOAL } = useApp()
   const [say, setSay] = useState(null)
   const timer = useRef(null)
   useEffect(() => {
@@ -124,7 +125,7 @@ function greeting() {
   return h < 5 ? ['Hello, night owl!', 'Encore debout ?'] : h < 12 ? ['Good morning!', 'Bonjour !'] : h < 18 ? ['Good afternoon!', 'Bon après-midi !'] : ['Good evening!', 'Bonsoir !']
 }
 function HomeScreen({ go }) {
-  const { level, setLevel, detected, openPlacement } = useApp()
+  const { level, setLevel, detected, openPlacement, dailyGoal: GOAL } = useApp()
   const { today, streak, due, week, lessonsDone, xp } = useStats()
   const player = playerLevel(xp)
   const L = LEVELS.find((l) => l.id === level)
@@ -167,6 +168,8 @@ function HomeScreen({ go }) {
           </div>
         </div>
       </div>
+
+      <Checklist variant="card" />
 
       {due > 0 && (
         <button type="button" onClick={() => go('review')} className="flex items-center gap-3 rounded-3xl bg-gradient-to-r from-rose-500 to-amber-500 p-4 text-left text-white shadow-lg">
@@ -408,6 +411,7 @@ export default function AppShell() {
         ))}
       </main>
       <TabBar tab={tab} onTab={go} due={due} />
+      <AppTour />
     </div>
   )
 }

@@ -9,6 +9,7 @@ let fails = 0; const check = (ok, m) => { console.log(ok ? '  ✓' : '  ✗', m)
     console.log(`\n=== ${scenario} ===`)
     const ctx = await b.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1 })
     await ctx.addInitScript(() => {
+      if (!localStorage.getItem('linguaflow:v1')) localStorage.setItem('linguaflow:v1', JSON.stringify({ profile: { onboarded: true, tourDone: true, checklistHidden: true } }))
       window.__said = []
       const synth = { speaking: false, getVoices: () => [], cancel() {}, onvoiceschanged: null, speak(u) { window.__said.push({ text: u.text, pitch: u.pitch }); setTimeout(() => u.onend && u.onend(), 30) } }
       Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true })

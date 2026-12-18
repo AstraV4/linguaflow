@@ -10,6 +10,7 @@ import { promisify } from 'node:util'
 import pg from 'pg'
 import { cleanDays, mergeDays, cleanLessons, mergeLessons, cleanIds, mergeIds } from '../src/lib/days.js'
 import { cleanReview, mergeReview } from '../src/lib/review.js'
+import { cleanProfile, mergeProfile } from '../src/lib/profile.js'
 import { initReminders, reminderApi } from './reminders.js'
 
 const scrypt = promisify(scryptCb)
@@ -118,6 +119,7 @@ function cleanProgress(p) {
     pronDone: cleanIds(p.pronDone, 'pron'),
     dialoguesDone: cleanIds(p.dialoguesDone, 'dialogue'),
     badgesSeen: cleanIds(p.badgesSeen, 'badge'),
+    profile: cleanProfile(p.profile),
     theme: p.theme === 'light' ? 'light' : 'dark',
   }
 }
@@ -138,6 +140,7 @@ function mergeProgress(stored, incoming) {
     pronDone: mergeIds(stored.pronDone, incoming.pronDone, 'pron'),
     dialoguesDone: mergeIds(stored.dialoguesDone, incoming.dialoguesDone, 'dialogue'),
     badgesSeen: mergeIds(stored.badgesSeen, incoming.badgesSeen, 'badge'),
+    profile: mergeProfile(stored.profile, incoming.profile),
     theme: incoming.theme,
   }
 }

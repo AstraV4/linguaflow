@@ -3,6 +3,7 @@
 // Envoi à l'heure choisie par chaque utilisateur (dans son fuseau), seulement si c'est utile.
 import webpush from 'web-push'
 import { reviewStats } from '../src/lib/review.js'
+import { goalXp } from '../src/lib/profile.js'
 
 export const DAILY_GOAL = 50
 const DEFAULT_TZ = 'Europe/Paris'
@@ -71,14 +72,15 @@ export function buildReminder(progress, date) {
   const due = reviewStats(progress?.review || {}, date).due
   let streak = 0
   for (let d = shift(date, -1); days[d]; d = shift(d, -1)) streak++
-  if (today >= DAILY_GOAL && due === 0) return null
+  const goal = progress?.profile ? goalXp(progress.profile) : DAILY_GOAL
+  if (today >= goal && due === 0) return null
   const s = (n) => (n > 1 ? 's' : '')
   if (due > 0 && streak > 0 && today === 0) {
     return { title: `🔥 Ta série de ${streak} jour${s(streak)} est en jeu`, body: `${due} révision${s(due)} t’attend${due > 1 ? 'ent' : ''} : 5 minutes suffisent pour la prolonger.`, url: '/?revision=1#labo' }
   }
   if (due > 0) return { title: `🧠 ${due} révision${s(due)} t’attend${due > 1 ? 'ent' : ''}`, body: 'Flo a préparé tes erreurs à revoir. Quelques minutes suffisent.', url: '/?revision=1#labo' }
   if (streak > 0 && today === 0) return { title: `🔥 Ta série de ${streak} jour${s(streak)} est en jeu`, body: 'Un petit exercice aujourd’hui pour la garder.', url: '/#cours' }
-  return { title: `🎯 Objectif du jour : encore ${DAILY_GOAL - today} XP`, body: 'Une leçon ou un quiz express et c’est fait !', url: '/#cours' }
+  return { title: `🎯 Objectif du jour : encore ${goal - today} XP`, body: 'Une leçon ou un quiz express et c’est fait !', url: '/#cours' }
 }
 
 /* ---------- Envoi ---------- */

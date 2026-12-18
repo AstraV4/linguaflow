@@ -12,6 +12,8 @@ const check = (ok, msg) => { console.log(ok ? '  ✓' : '  ✗', msg); if (!ok) 
 
 // Voix simulée : on note ce qui est dit, et la lecture se termine aussitôt. Micro simulé : il « entend » window.__heard.
 const MOCKS = () => {
+  // Utilisateur ayant déjà fait l'accueil (testé à part : scripts/test-onboarding.cjs).
+  if (!localStorage.getItem('linguaflow:v1')) localStorage.setItem('linguaflow:v1', JSON.stringify({ profile: { onboarded: true, tourDone: true, checklistHidden: true } }))
   window.__said = []
   window.__missing = []
   // Voix enregistrées : on note le texte lu, et la lecture du fichier se termine aussitôt.
