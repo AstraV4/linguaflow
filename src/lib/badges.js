@@ -56,10 +56,13 @@ export const BADGES = [
   { id: 'sommet', cat: 'Débuts', icon: '⛰️', name: 'Sommet', desc: 'Être placé au niveau C1 ou C2', goal: 1, value: (s) => (lv(s.detected) >= 4 ? 1 : 0) },
 ]
 
+const bestDetected = (p) => [p.detected, p.detectedEn, ...Object.values(p.langLevels || {}).map((x) => x?.detected)]
+  .filter((d) => lv(d) >= 0).sort((a, b) => lv(b) - lv(a))[0] || null
 export function statsOf(p) {
   const days = p.days || {}
   return {
-    xp: p.xp || 0, detected: p.detected, learned: p.learned || 0, bestStreak: p.bestStreak || 0,
+    // Test de niveau passé dans n'importe quelle langue : on retient le meilleur résultat.
+    xp: p.xp || 0, detected: bestDetected(p), learned: p.learned || 0, bestStreak: p.bestStreak || 0,
     today: days[dayKey()] || 0, streak: streakOf(days),
     lessons: (p.lessonsDone || []).length, levelComplete: levelComplete(p.lessonsDone || []),
     pron: (p.pronDone || []).length, dialogues: (p.dialoguesDone || []).length,

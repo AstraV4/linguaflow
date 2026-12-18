@@ -34,7 +34,7 @@ const COPY = {
     idiom: { chip: 'Expresión · B1', en: 'Ser pan comido', fr: 'Être du gâteau' },
     pron: { word: 'perro', ipa: '/ˈpero/', tip: '« rr » : r roulé, plusieurs battements de langue.' },
     gap: { chip: 'Phrase à trous · B1', pre: 'Espero que', ans: 'tengas', post: 'un buen día.', rule: 'Esperar que + subjonctif' },
-    picks: [['Je pars de zéro', 'A1'], ['J’ai quelques bases', 'A2'], ['Je veux être à l’aise', 'B1']],
+    picks: [['Je pars de zéro', 'A1'], ['J’ai les bases', 'B1'], ['Je veux devenir bilingue', 'C1']],
   },
 }
 const useCopy = () => COPY[useLang().id] || COPY.en
@@ -155,7 +155,7 @@ function HeroVisual() {
         <button onClick={talk} aria-label={`Faire parler Flo, la mascotte (audio en ${L.label.toLowerCase()})`} className="rounded-full focus-visible:outline-offset-4">
           <Mascot mood={mood} className="h-[210px] w-[190px] drop-shadow-[0_20px_40px_rgba(99,102,241,.35)] sm:h-[290px] sm:w-[260px]" />
         </button>
-        <span className="chip -mt-1 border border-line/10 bg-bg/70 font-semibold backdrop-blur"><span className="grad-text">{L.id === 'es' ? 'A1 → B1' : 'A1 → C2'}</span> · {L.id === 'es' ? 3 : 6} niveaux du CECR</span>
+        <span className="chip -mt-1 border border-line/10 bg-bg/70 font-semibold backdrop-blur"><span className="grad-text">A1 → C2</span> · 6 niveaux du CECR</span>
       </motion.div>
       </div>
 

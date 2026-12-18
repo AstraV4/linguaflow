@@ -45,7 +45,7 @@ const check = (ok, m) => { console.log(ok ? '  ✓' : '  ✗', m); if (!ok) fail
     check(await plan.isVisible().catch(() => false), 'après le test, retour sur « Ton parcours est prêt »')
     const st = await p.evaluate(() => JSON.parse(localStorage.getItem('linguaflow:v1')))
     const det = es ? st.langLevels?.es?.detected : st.detected
-    check(st.lang === (es ? 'es' : 'en') && !!det && (!es || ['A1', 'A2', 'B1'].includes(det)), `langue ${st.lang}, niveau détecté par le test : ${det}`)
+    check(st.lang === (es ? 'es' : 'en') && !!det && ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(det), `langue ${st.lang}, niveau détecté par le test : ${det}`)
     await p.screenshot({ path: `${out}onb-${mode}-plan.png` })
     await p.getByRole('dialog').getByRole('button', { name: /Commencer ma première leçon/ }).click(); await p.waitForTimeout(800)
     let s2 = await p.evaluate(() => JSON.parse(localStorage.getItem('linguaflow:v1')).profile)

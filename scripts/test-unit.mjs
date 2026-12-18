@@ -77,15 +77,18 @@ t('listes synchronisées', () => {
 })
 t('espagnol : intégrité du contenu', () => {
   const C = content('es')
-  assert.deepEqual(C.LEVEL_IDS, ['A1', 'A2', 'B1'])
-  assert.equal(C.COURSE_COUNT, 24)
+  assert.deepEqual(C.LEVEL_IDS, ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
+  assert.equal(C.COURSE_COUNT, 48)
+  for (const L of C.LEVEL_IDS) assert.equal(C.COURSE[L].map((l) => l.type[0]).join(''), 'ggggvvee', L)
+  assert.equal(new Set(C.PRONUNCIATION.map((p) => p.text)).size, C.PRONUNCIATION.length)
   const lessonIds = Object.values(C.COURSE).flat().map((l) => l.id)
   assert.equal(new Set(lessonIds).size, lessonIds.length)
   assert.deepEqual(cleanLessons(lessonIds).length, lessonIds.length, 'identifiants de leçons acceptés par la synchronisation')
   const enIds = new Set(Object.values(content('en').COURSE).flat().map((l) => l.id))
-  assert.ok(lessonIds.every((id) => !enIds.has(id) && /^[AB][12]-es-/.test(id)))
+  assert.ok(lessonIds.every((id) => !enIds.has(id) && /^[ABC][12]-es-/.test(id)))
   for (const L of C.LEVEL_IDS) {
     assert.ok(C.FLASHCARDS[L].length >= 10 && C.QUIZ[L].length >= 10 && C.PLACEMENT[L].length >= 4, L)
+    assert.ok(C.LEVELS.find((x) => x.id === L)?.phrase?.en, `phrase ${L}`)
     for (const q of C.QUIZ[L]) { assert.ok(q.answer >= 0 && q.answer < q.options.length && q.q.includes('___'), q.q); assert.equal(new Set(q.options).size, q.options.length, q.q) }
     for (const c of C.FLASHCARDS[L]) {
       assert.ok(c.en && c.fr && c.ex && /^\/.+\/$/.test(c.ipa), c.en)
@@ -96,7 +99,8 @@ t('espagnol : intégrité du contenu', () => {
     for (const q of C.QUIZ[L]) assert.ok(cleanReview({ [keys.quiz(L, q.q, 'es')]: [0, '2026-01-01', 1] })[keys.quiz(L, q.q, 'es')])
   }
   for (const l of Object.values(C.COURSE).flat()) for (const q of l.quiz) assert.ok(q.a >= 0 && q.a < q.o.length && new Set(q.o).size === q.o.length, l.id)
-  assert.equal(C.DIALOGUES.length, 6)
+  assert.equal(C.DIALOGUES.length, 12)
+  for (const L of C.LEVEL_IDS) assert.equal(C.DIALOGUES.filter((d) => d.level === L).length, 2, L)
   const allDlg = ALL_LANGS.flatMap((lg) => content(lg).DIALOGUES.map((d) => d.id))
   assert.equal(new Set(allDlg).size, allDlg.length, 'identifiants de dialogues uniques entre langues')
   for (const d of C.DIALOGUES) {
@@ -114,7 +118,8 @@ t('espagnol : intégrité du contenu', () => {
 })
 t('espagnol : langue, voix et comparaison vocale', () => {
   assert.equal(cleanLang('es'), 'es'); assert.equal(cleanLang('de'), 'en'); assert.equal(cleanLang(undefined), 'en')
-  assert.deepEqual(cleanLangLevels({ es: { level: 'C2', detected: 'B1' } }), { es: { level: 'A1', detected: 'B1' } })
+  assert.deepEqual(cleanLangLevels({ es: { level: 'C2', detected: 'B1' } }), { es: { level: 'C2', detected: 'B1' } })
+  assert.deepEqual(cleanLangLevels({ es: { level: 'D1', detected: 'Z' } }), { es: { level: 'A1', detected: null } })
   assert.deepEqual(mergeLangLevels({ es: { level: 'A2', detected: 'A2' } }, { es: { level: 'B1', detected: null } }), { es: { level: 'B1', detected: 'A2' } })
   assert.deepEqual(LANGS.es.accents, ['ES'])
   assert.equal(voiceFor('ES', 'm'), 'em_alex'); assert.equal(voiceFor('ES'), 'ef_dora')
@@ -143,5 +148,7 @@ t('badges multilingues', () => {
   assert.equal(b.find((x) => x.id === 'lecons-toutes').v, Math.floor(100 * A1.length / C.COURSE_COUNT))
   assert.ok(badgeList({ dialoguesDone: C.DIALOGUES.map((d) => d.id) }).find((x) => x.id === 'dialogue-tous').earned)
   assert.ok(badgeList({ pronDone: C.PRON_LESSONS.map((d) => d.id) }).find((x) => x.id === 'pron-toutes').earned)
+  const es = badgeList({ langLevels: { es: { level: 'C1', detected: 'C1' } } })
+  assert.ok(es.find((x) => x.id === 'boussole').earned && es.find((x) => x.id === 'sommet').earned, 'le test de niveau en espagnol compte')
 })
 console.log(`\n${n} tests réussis`)

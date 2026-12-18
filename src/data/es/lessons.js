@@ -1,4 +1,4 @@
-// Leçons d'espagnol (Espagne) A1 à B1 : 4 de grammaire, 2 de vocabulaire, 2 d'expressions par niveau.
+// Leçons d'espagnol (Espagne) A1 à C2 : 4 de grammaire, 2 de vocabulaire, 2 d'expressions par niveau.
 // Même format que l'anglais : exemples [espagnol, français], erreur typique [fausse, correcte], quiz.
 
 export const LESSONS_ES = {
@@ -269,6 +269,276 @@ export const LESSONS_ES = {
         { q: '« Faire une gaffe » :', o: ['meter la pata', 'meter la mano', 'tomar el pelo'], a: 0, why: 'Meter la pata = faire une gaffe.' },
         { q: '« Être dans la lune » :', o: ['estar en la luna', 'estar en las nubes', 'estar en el cielo'], a: 1, why: 'En espagnol, on est « dans les nuages ».' },
         { q: '« Ser pan comido » veut dire :', o: ['avoir faim', 'être très facile', 'être fauché'], a: 1, why: 'Pan comido = du gâteau, très facile.' },
+      ],
+    },
+  ],
+  B2: [
+    {
+      type: 'grammaire', title: 'L’hypothèse : si + subjonctif imparfait',
+      rule: 'Pour une hypothèse peu probable ou irréelle au présent : si + subjonctif imparfait, puis conditionnel (si tuviera tiempo, viajaría más). Le subjonctif imparfait se forme sur la 3e personne du pluriel du passé simple : tuvieron → tuviera, fueron → fuera. Jamais de conditionnel juste après si.',
+      examples: [['Si tuviera dinero, me compraría una casa en la playa.', 'Si j’avais de l’argent, je m’achèterais une maison à la plage.'], ['Si fuera tú, aceptaría el trabajo.', 'Si j’étais toi, j’accepterais le travail.'], ['¿Qué harías si te tocara la lotería?', 'Que ferais-tu si tu gagnais au loto ?']],
+      mistake: ['Si tendría tiempo, iría.', 'Si tuviera tiempo, iría.'],
+      quiz: [
+        { q: '« Si je pouvais » :', o: ['si podría', 'si pudiera', 'si puedo'], a: 1, why: 'Après si : subjonctif imparfait, jamais de conditionnel.' },
+        { q: 'Subjonctif imparfait de hacer (yo) :', o: ['hiciera', 'hacera', 'haría'], a: 0, why: 'Hicieron → hiciera.' },
+        { q: '« Si tu venais, je serais content » :', o: ['Si vinieras, estaría contento.', 'Si vendrías, estaría contento.', 'Si vinieras, estaré contento.'], a: 0, why: 'Si + subjonctif imparfait, puis conditionnel.' },
+      ],
+    },
+    {
+      type: 'grammaire', title: 'Cuando + subjonctif pour parler du futur',
+      rule: 'Après cuando, en cuanto (dès que), hasta que (jusqu’à ce que), une action future se met au subjonctif présent, jamais au futur : cuando llegues, en cuanto pueda. Pour une habitude ou un fait passé, on garde l’indicatif : cuando llego a casa, me ducho. Antes de que exige toujours le subjonctif.',
+      examples: [['Cuando termine la carrera, viajaré por Sudamérica.', 'Quand je finirai mes études, je voyagerai en Amérique du Sud.'], ['Te llamo en cuanto llegue.', 'Je t’appelle dès que j’arrive.'], ['Cuando era niño, veraneaba en Galicia.', 'Quand j’étais enfant, je passais l’été en Galice.']],
+      mistake: ['Cuando tendré tiempo, te visitaré.', 'Cuando tenga tiempo, te visitaré.'],
+      quiz: [
+        { q: '« Quand tu seras grand » :', o: ['cuando serás mayor', 'cuando seas mayor', 'cuando eres mayor'], a: 1, why: 'Action future après cuando : subjonctif présent.' },
+        { q: '« Attends jusqu’à ce qu’il arrive » :', o: ['Espera hasta que llega.', 'Espera hasta que llegue.', 'Espera hasta que llegará.'], a: 1, why: 'Hasta que + action future : subjonctif.' },
+        { q: 'Habitude : « Quand je rentre, je dîne » :', o: ['Cuando llego a casa, ceno.', 'Cuando llegue a casa, ceno.', 'Cuando llegaré a casa, ceno.'], a: 0, why: 'Une habitude : indicatif présent.' },
+      ],
+    },
+    {
+      type: 'grammaire', title: 'Creo que ou no creo que ?',
+      rule: 'Creo que, pienso que, me parece que + indicatif : on affirme. À la forme négative, no creo que, no pienso que + subjonctif : on doute (no creo que venga). Les verbes de sentiment ou de volonté (me alegra que, quiero que, me molesta que) prennent toujours le subjonctif.',
+      examples: [['Creo que tienes razón.', 'Je crois que tu as raison.'], ['No creo que tengas razón.', 'Je ne crois pas que tu aies raison.'], ['Me alegra que hayas venido.', 'Je suis content que tu sois venu.']],
+      mistake: ['Creo que tengas razón.', 'Creo que tienes razón.'],
+      quiz: [
+        { q: '« Je ne pense pas qu’il pleuve » :', o: ['No pienso que llueve.', 'No pienso que llueva.', 'No pienso que lloverá.'], a: 1, why: 'Verbe d’opinion à la forme négative : subjonctif.' },
+        { q: '« Il me semble que c’est cher » :', o: ['Me parece que es caro.', 'Me parece que sea caro.', 'Me parece que esté caro.'], a: 0, why: 'Opinion affirmative : indicatif.' },
+        { q: '« Je veux que tu viennes » :', o: ['Quiero que vienes.', 'Quiero que vengas.', 'Quiero venir tú.'], a: 1, why: 'Volonté : subjonctif.' },
+      ],
+    },
+    {
+      type: 'grammaire', title: 'Le passif et le « se » impersonnel',
+      rule: 'Passif avec ser + participe accordé : la ley fue aprobada en 2020. Il s’emploie surtout à l’écrit. À l’oral, on préfère la passive avec se : se venden pisos, se habla inglés. Le verbe s’accorde avec le nom : se vende un piso, se venden pisos. Se sert aussi à dire « on » : en España se cena tarde.',
+      examples: [['El puente fue construido en 1890.', 'Le pont a été construit en 1890.'], ['Se alquilan habitaciones.', 'Chambres à louer.'], ['En España se cena tarde.', 'En Espagne, on dîne tard.']],
+      mistake: ['Se vende pisos.', 'Se venden pisos.'],
+      quiz: [
+        { q: '« On parle anglais » :', o: ['Se habla inglés.', 'Se hablan inglés.', 'Se hablamos inglés.'], a: 0, why: 'Inglés est singulier : se habla.' },
+        { q: '« Les billets ont été vendus » :', o: ['Los billetes fueron vendidos.', 'Los billetes fueron vendido.', 'Los billetes fue vendidos.'], a: 0, why: 'Ser et le participe s’accordent avec billetes.' },
+        { q: '« Appartements à louer » :', o: ['Se alquila pisos.', 'Se alquilan pisos.', 'Se alquilen pisos.'], a: 1, why: 'Le verbe s’accorde avec pisos (pluriel).' },
+      ],
+    },
+    {
+      type: 'vocabulaire', title: 'Le monde du travail',
+      rule: 'El currículum (le CV), la entrevista de trabajo, el puesto (le poste), el sueldo (le salaire), la empresa (l’entreprise), el jefe / la jefa, contratar (embaucher), despedir (licencier), dimitir (démissionner), estar en el paro (être au chômage). Attention : licenciarse = obtenir son diplôme.',
+      examples: [['Me han ofrecido un puesto en Barcelona.', 'On m’a proposé un poste à Barcelone.'], ['El sueldo no está mal.', 'Le salaire n’est pas mal.'], ['La empresa ha despedido a diez personas.', 'L’entreprise a licencié dix personnes.']],
+      mistake: ['Me han licenciado de la empresa.', 'Me han despedido de la empresa. (licenciarse = obtenir son diplôme)'],
+      quiz: [
+        { q: '« Licencier » :', o: ['licenciar', 'despedir', 'dimitir'], a: 1, why: 'Despedir. Licenciarse = obtenir son diplôme ; dimitir = démissionner.' },
+        { q: '« Démissionner » :', o: ['dimitir', 'demitir', 'despedirse'], a: 0, why: 'Dimitir. Despedirse = dire au revoir.' },
+        { q: '« Être au chômage » (Espagne) :', o: ['estar en el paro', 'estar en la parada', 'estar parando'], a: 0, why: 'Estar en el paro. La parada = l’arrêt (de bus).' },
+      ],
+    },
+    {
+      type: 'vocabulaire', title: 'Société et environnement',
+      rule: 'El medio ambiente (l’environnement), el cambio climático, la contaminación (la pollution), el reciclaje (le recyclage), sostenible (durable), la vivienda (le logement), el alquiler (le loyer, la location), la huelga (la grève), la manifestación, las elecciones.',
+      examples: [['La contaminación en las ciudades es un problema grave.', 'La pollution dans les villes est un problème grave.'], ['Muchos jóvenes no pueden pagar el alquiler.', 'Beaucoup de jeunes ne peuvent pas payer le loyer.'], ['Hay una manifestación por el clima el domingo.', 'Il y a une manifestation pour le climat dimanche.']],
+      mistake: ['Hay que proteger el ambiente medio.', 'Hay que proteger el medio ambiente.'],
+      quiz: [
+        { q: '« Le loyer » :', o: ['el alquiler', 'el alojamiento', 'el lugar'], a: 0, why: 'El alquiler. El alojamiento = l’hébergement.' },
+        { q: '« Faire grève » :', o: ['hacer huelga', 'hacer greva', 'poner huelga'], a: 0, why: 'Hacer huelga (sans article).' },
+        { q: '« Le développement durable » :', o: ['el desarrollo durable', 'el desarrollo sostenible', 'el desarrollo duradero'], a: 1, why: 'Desarrollo sostenible. Duradero = qui dure longtemps (un material duradero).' },
+      ],
+    },
+    {
+      type: 'expressions', title: 'Donner son avis et nuancer',
+      rule: 'Desde mi punto de vista (de mon point de vue), en mi opinión, a mi juicio (à mon avis, soutenu), estoy de acuerdo con… (je suis d’accord avec…), no estoy del todo de acuerdo (pas tout à fait d’accord), por un lado… por otro (d’un côté… de l’autre), depende (ça dépend).',
+      examples: [['Desde mi punto de vista, es una buena idea.', 'De mon point de vue, c’est une bonne idée.'], ['No estoy del todo de acuerdo contigo.', 'Je ne suis pas tout à fait d’accord avec toi.'], ['Por un lado es caro, pero por otro es muy práctico.', 'D’un côté c’est cher, mais de l’autre c’est très pratique.']],
+      mistake: ['Soy de acuerdo contigo.', 'Estoy de acuerdo contigo.'],
+      quiz: [
+        { q: '« Je suis d’accord » :', o: ['Soy de acuerdo.', 'Estoy de acuerdo.', 'Tengo acuerdo.'], a: 1, why: 'Estar de acuerdo.' },
+        { q: '« D’un côté… de l’autre » :', o: ['por un lado… por otro', 'en un lado… en otro', 'a un lado… a otro'], a: 0, why: 'Por un lado… por otro (lado).' },
+        { q: '« À mon avis » (soutenu) :', o: ['a mi juicio', 'a mi aviso', 'en mi aviso'], a: 0, why: 'A mi juicio. Un aviso = un avertissement.' },
+      ],
+    },
+    {
+      type: 'expressions', title: 'Expressions imagées du quotidien',
+      rule: 'Estar como una cabra (être un peu fou), no tener pelos en la lengua (ne pas mâcher ses mots), costar un ojo de la cara (coûter les yeux de la tête), meter la pata (faire une gaffe), estar hasta las narices (en avoir ras le bol), tomar el pelo (faire marcher quelqu’un).',
+      examples: [['Mi abuela no tiene pelos en la lengua.', 'Ma grand-mère ne mâche pas ses mots.'], ['Este coche me ha costado un ojo de la cara.', 'Cette voiture m’a coûté les yeux de la tête.'], ['¡Me estás tomando el pelo!', 'Tu te moques de moi !']],
+      mistake: ['He metido el pie.', 'He metido la pata.'],
+      quiz: [
+        { q: '« Faire une gaffe » :', o: ['meter la pata', 'meter el pie', 'poner la mano'], a: 0, why: 'Meter la pata (la patte).' },
+        { q: '« Tomar el pelo » signifie :', o: ['couper les cheveux', 'faire marcher quelqu’un', 'se coiffer'], a: 1, why: 'Tomar el pelo = se moquer gentiment, faire marcher.' },
+        { q: '« J’en ai ras le bol » :', o: ['Estoy hasta las narices.', 'Estoy hasta los ojos.', 'Tengo la nariz llena.'], a: 0, why: 'Estar hasta las narices (familier).' },
+      ],
+    },
+  ],
+  C1: [
+    {
+      type: 'grammaire', title: 'L’irréel du passé',
+      rule: 'Pour une hypothèse ou un regret sur le passé : si + plus-que-parfait du subjonctif (hubiera + participe), puis conditionnel passé (habría + participe) ; à l’oral, on entend aussi hubiera dans les deux parties. Pour un regret : ojalá + hubiera + participe.',
+      examples: [['Si hubiera sabido que venías, habría preparado algo.', 'Si j’avais su que tu venais, j’aurais préparé quelque chose.'], ['Ojalá no le hubiera dicho nada.', 'Si seulement je ne lui avais rien dit.'], ['Si hubiéramos salido antes, no habríamos perdido el tren.', 'Si nous étions partis plus tôt, nous n’aurions pas raté le train.']],
+      mistake: ['Si habría sabido, habría venido.', 'Si hubiera sabido, habría venido.'],
+      quiz: [
+        { q: '« Si tu me l’avais dit » :', o: ['si me lo habrías dicho', 'si me lo hubieras dicho', 'si me lo has dicho'], a: 1, why: 'Après si : plus-que-parfait du subjonctif.' },
+        { q: '« J’aurais aimé » :', o: ['me habría gustado', 'me habré gustado', 'me había gustado'], a: 0, why: 'Conditionnel passé : habría + participe.' },
+        { q: '« Si seulement il était venu ! » :', o: ['¡Ojalá hubiera venido!', '¡Ojalá habría venido!', '¡Ojalá ha venido!'], a: 0, why: 'Regret sur le passé : ojalá + hubiera.' },
+      ],
+    },
+    {
+      type: 'grammaire', title: 'Les relatifs : cuyo, el cual, lo que',
+      rule: 'Cuyo (dont le, dont la) s’accorde avec le nom qui suit : el autor cuya novela… El cual, la cual, los cuales remplacent que après une préposition ou dans un registre soutenu : la razón por la cual… Lo que reprend une idée : lo que necesito es… (ce dont j’ai besoin, c’est…).',
+      examples: [['Es una ciudad cuyos museos son famosos.', 'C’est une ville dont les musées sont célèbres.'], ['Esa es la razón por la cual me fui.', 'C’est la raison pour laquelle je suis parti.'], ['Lo que necesito es descansar.', 'Ce dont j’ai besoin, c’est de me reposer.']],
+      mistake: ['Es el vecino que su hijo es médico.', 'Es el vecino cuyo hijo es médico.'],
+      quiz: [
+        { q: '« La femme dont la fille… » :', o: ['la mujer cuya hija', 'la mujer cuyo hija', 'la mujer que su hija'], a: 0, why: 'Cuya s’accorde avec hija.' },
+        { q: '« Ce que tu dis est vrai » :', o: ['Lo que dices es verdad.', 'Que dices es verdad.', 'El que dices es verdad.'], a: 0, why: 'Ce que = lo que.' },
+        { q: '« Le projet pour lequel je travaille » :', o: ['el proyecto para el cual trabajo', 'el proyecto que trabajo', 'el proyecto cuyo trabajo'], a: 0, why: 'Préposition + el cual.' },
+      ],
+    },
+    {
+      type: 'grammaire', title: 'Aunque, a no ser que, con tal de que',
+      rule: 'Aunque + indicatif = un fait réel (bien que) ; aunque + subjonctif = une hypothèse ou un fait qu’on écarte (même si). A no ser que, a menos que (à moins que), con tal de que, siempre que (à condition que) exigent le subjonctif.',
+      examples: [['Aunque llueve, vamos a salir.', 'Bien qu’il pleuve, nous allons sortir.'], ['Aunque llueva mañana, saldremos.', 'Même s’il pleut demain, nous sortirons.'], ['Te lo presto con tal de que me lo devuelvas.', 'Je te le prête à condition que tu me le rendes.']],
+      mistake: ['A no ser que llueve, iremos.', 'A no ser que llueva, iremos.'],
+      quiz: [
+        { q: '« À moins que tu préfères rester » :', o: ['a no ser que prefieres quedarte', 'a no ser que prefieras quedarte', 'a no ser que preferirás quedarte'], a: 1, why: 'A no ser que + subjonctif.' },
+        { q: 'Fait réel : « Il fait froid, mais je sors quand même » :', o: ['Aunque hace frío, salgo.', 'Aunque haga frío ayer, salgo.', 'Aunque hacer frío, salgo.'], a: 0, why: 'Fait constaté : aunque + indicatif.' },
+        { q: '« À condition que tu sois là » :', o: ['con tal de que estés', 'con tal de que estás', 'con tal que estarás'], a: 0, why: 'Con tal de que + subjonctif.' },
+      ],
+    },
+    {
+      type: 'grammaire', title: 'Le discours rapporté au passé',
+      rule: 'Quand le verbe introducteur est au passé (dijo que, me explicó que), les temps reculent : présent → imparfait (está → estaba), passé composé → plus-que-parfait (ha venido → había venido), futur → conditionnel (vendrá → vendría), impératif → subjonctif imparfait (ven → que viniera). Aquí devient allí, mañana devient al día siguiente.',
+      examples: [['Dijo que estaba cansada.', 'Elle a dit qu’elle était fatiguée.'], ['Me prometió que vendría al día siguiente.', 'Il m’a promis qu’il viendrait le lendemain.'], ['Le pedí que cerrara la puerta.', 'Je lui ai demandé de fermer la porte.']],
+      mistake: ['Me dijo que vendrá al día siguiente.', 'Me dijo que vendría al día siguiente.'],
+      quiz: [
+        { q: '« Il a dit qu’il viendrait » :', o: ['Dijo que vendría.', 'Dijo que vino.', 'Dijo que venga.'], a: 0, why: 'Futur rapporté au passé : conditionnel.' },
+        { q: '« Elle m’a demandé de l’attendre » :', o: ['Me pidió que la esperara.', 'Me pidió que la esperaba.', 'Me pidió que la esperaré.'], a: 0, why: 'Demande rapportée au passé : subjonctif imparfait.' },
+        { q: '« Il a expliqué qu’il avait perdu son portable » :', o: ['Explicó que había perdido el móvil.', 'Explicó que perdía el móvil.', 'Explicó que perderá el móvil.'], a: 0, why: 'Action antérieure : plus-que-parfait.' },
+      ],
+    },
+    {
+      type: 'vocabulaire', title: 'Le langage professionnel',
+      rule: 'La reunión, el orden del día (l’ordre du jour), el plazo (le délai), la fecha límite (la date limite), el presupuesto (le budget ; le devis), la plantilla (l’effectif), el informe (le rapport), llevar a cabo (réaliser), poner en marcha (lancer), cumplir los objetivos (atteindre les objectifs).',
+      examples: [['El plazo termina el viernes.', 'Le délai se termine vendredi.'], ['Tenemos que ajustar el presupuesto.', 'Nous devons ajuster le budget.'], ['Vamos a poner en marcha un nuevo proyecto.', 'Nous allons lancer un nouveau projet.']],
+      mistake: ['He enviado el reporte a la directora.', 'He enviado el informe a la directora. (« reporte » s’entend surtout en Amérique latine)'],
+      quiz: [
+        { q: '« Le délai » :', o: ['el plazo', 'el retraso', 'la plaza'], a: 0, why: 'El plazo. El retraso = le retard ; la plaza = la place.' },
+        { q: '« Le budget ; le devis » :', o: ['el presupuesto', 'el budget', 'la cuenta'], a: 0, why: 'El presupuesto a les deux sens.' },
+        { q: '« L’ordre du jour » :', o: ['el orden del día', 'la orden del día', 'el pedido del día'], a: 0, why: 'El orden (masculin) = l’ordre, le classement ; la orden = un ordre donné.' },
+      ],
+    },
+    {
+      type: 'vocabulaire', title: 'Nuancer avec précision',
+      rule: 'Matizar (nuancer), el matiz (la nuance), plantear (soulever une question), cabe destacar (il convient de souligner), hacer hincapié en (insister sur), en cuanto a (quant à), a raíz de (à la suite de), no obstante (néanmoins), es decir (c’est-à-dire).',
+      examples: [['Me gustaría matizar lo que he dicho.', 'J’aimerais nuancer ce que j’ai dit.'], ['En cuanto al precio, lo hablamos mañana.', 'Quant au prix, nous en parlerons demain.'], ['A raíz de aquel viaje, decidió aprender árabe.', 'À la suite de ce voyage, il a décidé d’apprendre l’arabe.']],
+      mistake: ['En cuanto el precio, es razonable.', 'En cuanto al precio, es razonable. (en cuanto seul = dès que)'],
+      quiz: [
+        { q: '« Quant au salaire » :', o: ['en cuanto al sueldo', 'en cuanto el sueldo', 'cuanto al sueldo'], a: 0, why: 'En cuanto a.' },
+        { q: '« Nuancer » :', o: ['matizar', 'nuanzar', 'colorear'], a: 0, why: 'Matizar, de matiz (nuance).' },
+        { q: '« Néanmoins » :', o: ['no obstante', 'sin obstante', 'no obstáculo'], a: 0, why: 'No obstante, soutenu.' },
+      ],
+    },
+    {
+      type: 'expressions', title: 'Les tics de l’oral espagnol',
+      rule: 'Pues nada (bon, eh bien), o sea (c’est-à-dire, enfin), venga (allez), ¡anda! (ça alors), en plan (genre, familier), menudo + nom (quel… !, souvent ironique), ¡qué fuerte! (c’est dingue !), molar (plaire, familier : me mola).',
+      examples: [['Pues nada, nos vemos mañana.', 'Bon ben, on se voit demain.'], ['¡Menudo día he tenido!', 'Quelle journée j’ai eue !'], ['Me mola mucho tu chaqueta.', 'Elle me plaît beaucoup, ta veste.']],
+      mistake: ['Me mola mucho tus zapatos.', 'Me molan mucho tus zapatos.'],
+      quiz: [
+        { q: '« ¡Qué fuerte! » exprime :', o: ['l’étonnement ou l’indignation', 'la force physique', 'le froid'], a: 0, why: '¡Qué fuerte! = c’est dingue !' },
+        { q: '« Me mola » veut dire :', o: ['ça me plaît', 'ça m’embête', 'ça me fait mal'], a: 0, why: 'Molar = plaire (familier). Molestar = déranger.' },
+        { q: '« Venga, vámonos » :', o: ['Allez, on y va.', 'Viens, on reste.', 'Vendredi, on part.'], a: 0, why: 'Venga = allez (pour encourager ou conclure).' },
+      ],
+    },
+    {
+      type: 'expressions', title: 'Proverbes et refrains',
+      rule: 'Más vale tarde que nunca (mieux vaut tard que jamais), a quien madruga, Dios le ayuda (l’avenir appartient à ceux qui se lèvent tôt), en boca cerrada no entran moscas (le silence est d’or), no hay mal que por bien no venga (à quelque chose malheur est bon), dime con quién andas y te diré quién eres (dis-moi qui tu fréquentes, je te dirai qui tu es).',
+      examples: [['Has llegado tarde, pero más vale tarde que nunca.', 'Tu es en retard, mais mieux vaut tard que jamais.'], ['Me despidieron, pero no hay mal que por bien no venga.', 'On m’a licencié, mais à quelque chose malheur est bon.'], ['Mejor no digas nada: en boca cerrada no entran moscas.', 'Mieux vaut ne rien dire : le silence est d’or.']],
+      mistake: ['Más vale tarde que jamás.', 'Más vale tarde que nunca.'],
+      quiz: [
+        { q: '« L’avenir appartient à ceux qui se lèvent tôt » :', o: ['A quien madruga, Dios le ayuda.', 'Quien duerme, come.', 'El que madruga, pierde.'], a: 0, why: 'Madrugar = se lever tôt.' },
+        { q: '« En boca cerrada no entran moscas » conseille :', o: ['de se taire', 'de manger lentement', 'de fermer les fenêtres'], a: 0, why: 'Mot à mot : dans une bouche fermée, les mouches n’entrent pas.' },
+        { q: '« À quelque chose malheur est bon » :', o: ['No hay mal que por bien no venga.', 'Mal de muchos, consuelo de tontos.', 'Más vale malo conocido que bueno por conocer.'], a: 0, why: 'Les deux autres signifient autre chose.' },
+      ],
+    },
+  ],
+  C2: [
+    {
+      type: 'grammaire', title: 'Le subjonctif dans les tournures figées',
+      rule: 'Formules à redoublement : pase lo que pase (quoi qu’il arrive), digan lo que digan (quoi qu’on en dise), sea como sea (quoi qu’il en soit), quieras o no (que tu le veuilles ou non). Souhaits : ¡que te mejores! (bon rétablissement), ¡quién pudiera…! (si seulement je pouvais…). Ni que + subjonctif imparfait : ¡ni que fuera rico! (comme si j’étais riche !).',
+      examples: [['Pase lo que pase, estaré a tu lado.', 'Quoi qu’il arrive, je serai à tes côtés.'], ['Sea como sea, hay que decidir hoy.', 'Quoi qu’il en soit, il faut décider aujourd’hui.'], ['¡Ni que fuera tu criado!', 'Comme si j’étais ton domestique !']],
+      mistake: ['Pasa lo que pasa, iré.', 'Pase lo que pase, iré.'],
+      quiz: [
+        { q: '« Quoi qu’on en dise » :', o: ['digan lo que digan', 'dicen lo que dicen', 'diga lo que dice'], a: 0, why: 'Redoublement au subjonctif.' },
+        { q: '« Bon rétablissement ! » :', o: ['¡Que te mejores!', '¡Que te mejoras!', '¡Mejorarte!'], a: 0, why: 'Que + subjonctif pour un souhait.' },
+        { q: '« Que tu le veuilles ou non » :', o: ['quieras o no', 'quieres o no', 'querrás o no'], a: 0, why: 'Subjonctif : quieras.' },
+      ],
+    },
+    {
+      type: 'grammaire', title: 'Les périphrases verbales',
+      rule: 'Elles nuancent l’action : llevar + gérondif (durée), seguir + gérondif (continuer), acabar de + infinitif (venir de), volver a + infinitif (refaire), dejar de + infinitif (cesser), estar a punto de (être sur le point de), ponerse a (se mettre à), venir + gérondif (action répétée jusqu’à maintenant).',
+      examples: [['Vuelve a intentarlo.', 'Essaie encore.'], ['Sigue lloviendo en el norte.', 'Il continue de pleuvoir dans le nord.'], ['Vengo diciéndolo desde hace meses.', 'Ça fait des mois que je le dis.']],
+      mistake: ['Continúa a llover.', 'Sigue lloviendo.'],
+      quiz: [
+        { q: '« Il a rappelé » :', o: ['Volvió a llamar.', 'Volvió llamar.', 'Regresó a llamar.'], a: 0, why: 'Volver a + infinitif = refaire.' },
+        { q: '« J’ai arrêté de fumer » :', o: ['Dejé de fumar.', 'Dejé fumar.', 'Quedé de fumar.'], a: 0, why: 'Dejar de + infinitif. Dejar fumar = laisser fumer.' },
+        { q: '« Elle vient de partir » :', o: ['Acaba de salir.', 'Viene de salir.', 'Acaba salir.'], a: 0, why: 'Acabar de = venir de. « Viene de salir » est un gallicisme.' },
+      ],
+    },
+    {
+      type: 'grammaire', title: 'Leísmo, laísmo : la norme',
+      rule: 'Norme : lo, la, los, las pour le complément d’objet direct ; le, les pour l’indirect. Le leísmo de personne masculine au singulier (a Juan le vi) est admis par la RAE. Le laísmo (la dije la verdad), fréquent à Madrid et en Castille, est considéré comme fautif : on dit le dije la verdad.',
+      examples: [['A María le regalé un libro.', 'J’ai offert un livre à María.'], ['El libro lo compré ayer.', 'Le livre, je l’ai acheté hier.'], ['A tu hermano lo vi en el metro.', 'Ton frère, je l’ai vu dans le métro.']],
+      mistake: ['La dije que viniera.', 'Le dije que viniera.'],
+      quiz: [
+        { q: '« Je lui ai dit la vérité » (à elle) :', o: ['Le dije la verdad.', 'La dije la verdad.', 'Lo dije la verdad.'], a: 0, why: 'Objet indirect : le, même au féminin. « La dije » est un laísmo.' },
+        { q: '« Les clés, je les ai perdues » :', o: ['Las llaves las perdí.', 'Las llaves les perdí.', 'Las llaves los perdí.'], a: 0, why: 'Objet direct féminin pluriel : las.' },
+        { q: 'Forme admise par la RAE pour « J’ai vu Pedro » :', o: ['A Pedro le vi.', 'A Pedro la vi.', 'A Pedro les vi.'], a: 0, why: 'Leísmo de personne masculine au singulier : admis (lo vi est aussi correct).' },
+      ],
+    },
+    {
+      type: 'grammaire', title: 'Futur et conditionnel de probabilité',
+      rule: 'Le futur exprime une supposition sur le présent : serán las ocho (il doit être huit heures), ¿dónde estará Juan? (où peut bien être Juan ?). Le futur antérieur, une supposition sur un passé récent : se habrá perdido. Le conditionnel, une supposition sur le passé : tendría veinte años (il devait avoir vingt ans).',
+      examples: [['No contesta; estará durmiendo.', 'Il ne répond pas ; il doit dormir.'], ['Cuando se casó, tendría unos treinta años.', 'Quand elle s’est mariée, elle devait avoir une trentaine d’années.'], ['Se habrá olvidado de la cita.', 'Il a dû oublier le rendez-vous.']],
+      mistake: ['Debe de ser las ocho.', 'Deben de ser las ocho. (ou : Serán las ocho.)'],
+      quiz: [
+        { q: '« Il doit être malade » (supposition) :', o: ['Estará enfermo.', 'Será enfermo.', 'Estuvo enfermo.'], a: 0, why: 'Futur de probabilité ; un état passager se dit avec estar.' },
+        { q: '« Il devait être minuit » :', o: ['Sería medianoche.', 'Será medianoche ayer.', 'Es medianoche.'], a: 0, why: 'Supposition sur le passé : conditionnel.' },
+        { q: '« Elle a dû se perdre » :', o: ['Se habrá perdido.', 'Se perderá.', 'Se perdía.'], a: 0, why: 'Supposition sur un passé récent : futur antérieur.' },
+      ],
+    },
+    {
+      type: 'vocabulaire', title: 'Registre soutenu et littéraire',
+      rule: 'Soslayar (éluder), desdeñar (dédaigner), a la postre (en fin de compte), sin ambages (sans détours), acaso (peut-être, littéraire), no en vano (ce n’est pas pour rien que), harto (fort, très : harto difícil ; ou excédé : estoy harto).',
+      examples: [['Habló sin ambages de la crisis.', 'Il a parlé sans détours de la crise.'], ['No en vano la llaman la ciudad de la luz.', 'Ce n’est pas pour rien qu’on l’appelle la ville lumière.'], ['El asunto resultó harto complicado.', 'L’affaire s’est révélée fort compliquée.']],
+      mistake: ['Habló sin ambajes.', 'Habló sin ambages.'],
+      quiz: [
+        { q: '« Sans détours » :', o: ['sin ambages', 'sin embargos', 'sin amagos'], a: 0, why: 'Sin ambages. Sin embargo = cependant.' },
+        { q: '« En fin de compte » (littéraire) :', o: ['a la postre', 'a la postal', 'al postre'], a: 0, why: 'A la postre. Al postre = au dessert !' },
+        { q: '« Estoy harto » signifie :', o: ['j’en ai assez', 'je suis très heureux', 'je suis très fort'], a: 0, why: 'Estar harto (de) = en avoir assez.' },
+      ],
+    },
+    {
+      type: 'vocabulaire', title: 'L’argot d’Espagne',
+      rule: 'Pour comprendre la rue : guay (génial), currar / el curro (bosser / le boulot), la pasta (le fric), flipar (halluciner ; adorer), el tío / la tía (le mec / la nana), chungo (louche, mal parti), un pavo (un euro, familier), mogollón (plein, beaucoup). À éviter à l’écrit et dans un cadre formel.',
+      examples: [['Mañana no curro, ¡qué guay!', 'Demain je ne bosse pas, trop bien !'], ['Ese bar tiene pinta chunga.', 'Ce bar a l’air louche.'], ['Había mogollón de gente en el concierto.', 'Il y avait plein de monde au concert.']],
+      mistake: ['(Lettre de motivation) Me flipa vuestra empresa.', 'Me interesa mucho su empresa.'],
+      quiz: [
+        { q: '« Bosser » :', o: ['currar', 'curar', 'correr'], a: 0, why: 'Currar. Curar = soigner ; correr = courir.' },
+        { q: '« Chungo » veut dire :', o: ['louche, mal parti', 'drôle', 'rapide'], a: 0, why: 'Chungo = mauvais, douteux.' },
+        { q: '« Cinco pavos » :', o: ['cinq euros (familier)', 'cinq paons', 'cinq minutes'], a: 0, why: 'Un pavo = un euro en argot.' },
+      ],
+    },
+    {
+      type: 'expressions', title: 'Expressions idiomatiques avancées',
+      rule: 'Andarse por las ramas (tourner autour du pot), dar gato por liebre (tromper sur la marchandise), no dar pie con bola (tout faire de travers), echar leña al fuego (jeter de l’huile sur le feu), ser la gota que colma el vaso (la goutte d’eau qui fait déborder le vase), tirar la casa por la ventana (dépenser sans compter).',
+      examples: [['Deja de andarte por las ramas y dime la verdad.', 'Arrête de tourner autour du pot et dis-moi la vérité.'], ['Para la boda tiraron la casa por la ventana.', 'Pour le mariage, ils ont dépensé sans compter.'], ['Hoy no doy pie con bola.', 'Aujourd’hui, je fais tout de travers.']],
+      mistake: ['Echar aceite al fuego.', 'Echar leña al fuego.'],
+      quiz: [
+        { q: '« Tourner autour du pot » :', o: ['andarse por las ramas', 'dar vueltas al pote', 'andar por el bosque'], a: 0, why: 'Mot à mot : se promener dans les branches.' },
+        { q: '« Dar gato por liebre » :', o: ['tromper sur la marchandise', 'donner sa langue au chat', 'courir deux lièvres à la fois'], a: 0, why: 'Mot à mot : donner du chat pour du lièvre.' },
+        { q: '« La goutte d’eau qui fait déborder le vase » :', o: ['la gota que colma el vaso', 'la gota que rebosa el jarrón', 'el agua que llena el vaso'], a: 0, why: 'Colmar = remplir à ras bord.' },
+      ],
+    },
+    {
+      type: 'expressions', title: 'Ironie et sous-entendus',
+      rule: 'L’ironie passe souvent par l’antiphrase : ¡genial, lo que me faltaba! (génial, il ne manquait plus que ça), ¡menudo favor me has hecho! (tu m’as bien rendu service…). Pour adoucir : no es que sea muy puntual (il n’est pas franchement ponctuel). Pour sous-entendre : tú verás (c’est toi qui vois), allá tú (libre à toi), ya si eso… (on verra, refus poli).',
+      examples: [['—Este domingo hay que trabajar. —¡Genial, lo que me faltaba!', '— Ce dimanche, il faut travailler. — Génial, il ne manquait plus que ça !'], ['No es que sea muy puntual, la verdad.', 'Disons qu’il n’est pas franchement ponctuel.'], ['Si quieres ir en coche con esta nieve, allá tú.', 'Si tu veux prendre la voiture avec cette neige, libre à toi.']],
+      mistake: ['¡Lo que me faltaba! (pour remercier sincèrement)', '¡Muchas gracias, era justo lo que necesitaba!'],
+      quiz: [
+        { q: '« ¡Lo que me faltaba! » exprime :', o: ['l’exaspération ironique', 'la gratitude', 'la surprise joyeuse'], a: 0, why: 'Il ne manquait plus que ça !' },
+        { q: '« Allá tú » signifie :', o: ['libre à toi (je t’aurai prévenu)', 'va là-bas', 'à toi de jouer'], a: 0, why: 'On se dégage de la responsabilité.' },
+        { q: '« Ya si eso te llamo » suggère :', o: ['un refus poli, sans engagement', 'une promesse ferme', 'une menace'], a: 0, why: 'Formule vague qui, souvent, n’engage à rien.' },
       ],
     },
   ],

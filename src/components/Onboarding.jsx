@@ -105,7 +105,7 @@ export function Onboarding() {
         {Object.values(LANGS).map((x, i) => (
           <Choice key={x.id} on={lang === x.id} onClick={() => setLang(x.id)}>
             <span className="text-3xl" aria-hidden>{x.flag}</span>
-            <span><span className="block font-semibold" {...(i === 0 ? { 'data-autofocus': true } : {})}>{x.label}</span><span className="block text-xs text-muted">{x.id === 'en' ? 'Du niveau A1 au C2, accent américain ou britannique' : 'Espagnol d’Espagne, du niveau A1 au B1'}</span></span>
+            <span><span className="block font-semibold" {...(i === 0 ? { 'data-autofocus': true } : {})}>{x.label}</span><span className="block text-xs text-muted">{x.id === 'en' ? 'Du niveau A1 au C2, accent américain ou britannique' : 'Espagnol d’Espagne, du niveau A1 au C2'}</span></span>
           </Choice>
         ))}
       </div>

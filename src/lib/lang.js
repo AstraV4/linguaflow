@@ -8,7 +8,7 @@ export const LANGS = {
   es: {
     id: 'es', label: 'Espagnol', flag: '🇪🇸', the: 'l’espagnol', of: 'd’espagnol', adj: 'espagnole', native: 'Español',
     accents: ['ES'], defaultAccent: 'ES', pronAccent: 'ES', recog: { ES: 'es-ES' },
-    hello: 'Hola', levelsNote: 'Niveaux B2 à C2 en préparation.',
+    hello: 'Hola', levelsNote: null,
   },
 }
 export const LANG_IDS = Object.keys(LANGS)
@@ -16,7 +16,7 @@ export const cleanLang = (l) => (LANGS[l] ? l : 'en')
 export const accentLabel = (a) => ({ US: 'américain', UK: 'britannique', ES: 'espagnol (Espagne)' }[a] || a)
 
 // Niveau et résultat du test, par langue autre que l'anglais (l'anglais garde les champs historiques).
-const LEVELS_BY_LANG = { es: ['A1', 'A2', 'B1'] }
+const LEVELS_BY_LANG = { es: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] }
 export function cleanLangLevels(v) {
   const out = {}
   for (const [l, ids] of Object.entries(LEVELS_BY_LANG)) {

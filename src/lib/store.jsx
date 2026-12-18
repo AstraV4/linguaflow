@@ -151,7 +151,7 @@ export function AppProvider({ children }) {
     else setLangLevels((v) => cleanLangLevels({ ...v, [lang]: { ...v[lang], detected: d } }))
   }, [lang])
   const value = {
-    lang, setLang: (l) => setLangState(cleanLang(l)),
+    lang, setLang: (l) => setLangState(cleanLang(l)), langLevels, detectedEn: detected,
     theme, toggleTheme: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
     level: cur.level, setLevel: setCurLevel, detected: cur.detected, setDetected: setCurDetected, xp, addXp, days,
     lessonsDone, completeLesson: (id) => setLessonsDone((l) => mergeLessons(l, [id])),

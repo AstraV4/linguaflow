@@ -48,7 +48,7 @@ export default function Footer() {
       <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5"><Logo /><span className="font-display text-lg font-extrabold">Lingua<span className="grad-text">Flow</span></span></div>
-          <p className="mt-4 max-w-xs text-[15px] text-muted">L’anglais du A1 au C2 et l’espagnol du A1 au B1, pensés pour les francophones. Court, beau, efficace.</p>
+          <p className="mt-4 max-w-xs text-[15px] text-muted">L’anglais et l’espagnol du A1 au C2, pensés pour les francophones. Court, beau, efficace.</p>
           <div className="mt-5"><ThemeToggle /></div>
         </div>
         <div>

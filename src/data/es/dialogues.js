@@ -1,4 +1,4 @@
-// Dialogues audio en espagnol (Espagne), 2 par niveau de A1 à B1. Même format que l'anglais.
+// Dialogues audio en espagnol (Espagne), 2 par niveau de A1 à C2. Même format que l'anglais.
 // Les identifiants « dlg-es-… » sont déclarés comme scénarios du coach dans src/lib/prompt.js.
 
 export const DIALOGUES_ES = [
@@ -133,5 +133,140 @@ export const DIALOGUES_ES = [
       { q: 'Que doit envoyer Sarah ?', o: ['Son passeport', 'Son contrat de travail', 'Une lettre de motivation'], a: 1, why: '« Necesito que me envíe su contrato de trabajo. »' },
     ],
     roleplay: { learner: 'Sarah, la locataire', partner: 'a landlord in Valencia showing a flat for rent to a prospective tenant, using usted', opener: 'Pase, pase. Este es el salón. ¿Qué le parece?' },
+  },
+
+  /* ---------- B2 ---------- */
+  {
+    id: 'es-trabajo', level: 'B2', title: 'La entrevista de trabajo', fr: 'Passer un entretien d’embauche',
+    voices: { A: 'f', B: 'm' }, speakers: { A: 'Directora de RR. HH.', B: 'Thomas' },
+    lines: [
+      ['A', 'Buenos días, Thomas. Siéntese, por favor. ¿Ha encontrado bien la oficina?', 'Bonjour Thomas. Asseyez-vous, je vous en prie. Vous avez trouvé le bureau facilement ?'],
+      ['B', 'Sí, sin problema. Muchas gracias por recibirme.', 'Oui, sans problème. Merci beaucoup de me recevoir.'],
+      ['A', 'Cuénteme, ¿por qué le interesa este puesto?', 'Racontez-moi : pourquoi ce poste vous intéresse-t-il ?'],
+      ['B', 'Llevo cinco años trabajando en marketing digital y me gustaría asumir más responsabilidades.', 'Je travaille dans le marketing digital depuis cinq ans et j’aimerais assumer plus de responsabilités.'],
+      ['A', '¿Y qué cree que puede aportar a nuestro equipo?', 'Et que pensez-vous pouvoir apporter à notre équipe ?'],
+      ['B', 'Experiencia internacional: he gestionado campañas en Francia y en Bélgica.', 'Une expérience internationale : j’ai géré des campagnes en France et en Belgique.'],
+      ['A', 'Muy interesante. Si consiguiera el puesto, ¿estaría dispuesto a viajar?', 'Très intéressant. Si vous obteniez le poste, seriez-vous prêt à voyager ?'],
+      ['B', 'Por supuesto, siempre que no sea todas las semanas.', 'Bien sûr, à condition que ce ne soit pas toutes les semaines.'],
+      ['A', 'Entendido. Le llamaremos antes del viernes.', 'Entendu. Nous vous appellerons avant vendredi.'],
+      ['B', 'Perfecto. Quedo a la espera de sus noticias.', 'Parfait. Dans l’attente de vos nouvelles.'],
+    ],
+    phrases: [['Gracias por recibirme.', 'Merci de me recevoir.'], ['Llevo cinco años trabajando en…', 'Je travaille dans… depuis cinq ans.'], ['¿Qué puede aportar?', 'Que pouvez-vous apporter ?'], ['Quedo a la espera de sus noticias.', 'Dans l’attente de vos nouvelles.']],
+    questions: [
+      { q: 'Depuis combien de temps Thomas travaille-t-il dans le marketing ?', o: ['Trois ans', 'Cinq ans', 'Dix ans'], a: 1, why: '« Llevo cinco años trabajando en marketing digital. »' },
+      { q: 'Dans quels pays a-t-il géré des campagnes ?', o: ['En France et en Belgique', 'En Espagne et en France', 'En Belgique et en Suisse'], a: 0, why: '« He gestionado campañas en Francia y en Bélgica. »' },
+      { q: 'Quelle condition pose-t-il pour voyager ?', o: ['Être mieux payé', 'Ne pas partir toutes les semaines', 'Voyager seulement en Europe'], a: 1, why: '« Siempre que no sea todas las semanas. »' },
+    ],
+    roleplay: { learner: 'Thomas, le candidat', partner: 'an HR director in Madrid interviewing the learner for a digital marketing job, using usted and asking about experience, motivation and availability', opener: 'Buenos días. Siéntese, por favor. Cuénteme, ¿por qué le interesa este puesto?' },
+  },
+  {
+    id: 'es-vecinos', level: 'B2', title: 'Una queja al vecino', fr: 'Se plaindre poliment du bruit',
+    voices: { A: 'f', B: 'm2' }, speakers: { A: 'Inès', B: 'Señor Ruiz' },
+    lines: [
+      ['A', 'Buenas tardes. Perdone que le moleste, soy la vecina del tercero.', 'Bonsoir. Excusez-moi de vous déranger, je suis la voisine du troisième.'],
+      ['B', 'Ah, hola. ¿Pasa algo?', 'Ah, bonsoir. Il y a un problème ?'],
+      ['A', 'Pues, verá, anoche había mucho ruido y no pude dormir hasta las tres.', 'Eh bien, voyez-vous, hier soir il y avait beaucoup de bruit et je n’ai pas pu dormir avant trois heures.'],
+      ['B', 'Vaya, lo siento muchísimo. Era el cumpleaños de mi hijo.', 'Oh, je suis vraiment désolé. C’était l’anniversaire de mon fils.'],
+      ['A', 'Lo entiendo, pero es que entro a trabajar a las siete.', 'Je comprends, mais c’est que je commence le travail à sept heures.'],
+      ['B', 'Tiene toda la razón. No volverá a pasar.', 'Vous avez tout à fait raison. Ça ne se reproduira pas.'],
+      ['A', 'Se lo agradezco. Si algún día hacen otra fiesta, avísenme y me organizo.', 'Je vous en remercie. Si un jour vous refaites une fête, prévenez-moi et je m’organiserai.'],
+      ['B', 'Hecho. Y si necesita cualquier cosa, ya sabe dónde estamos.', 'C’est entendu. Et si vous avez besoin de quoi que ce soit, vous savez où nous trouver.'],
+    ],
+    phrases: [['Perdone que le moleste.', 'Excusez-moi de vous déranger.'], ['Pues, verá…', 'Eh bien, voyez-vous…'], ['No volverá a pasar.', 'Ça ne se reproduira pas.'], ['Se lo agradezco.', 'Je vous en remercie.']],
+    questions: [
+      { q: 'Pourquoi Inès vient-elle voir son voisin ?', o: ['Pour une fuite d’eau', 'À cause du bruit de la veille', 'Pour emprunter quelque chose'], a: 1, why: '« Anoche había mucho ruido. »' },
+      { q: 'Que fêtait le voisin ?', o: ['Son mariage', 'L’anniversaire de son fils', 'Un match de football'], a: 1, why: '« Era el cumpleaños de mi hijo. »' },
+      { q: 'À quelle heure Inès commence-t-elle le travail ?', o: ['À six heures', 'À sept heures', 'À huit heures'], a: 1, why: '« Entro a trabajar a las siete. »' },
+    ],
+    roleplay: { learner: 'Inès, la voisine', partner: 'Mr. Ruiz, a neighbour in a Madrid apartment building who threw a noisy party last night; he is apologetic but a little defensive, and uses usted', opener: 'Ah, hola. ¿Pasa algo?' },
+  },
+
+  /* ---------- C1 ---------- */
+  {
+    id: 'es-reunion', level: 'C1', title: 'Una reunión de equipo', fr: 'Négocier un délai en réunion',
+    voices: { A: 'm', B: 'f' }, speakers: { A: 'Álvaro', B: 'Claire' },
+    lines: [
+      ['A', 'Bueno, vamos al grano: el cliente quiere la campaña para el día quince.', 'Bon, allons droit au but : le client veut la campagne pour le 15.'],
+      ['B', 'Me temo que es un plazo muy ajustado. Nos faltan los textos definitivos.', 'Je crains que ce soit un délai très serré. Il nous manque les textes définitifs.'],
+      ['A', '¿Y si contratamos a un redactor externo?', 'Et si on engageait un rédacteur externe ?'],
+      ['B', 'Podría ser, siempre y cuando el presupuesto lo permita.', 'Ça pourrait se faire, à condition que le budget le permette.'],
+      ['A', 'El presupuesto está bastante justo, la verdad.', 'Le budget est assez serré, à vrai dire.'],
+      ['B', 'Entonces propongo que pidamos una semana más. Prefiero entregar tarde que entregar mal.', 'Alors je propose que nous demandions une semaine de plus. Je préfère livrer en retard que livrer un travail bâclé.'],
+      ['A', 'Tiene sentido. Pero habrá que justificarlo muy bien.', 'C’est logique. Mais il faudra très bien le justifier.'],
+      ['B', 'Déjamelo a mí. Esta tarde preparo un informe con los motivos.', 'Laisse-moi faire. Cet après-midi, je prépare un rapport avec les raisons.'],
+      ['A', 'De acuerdo. Lo comentamos mañana a primera hora.', 'D’accord. On en reparle demain à la première heure.'],
+    ],
+    phrases: [['Vamos al grano.', 'Allons droit au but.'], ['un plazo muy ajustado', 'un délai très serré'], ['siempre y cuando…', 'à condition que…'], ['a primera hora', 'à la première heure']],
+    questions: [
+      { q: 'Pour quand le client veut-il la campagne ?', o: ['Le 5', 'Le 15', 'Le 25'], a: 1, why: '« Para el día quince. »' },
+      { q: 'Pourquoi le rédacteur externe pose-t-il problème ?', o: ['Il n’est pas disponible', 'Le budget est serré', 'Le client n’en veut pas'], a: 1, why: '« El presupuesto está bastante justo. »' },
+      { q: 'Que propose Claire ?', o: ['Demander une semaine de plus', 'Travailler le week-end', 'Annuler la campagne'], a: 0, why: '« Propongo que pidamos una semana más. »' },
+    ],
+    roleplay: { learner: 'Claire, cheffe de projet', partner: 'Álvaro, a demanding but fair team manager at a Madrid advertising agency, discussing a tight deadline and a limited budget with a colleague, using tú', opener: 'Bueno, vamos al grano: el cliente quiere la campaña para el día quince. ¿Llegamos?' },
+  },
+  {
+    id: 'es-debate', level: 'C1', title: 'Un debate sobre el turismo', fr: 'Débattre du tourisme de masse',
+    voices: { A: 'f', B: 'm2' }, speakers: { A: 'Marta', B: 'Javier' },
+    lines: [
+      ['A', 'Yo creo que el turismo masivo está destrozando el centro de las ciudades.', 'Je crois que le tourisme de masse est en train de détruire le centre des villes.'],
+      ['B', 'Hombre, tampoco hay que exagerar. Genera muchísimos puestos de trabajo.', 'Enfin, il ne faut pas exagérer non plus. Il crée énormément d’emplois.'],
+      ['A', 'No lo niego, pero los alquileres se han disparado y los vecinos se van.', 'Je ne le nie pas, mais les loyers ont flambé et les habitants s’en vont.'],
+      ['B', 'En eso te doy la razón. El problema son los pisos turísticos, no los turistas.', 'Là-dessus, je te donne raison. Le problème, ce sont les appartements touristiques, pas les touristes.'],
+      ['A', 'Exacto. Habría que limitarlos mucho más.', 'Exactement. Il faudrait les limiter beaucoup plus.'],
+      ['B', 'Ya, pero a raíz de esas medidas, muchos propietarios pierden ingresos.', 'Oui, mais à cause de ces mesures, beaucoup de propriétaires perdent des revenus.'],
+      ['A', 'Es una cuestión de prioridades: ¿la ciudad es para quien vive en ella o para quien la visita?', 'C’est une question de priorités : la ville est-elle à ceux qui y vivent ou à ceux qui la visitent ?'],
+      ['B', 'Visto así, no te falta razón. Aunque la solución no es nada sencilla.', 'Vu comme ça, tu n’as pas tort. Même si la solution n’est pas simple du tout.'],
+    ],
+    phrases: [['Tampoco hay que exagerar.', 'Il ne faut pas exagérer non plus.'], ['En eso te doy la razón.', 'Là-dessus, je te donne raison.'], ['Se han disparado.', 'Ils ont flambé.'], ['No te falta razón.', 'Tu n’as pas tort.']],
+    questions: [
+      { q: 'Quel argument Javier donne-t-il en faveur du tourisme ?', o: ['Il crée beaucoup d’emplois', 'Il embellit la ville', 'Il fait baisser les prix'], a: 0, why: '« Genera muchísimos puestos de trabajo. »' },
+      { q: 'Selon eux, quel est le vrai problème ?', o: ['Les touristes', 'Les appartements touristiques', 'Les hôtels'], a: 1, why: '« El problema son los pisos turísticos, no los turistas. »' },
+      { q: 'Qu’est-il arrivé aux loyers ?', o: ['Ils ont baissé', 'Ils ont flambé', 'Ils n’ont pas bougé'], a: 1, why: '« Los alquileres se han disparado. »' },
+    ],
+    roleplay: { learner: 'Marta', partner: 'Javier, a friend in Madrid with nuanced opinions who debates mass tourism with the learner, pushing back politely and asking them to justify their arguments, using tú', opener: 'Oye, ¿tú qué piensas del turismo masivo? Yo creo que, en el fondo, es bueno para la economía.' },
+  },
+
+  /* ---------- C2 ---------- */
+  {
+    id: 'es-tertulia', level: 'C2', title: 'Una tertulia literaria', fr: 'Commenter un roman entre amis',
+    voices: { A: 'm', B: 'f' }, speakers: { A: 'Andrés', B: 'Lucie' },
+    lines: [
+      ['A', '¿Qué te pareció la novela? A mí me dejó un poco frío, la verdad.', 'Qu’as-tu pensé du roman ? Moi, il m’a un peu laissé de marbre, pour être honnête.'],
+      ['B', 'Pues a mí me encantó. Al principio cuesta entrar, pero luego no puedes soltarla.', 'Eh bien moi, je l’ai adoré. Au début, on a du mal à entrer dedans, mais ensuite on ne peut plus le lâcher.'],
+      ['A', 'No sé, me pareció que el autor se andaba demasiado por las ramas.', 'Je ne sais pas, j’ai trouvé que l’auteur tournait trop autour du pot.'],
+      ['B', 'Es que ahí está el quid de la cuestión: lo importante es lo que no se dice.', 'Mais justement, tout est là : l’important, c’est ce qui n’est pas dit.'],
+      ['A', 'Visto así… Aunque el final me pareció precipitado.', 'Vu comme ça… Même si j’ai trouvé la fin précipitée.'],
+      ['B', 'En eso no te quito la razón. Da la impresión de que tenía prisa por acabarla.', 'Là-dessus, je ne te donne pas tort. On a l’impression qu’il était pressé de le finir.'],
+      ['A', 'Sea como sea, ha dado mucho que hablar. Hacía tiempo que no discutíamos tanto por un libro.', 'Quoi qu’il en soit, il a fait beaucoup parler. Ça faisait longtemps qu’on n’avait pas autant débattu d’un livre.'],
+      ['B', 'Eso ya es mérito suyo, ¿no crees?', 'C’est déjà tout à son honneur, tu ne crois pas ?'],
+    ],
+    phrases: [['Me dejó frío.', 'Il m’a laissé de marbre.'], ['Ahí está el quid de la cuestión.', 'Tout est là.'], ['No te quito la razón.', 'Je ne te donne pas tort.'], ['Ha dado mucho que hablar.', 'Il a fait beaucoup parler.']],
+    questions: [
+      { q: 'Qu’a pensé Andrés du roman ?', o: ['Il l’a adoré', 'Il l’a laissé de marbre', 'Il ne l’a pas fini'], a: 1, why: '« Me dejó un poco frío. »' },
+      { q: 'Selon Lucie, qu’est-ce qui compte dans ce roman ?', o: ['L’intrigue policière', 'Ce qui n’est pas dit', 'Le style poétique'], a: 1, why: '« Lo importante es lo que no se dice. »' },
+      { q: 'Sur quel point sont-ils d’accord ?', o: ['La fin est précipitée', 'Le début est trop rapide', 'Les personnages sont faibles'], a: 0, why: '« El final me pareció precipitado. — En eso no te quito la razón. »' },
+    ],
+    roleplay: { learner: 'Lucie', partner: 'Andrés, a well-read friend at a literary discussion group (tertulia) in Madrid, who discusses a novel in refined, idiomatic Spanish with irony and nuance, using tú', opener: 'Bueno, ¿qué te pareció la novela? A mí, sinceramente, me dejó un poco frío.' },
+  },
+  {
+    id: 'es-negociacion', level: 'C2', title: 'Negociar un contrato', fr: 'Négocier les conditions d’un contrat',
+    voices: { A: 'm2', B: 'f' }, speakers: { A: 'Señor Ortega', B: 'Élodie' },
+    lines: [
+      ['A', 'Hemos estudiado su propuesta y, sin ambages, le diré que el precio nos parece elevado.', 'Nous avons étudié votre proposition et, sans détour, je vous dirai que le prix nous paraît élevé.'],
+      ['B', 'Lo entiendo. No obstante, tenga en cuenta que incluye dos años de mantenimiento.', 'Je comprends. Néanmoins, tenez compte du fait qu’il inclut deux ans de maintenance.'],
+      ['A', 'Aun así, la competencia nos ofrece condiciones similares por un quince por ciento menos.', 'Malgré tout, la concurrence nous propose des conditions similaires pour quinze pour cent de moins.'],
+      ['B', 'Si se comprometieran a un contrato de tres años, podríamos rebajar un diez por ciento.', 'Si vous vous engagiez sur un contrat de trois ans, nous pourrions baisser de dix pour cent.'],
+      ['A', 'Es una oferta interesante. ¿Y los plazos de entrega?', 'C’est une offre intéressante. Et les délais de livraison ?'],
+      ['B', 'Nos ceñiríamos a los que ustedes fijen, siempre que nos avisen con un mes de antelación.', 'Nous respecterions ceux que vous fixerez, à condition que vous nous préveniez un mois à l’avance.'],
+      ['A', 'Me parece razonable. Lo consultaré con la dirección y le daré una respuesta en breve.', 'Cela me semble raisonnable. J’en parlerai à la direction et je vous donnerai une réponse sous peu.'],
+      ['B', 'Perfecto. Quedo a su disposición para cualquier aclaración.', 'Parfait. Je reste à votre disposition pour toute précision.'],
+    ],
+    phrases: [['sin ambages', 'sans détour'], ['No obstante…', 'Néanmoins…'], ['con un mes de antelación', 'un mois à l’avance'], ['Quedo a su disposición.', 'Je reste à votre disposition.']],
+    questions: [
+      { q: 'Que reproche M. Ortega à la proposition ?', o: ['Le prix élevé', 'Des délais trop longs', 'L’absence de maintenance'], a: 0, why: '« El precio nos parece elevado. »' },
+      { q: 'Quelle baisse Élodie propose-t-elle ?', o: ['5 %', '10 %', '15 %'], a: 1, why: '« Podríamos rebajar un diez por ciento. »' },
+      { q: 'À quelle condition ?', o: ['Un paiement immédiat', 'Un contrat de trois ans', 'Une commande plus importante'], a: 1, why: '« Si se comprometieran a un contrato de tres años. »' },
+    ],
+    roleplay: { learner: 'Élodie, la commerciale', partner: 'Mr. Ortega, a tough but courteous purchasing director in Madrid negotiating a service contract; he uses usted and sophisticated vocabulary and pushes for a lower price', opener: 'Hemos estudiado su propuesta y, sin ambages, le diré que el precio nos parece elevado.' },
   },
 ]

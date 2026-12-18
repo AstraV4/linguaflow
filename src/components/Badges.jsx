@@ -39,7 +39,7 @@ export function PlayerCard() {
 /* ---------- Grille de badges ---------- */
 export function BadgeGrid() {
   const p = useProgress()
-  const list = useMemo(() => badgeList(p), [p.xp, p.detected, p.learned, p.bestStreak, p.days, p.lessonsDone, p.review, p.pronDone, p.dialoguesDone, p.badgesSeen]) // eslint-disable-line react-hooks/exhaustive-deps
+  const list = useMemo(() => badgeList(p), [p.xp, p.detected, p.learned, p.bestStreak, p.days, p.lessonsDone, p.review, p.pronDone, p.dialoguesDone, p.badgesSeen, p.langLevels, p.detectedEn]) // eslint-disable-line react-hooks/exhaustive-deps
   const earned = list.filter((b) => b.earned).length
   const [sel, setSel] = useState(null)
   const b = list.find((x) => x.id === sel)
@@ -90,7 +90,7 @@ export function Celebrations() {
   const queue = useRef([])
   const timer = useRef(null)
   const ready = account.status !== 'checking'
-  const list = useMemo(() => badgeList(p), [p.xp, p.detected, p.learned, p.bestStreak, p.days, p.lessonsDone, p.review, p.pronDone, p.dialoguesDone, p.badgesSeen]) // eslint-disable-line react-hooks/exhaustive-deps
+  const list = useMemo(() => badgeList(p), [p.xp, p.detected, p.learned, p.bestStreak, p.days, p.lessonsDone, p.review, p.pronDone, p.dialoguesDone, p.badgesSeen, p.langLevels, p.detectedEn]) // eslint-disable-line react-hooks/exhaustive-deps
   const level = playerLevel(p.xp)
 
   const showing = useRef(false)
