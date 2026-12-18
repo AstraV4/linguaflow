@@ -73,3 +73,16 @@ button { -webkit-tap-highlight-color: transparent; }
 @keyframes flo-pulse { 0%, 100% { opacity: 0 } 50% { opacity: 1 } }
 @keyframes flo-spark { 0%, 100% { transform: scale(0); opacity: 0 } 50% { transform: scale(1.2); opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { .flo * { animation: none !important } }
+
+/* ---------- Mode application (ouvert depuis l'écran d'accueil) ---------- */
+.app-mode { overscroll-behavior-y: none; }
+.app-mode body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.app-mode input, .app-mode textarea, .app-mode p, .app-mode li { -webkit-user-select: text; user-select: text; }
+.app-mode button, .app-mode a { touch-action: manipulation; }
+.app-screen section { padding-top: .25rem !important; padding-bottom: 1.25rem !important; }
+.app-screen .section-head { display: none; }
+.pt-safe { padding-top: env(safe-area-inset-top); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.app-screen .wrap { padding-left: 0; padding-right: 0; }
+.app-screen .lesson-aside { display: none; }
+.app-screen .review-intro { display: none; }

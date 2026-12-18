@@ -2,15 +2,21 @@
 <html lang="fr" class="dark">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>LinguaFlow — Apprendre l’anglais du A1 au C2</title>
 <meta name="description" content="Apprenez l’anglais du A1 au C2 : test de niveau gratuit, cours de grammaire, flashcards audio, faux amis, prononciation et coach IA qui corrige vos phrases. Pensé pour les francophones." />
 <meta name="theme-color" content="#090D16" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="apple-mobile-web-app-title" content="LinguaFlow" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="color-scheme" content="dark light" />
+<style>html{background:#090D16}html:not(.dark){background:#F8FAFC}#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:800 22px "Plus Jakarta Sans",Inter,sans-serif;color:#F8FAFC}html:not(.dark) #splash{color:#0F172A}#splash img{width:88px;height:88px;animation:sp 1.2s ease-in-out infinite}@keyframes sp{50%{transform:scale(1.06)}}</style>
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="fr_FR" />
 <meta property="og:site_name" content="LinguaFlow" />
@@ -30,7 +36,7 @@
 <script>try{var s=JSON.parse(localStorage.getItem('linguaflow:v1')||'{}');if(s.theme==='light')document.documentElement.classList.remove('dark')}catch(e){}</script>
 </head>
 <body>
-<div id="root"><p style="font:16px Inter,sans-serif;color:#94a3b8;padding:40px;text-align:center">Chargement de LinguaFlow…</p></div>
+<div id="root"><div id="splash"><img src="favicon.svg" alt="" />LinguaFlow</div></div>
 <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

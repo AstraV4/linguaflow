@@ -10,6 +10,7 @@ import { FLASHCARDS, QUIZ } from '../data/content.js'
 import { COURSE } from '../data/course.js'
 import { slug, reviewStats, dueKeys, pendingKeys, MASTERED, INTERVALS } from '../lib/review.js'
 import { dayKey } from '../lib/days.js'
+import { floRight, floWrong } from '../lib/flo.js'
 
 const SESSION = 15
 const shuffle = (a) => a.map((v, i) => [Math.random(), v, i]).sort((x, y) => x[0] - y[0]).map(([, v, i]) => ({ v, i }))
@@ -122,6 +123,7 @@ export default function Review({ accent }) {
   const answer = (correct) => {
     const key = session.keys[session.i]
     if (!session.practice) { gradeReview(key, correct); if (correct) addXp(5) }
+    if (correct) floRight(); else floWrong('On la reverra demain, promis.')
     const next = { ...session, i: session.i + 1, ok: session.ok + (correct ? 1 : 0) }
     if (next.i >= next.keys.length && next.ok === next.keys.length) celebrate()
     setSession(next)
@@ -145,7 +147,7 @@ export default function Review({ accent }) {
   return (
     <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-[1fr_1.1fr] md:items-center">
       <div className="flex flex-col items-center text-center md:items-start md:text-left">
-        <Mascot mood={finished ? 'cheer' : stats.due ? 'wave' : 'happy'} className="h-40 w-36" title="Flo" />
+        <Mascot mood={finished ? 'cheer' : stats.due ? 'wave' : 'happy'} className="review-intro h-40 w-36" title="Flo" />
         {finished ? (
           <>
             <p className="mt-2 font-display text-2xl font-extrabold">{session.ok} / {session.keys.length} {session.practice ? '' : `· +${session.ok * 5} XP`}</p>
@@ -153,8 +155,8 @@ export default function Review({ accent }) {
           </>
         ) : (
           <>
-            <p className="mt-2 font-display text-2xl font-extrabold">{stats.due ? `${stats.due} élément${stats.due > 1 ? 's' : ''} à réviser aujourd’hui` : 'Rien à réviser aujourd’hui'}</p>
-            <p className="mt-1 text-muted">{stats.due || stats.later ? 'Vos erreurs reviennent au bon moment : le lendemain, puis à J+3, puis à J+7.' : 'Faites des quiz, des leçons ou des flashcards : chaque erreur sera ajoutée ici automatiquement.'}</p>
+            <p className="review-intro mt-2 font-display text-2xl font-extrabold">{stats.due ? `${stats.due} élément${stats.due > 1 ? 's' : ''} à réviser aujourd’hui` : 'Rien à réviser aujourd’hui'}</p>
+            <p className="review-intro mt-1 text-muted">{stats.due || stats.later ? 'Vos erreurs reviennent au bon moment : le lendemain, puis à J+3, puis à J+7.' : 'Faites des quiz, des leçons ou des flashcards : chaque erreur sera ajoutée ici automatiquement.'}</p>
           </>
         )}
         <div className="mt-5 flex flex-wrap justify-center gap-2 md:justify-start">

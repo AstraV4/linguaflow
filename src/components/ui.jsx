@@ -1,24 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
+import floMark from '../assets/flo-mark.svg'
 import { motion, useMotionValue, useSpring, useTransform, useInView, animate } from 'framer-motion'
 
 export const spring = { type: 'spring', stiffness: 380, damping: 30 }
 export const softSpring = { type: 'spring', stiffness: 160, damping: 20 }
 
-/* Logo vectoriel : deux ondes qui se croisent (flow) dans une bulle de dialogue */
+/* Logo : la tête de Flo, la mascotte, dans une tuile aux couleurs du site (source : scripts/logo.mjs) */
 export function Logo({ className = 'h-9 w-9' }) {
-  return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#6366F1" /><stop offset=".6" stopColor="#06B6D4" /><stop offset="1" stopColor="#10B981" />
-        </linearGradient>
-      </defs>
-      <path d="M8 4h24a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H17l-7.5 6.2c-.7.6-1.5.1-1.5-.7V31a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6Z" fill="url(#lg-a)" />
-      <motion.path d="M9 19c3-6 6-6 9 0s6 6 9 0 4-4 5-3" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round"
-        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.4, ease: 'easeInOut', delay: .2 }} />
-      <circle cx="31" cy="12" r="2" fill="#fff" opacity=".9" />
-    </svg>
-  )
+  return <img src={floMark} alt="" aria-hidden="true" draggable="false" className={`${className} select-none drop-shadow-[0_6px_16px_rgba(79,70,229,.45)]`} />
 }
 
 /* Bouton magnétique : suit légèrement le curseur */
@@ -120,7 +109,7 @@ export function LiquidBar({ value, className = 'h-3', color = 'from-indigo-500 v
 
 export function SectionHead({ eyebrow, title, sub, icon: Icon, center = true }) {
   return (
-    <div className={`mb-12 max-w-2xl ${center ? 'mx-auto text-center' : ''}`}>
+    <div className={`section-head mb-12 max-w-2xl ${center ? 'mx-auto text-center' : ''}`}>
       <Reveal><span className="eyebrow">{Icon && <Icon size={14} className="text-cyan-500" />}{eyebrow}</span></Reveal>
       <Reveal delay={.06}><h2 className="mt-4 text-[34px] font-extrabold leading-[1.05] sm:text-5xl">{title}</h2></Reveal>
       {sub && <Reveal delay={.12}><p className="mt-4 text-[17px] leading-relaxed text-muted">{sub}</p></Reveal>}

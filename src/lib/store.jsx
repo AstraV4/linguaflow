@@ -137,6 +137,8 @@ export function AppProvider({ children }) {
 export const useApp = () => useContext(Ctx)
 
 export function scrollToId(id) {
+  // En mode application, chaque section vit dans un onglet : l'application change d'onglet d'abord.
+  if (window.__lfApp) { window.dispatchEvent(new CustomEvent('lf:goto', { detail: id })); return }
   const el = document.getElementById(id)
   if (!el) return
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches

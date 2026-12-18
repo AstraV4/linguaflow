@@ -8,8 +8,13 @@ import Footer from './components/Footer.jsx'
 import Placement from './components/Placement.jsx'
 import { Lessons, FalseFriends, Faq } from './components/Lessons.jsx'
 import AccountModal from './components/Account.jsx'
+import AppShell from './components/AppShell.jsx'
+import { isAppMode } from './lib/flo.js'
+
+const APP = isAppMode()
 
 export default function App() {
+  if (APP) return <><AppShell /><Placement /><AccountModal /></>
   return (
     <div className="noise relative">
       <Header />

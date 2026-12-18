@@ -5,6 +5,7 @@ import { Bot } from 'lucide-react'
 import Coach from './Coach.jsx'
 import Review from './Review.jsx'
 import { keys as reviewKeys, reviewStats } from '../lib/review.js'
+import { floRight, floWrong } from '../lib/flo.js'
 import { FLASHCARDS, QUIZ, PRONUNCIATION, LEVELS } from '../data/content.js'
 import { SectionHead, Button, LiquidBar, spring, shake } from './ui.jsx'
 import { IpaHelp } from './Ipa.jsx'
@@ -48,8 +49,8 @@ function Flashcards({ level, accent }) {
   const current = queue[0] != null ? cards[queue[0]] : null
   const answer = (ok) => {
     setDir(ok ? 1 : -1); setFlipped(false)
-    if (ok) { setKnown((k) => k + 1); addXp(5); addLearned() }
-    else if (current) addMistake(reviewKeys.card(level, current.en))
+    if (ok) { setKnown((k) => k + 1); addXp(5); addLearned(); floRight() }
+    else if (current) { addMistake(reviewKeys.card(level, current.en)); floWrong('Pas de souci, je te la remontre demain.') }
     setQueue((q) => (ok ? q.slice(1) : [...q.slice(1), q[0]]))
   }
   useEffect(() => { if (queue.length === 0 && known > 0) celebrate() }, [queue.length])
@@ -172,8 +173,8 @@ function Quiz({ level, accent }) {
     if (k === q.answer) {
       setScore((s) => s + 1); addXp(10)
       setStreak((s) => { const n = s + 1; reportStreak(n); return n })
-      burst(btnRefs.current[k])
-    } else { setStreak(0); controls.start(shake); addMistake(reviewKeys.quiz(level, q.q)) }
+      burst(btnRefs.current[k]); floRight()
+    } else { setStreak(0); controls.start(shake); addMistake(reviewKeys.quiz(level, q.q)); floWrong() }
   }
   const next = () => {
     if (i + 1 >= qs.length) { setFinished(true); if (score / qs.length >= .75) celebrate(); return }
@@ -340,7 +341,7 @@ function Voice({ accent }) {
   )
 }
 
-export default function Lab() {
+export default function Lab({ app = false }) {
   const { level, setLevel, review } = useApp()
   const dueCount = reviewStats(review).due
   const [mode, setMode] = useState('cards')
@@ -353,7 +354,7 @@ export default function Lab() {
       history.replaceState(null, '', location.pathname + location.hash)
       setTimeout(() => document.getElementById('labo')?.scrollIntoView(), 400)
     }
-    const f = (e) => setMode(e.detail)
+    const f = (e) => { if (!(app && e.detail === 'review')) setMode(e.detail) }
     window.addEventListener('lf:mode', f); return () => window.removeEventListener('lf:mode', f)
   }, [])
 
@@ -367,7 +368,7 @@ export default function Lab() {
         <div className="glass rounded-[28px] p-3 sm:p-5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div role="tablist" aria-label="Mode d’exercice" className="no-scrollbar flex gap-0.5 overflow-x-auto sm:gap-1 rounded-2xl bg-line/5 p-1">
-              {MODES.map((m) => (
+              {MODES.filter((m) => !(app && m.id === 'review')).map((m) => (
                 <button key={m.id} role="tab" aria-selected={mode === m.id} onClick={() => setMode(m.id)}
                   className={`relative flex min-h-[52px] min-w-[48px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-semibold transition-colors sm:min-h-[44px] sm:flex-row sm:gap-2 sm:px-4 sm:text-sm ${mode === m.id ? 'text-white' : 'text-muted hover:text-fg'}`}>
                   {mode === m.id && <motion.span layoutId="mode-pill" transition={spring} className="absolute inset-0 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 shadow-lg" />}

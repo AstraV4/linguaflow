@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { BookOpenCheck, Volume2, X, Check, ArrowRight, Shuffle, ChevronDown, ListChecks, RotateCcw } from 'lucide-react'
 import { SectionHead, Button, LiquidBar } from './ui.jsx'
@@ -9,6 +9,7 @@ import { FALSE_FRIENDS, FAQ } from '../data/lessons.js'
 import { COURSE, COURSE_COUNT, LESSON_TYPES } from '../data/course.js'
 import { speak } from '../lib/speech.js'
 import { keys as reviewKeys } from '../lib/review.js'
+import { floRight, floWrong, floSay } from '../lib/flo.js'
 
 function Say({ text, label }) {
   return (
@@ -40,11 +41,11 @@ function LessonQuiz({ lesson, done, onDone }) {
     if (picked[qi] !== undefined) return
     const next = { ...picked, [qi]: oi }
     setPicked(next)
-    if (oi === qs[qi].a) addXp(5)
-    else addMistake(reviewKeys.lesson(lesson.id, qi))
+    if (oi === qs[qi].a) { addXp(5); floRight() }
+    else { addMistake(reviewKeys.lesson(lesson.id, qi)); floWrong() }
     if (Object.keys(next).length === qs.length) {
       const sc = qs.filter((q, i) => next[i] === q.a).length
-      if (sc >= Math.ceil(qs.length * 2 / 3) && !done) { addXp(10); onDone() }
+      if (sc >= Math.ceil(qs.length * 2 / 3) && !done) { addXp(10); onDone(); setTimeout(() => floSay('cheer', 'Leçon validée ! +10 XP 🎉'), 900) }
     }
   }
 
@@ -145,6 +146,15 @@ export function Lessons() {
   const doneHere = all.filter((x) => lessonsDone.includes(x.id)).length
   const train = () => { window.dispatchEvent(new CustomEvent('lf:mode', { detail: 'quiz' })); scrollToId('labo') }
   const toggle = (id) => setOpen((o) => (o === id ? null : id))
+  // Ouverture directe d'une leçon (bouton « Continuer » de l'application).
+  useEffect(() => {
+    const f = (e) => {
+      const id = e.detail
+      setType('all'); setLevel(id.slice(0, 2)); setOpen(id)
+      setTimeout(() => document.querySelector(`[data-lesson="${id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150)
+    }
+    window.addEventListener('lf:lesson', f); return () => window.removeEventListener('lf:lesson', f)
+  }, [setLevel])
 
   return (
     <section id="cours" className="relative py-24 sm:py-32">
@@ -169,7 +179,7 @@ export function Lessons() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
-          <aside className="glass flex flex-row items-center gap-4 rounded-3xl p-5 lg:sticky lg:top-28 lg:flex-col lg:items-start lg:self-start">
+          <aside className="lesson-aside glass flex flex-row items-center gap-4 rounded-3xl p-5 lg:sticky lg:top-28 lg:flex-col lg:items-start lg:self-start">
             <Mascot mood={doneHere === all.length && all.length ? 'cheer' : 'think'} className="h-28 w-24 shrink-0 lg:h-40 lg:w-36" title="Flo" />
             <div className="min-w-0 flex-1 lg:w-full">
               <p className="font-display text-lg font-extrabold">{L.id} · {L.name}</p>
@@ -196,7 +206,7 @@ export function Lessons() {
             </div>
             <div key={level + type} className="grid gap-3">
               {list.map((x) => (
-                <motion.div key={x.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .3, delay: Math.min(all.indexOf(x), 8) * .03 }}>
+                <motion.div key={x.id} data-lesson={x.id} style={{ scrollMarginTop: 80 }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .3, delay: Math.min(all.indexOf(x), 8) * .03 }}>
                   <LessonCard x={x} n={all.indexOf(x) + 1} color={L.color} open={open === x.id} onToggle={() => toggle(x.id)}
                     done={lessonsDone.includes(x.id)} onDone={() => completeLesson(x.id)} />
                 </motion.div>
