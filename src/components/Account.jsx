@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useAnimationControls } from 'framer-motion'
-import { X, UserRound, Mail, Lock, Eye, EyeOff, Cloud, CloudOff, Check, Loader2, LogOut, Trash2, Smartphone, ShieldCheck, Sparkles } from 'lucide-react'
+import { X, UserRound, Mail, Lock, Eye, EyeOff, Cloud, CloudOff, Check, Loader2, LogOut, Trash2, Smartphone, ShieldCheck, Sparkles, ArrowLeft, KeyRound, MailCheck } from 'lucide-react'
 import { Button, spring, shake } from './ui.jsx'
 import { useApp } from '../lib/store.jsx'
-import { errorText } from '../lib/account.js'
+import { errorText, mailAvailable, forgotPassword } from '../lib/account.js'
+import { floSay } from '../lib/flo.js'
 import Mascot from './Mascot.jsx'
 
 /* Bouton du header : « Se connecter » ou initiale de l'utilisateur */
@@ -71,10 +72,85 @@ function Field({ icon: I, label, type = 'text', value, onChange, autoComplete, t
   )
 }
 
+/* Mot de passe oublié : demande du lien par e-mail */
+function ForgotForm({ initialEmail, onBack }) {
+  const [email, setEmail] = useState(initialEmail)
+  const [busy, setBusy] = useState(false)
+  const [sent, setSent] = useState(false)
+  const [error, setError] = useState('')
+  const controls = useAnimationControls()
+  const submit = async (e) => {
+    e.preventDefault()
+    if (busy) return
+    setBusy(true); setError('')
+    try { await forgotPassword(email); setSent(true) }
+    catch (err) { setError(errorText(err.code)); controls.start(shake) }
+    finally { setBusy(false) }
+  }
+  return (
+    <div className="mt-4">
+      <button type="button" onClick={onBack} className="-ml-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-2 text-sm font-semibold text-muted hover:text-fg"><ArrowLeft size={16} />Retour à la connexion</button>
+      <Mascot mood={sent ? 'cheer' : 'think'} className="-mb-2 mt-2 h-24 w-20" title="Flo" />
+      <h2 id="acc-title" className="text-3xl font-extrabold leading-tight">Mot de passe <span className="grad-text">oublié ?</span></h2>
+      {sent ? (
+        <div role="status" className="mt-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-[15px]">
+          <p className="flex items-center gap-2 font-semibold text-emerald-700 dark:text-emerald-300"><MailCheck size={18} />Vérifiez votre boîte de réception</p>
+          <p className="mt-2 text-muted">Si un compte existe avec <b className="break-all text-fg">{email}</b>, un e-mail vient de partir avec un lien pour choisir un nouveau mot de passe. Il est valable 30 minutes. Pensez à regarder dans les courriers indésirables.</p>
+        </div>
+      ) : (
+        <>
+          <p className="mt-2 text-[15px] text-muted">Indiquez l’adresse de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+          <motion.form animate={controls} onSubmit={submit} className="mt-5 space-y-4" noValidate>
+            <Field id="acc-forgot" icon={Mail} label="Adresse e-mail" type="email" value={email} onChange={setEmail} autoComplete="email" autoFocus />
+            {error && <p role="alert" className="rounded-xl bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-600 dark:text-rose-400">{error}</p>}
+            <Button type="submit" disabled={busy || !email} className="w-full !py-4 text-base">
+              {busy ? <Loader2 size={18} className="animate-spin" /> : <><Mail size={17} />Envoyer le lien</>}
+            </Button>
+          </motion.form>
+        </>
+      )}
+    </div>
+  )
+}
+
+/* Lien reçu par e-mail : choix du nouveau mot de passe */
+function ResetForm() {
+  const { resetPassword, cancelReset } = useApp()
+  const [password, setPassword] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const controls = useAnimationControls()
+  const submit = async (e) => {
+    e.preventDefault()
+    if (busy) return
+    setBusy(true); setError('')
+    try { await resetPassword(password); floSay('cheer', 'Nouveau mot de passe enregistré, te revoilà !') }
+    catch (err) { setError(errorText(err.code)); controls.start(shake) }
+    finally { setBusy(false) }
+  }
+  return (
+    <div className="mt-4">
+      <Mascot mood="wave" className="-mb-2 h-24 w-20" title="Flo" />
+      <h2 id="acc-title" className="text-3xl font-extrabold leading-tight">Nouveau <span className="grad-text">mot de passe</span></h2>
+      <p className="mt-2 text-[15px] text-muted">Choisissez un nouveau mot de passe. Par sécurité, vos autres appareils seront déconnectés.</p>
+      <motion.form animate={controls} onSubmit={submit} className="mt-5 space-y-4" noValidate>
+        <Field id="acc-newpass" icon={KeyRound} label="Nouveau mot de passe (8 caractères minimum)" toggle value={password} onChange={setPassword} autoComplete="new-password" autoFocus />
+        {error && <p role="alert" className="rounded-xl bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-600 dark:text-rose-400">{error}</p>}
+        <Button type="submit" disabled={busy || !password} className="w-full !py-4 text-base">
+          {busy ? <Loader2 size={18} className="animate-spin" /> : <><Check size={17} />Enregistrer et me connecter</>}
+        </Button>
+        <button type="button" onClick={cancelReset} className="w-full min-h-[44px] text-sm font-semibold text-muted hover:text-fg">Annuler</button>
+      </motion.form>
+    </div>
+  )
+}
+
 function AuthForm() {
   const { login, register } = useApp()
-  const [mode, setMode] = useState('register') // register | login
+  const [mode, setMode] = useState('register') // register | login | forgot
   const [email, setEmail] = useState('')
+  const [mail, setMail] = useState(false)
+  useEffect(() => { let alive = true; mailAvailable().then((v) => alive && setMail(v)); return () => { alive = false } }, [])
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -89,6 +165,7 @@ function AuthForm() {
     finally { setBusy(false) }
   }
 
+  if (mode === 'forgot') return <ForgotForm initialEmail={email} onBack={() => { setMode('login'); setError('') }} />
   return (
     <div className="mt-4">
       <Mascot mood={mode === 'login' ? 'wave' : 'happy'} className="-mb-2 h-24 w-20" title="Flo" />
@@ -115,6 +192,9 @@ function AuthForm() {
         <Field id="acc-email" icon={Mail} label="Adresse e-mail" type="email" value={email} onChange={setEmail} autoComplete="email" autoFocus />
         <Field id="acc-pass" icon={Lock} label={mode === 'login' ? 'Mot de passe' : 'Mot de passe (8 caractères minimum)'} toggle value={password} onChange={setPassword}
           autoComplete={mode === 'login' ? 'current-password' : 'new-password'} />
+        {mode === 'login' && mail && (
+          <button type="button" onClick={() => { setMode('forgot'); setError('') }} className="-mt-2 min-h-[40px] text-sm font-semibold text-indigo-600 hover:underline dark:text-indigo-300">Mot de passe oublié ?</button>
+        )}
         <AnimatePresence>
           {error && (
             <motion.p role="alert" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
@@ -135,7 +215,7 @@ function AuthForm() {
       )}
       <p className="mt-4 text-xs leading-relaxed text-muted">
         LinguaFlow conserve uniquement votre e-mail, votre mot de passe sous forme chiffrée (scrypt) et votre progression. Aucune publicité, aucun partage.
-        Notez bien votre mot de passe : la réinitialisation par e-mail n’est pas encore disponible.
+        {mail ? 'En cas d’oubli, vous pourrez choisir un nouveau mot de passe grâce à un lien envoyé par e-mail.' : 'Notez bien votre mot de passe : la réinitialisation par e-mail n’est pas encore disponible.'}
       </p>
     </div>
   )
@@ -202,7 +282,7 @@ function Profile() {
 }
 
 export default function AccountModal() {
-  const { accountOpen, closeAccount, account } = useApp()
+  const { accountOpen, closeAccount, account, resetToken } = useApp()
   const ref = useRef(null)
 
   useEffect(() => {
@@ -233,8 +313,8 @@ export default function AccountModal() {
                 <button onClick={closeAccount} aria-label="Fermer" className="flex h-11 w-11 items-center justify-center rounded-full border border-line/10 hover:bg-line/5"><X size={18} /></button>
               </div>
               {/* Pas d'animation de sortie ici : elle pouvait rester bloquée après l'animation de l'onglet actif. */}
-              <motion.div key={account.status} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .25 }}>
-                {account.status === 'user' ? <Profile /> : <AuthForm />}
+              <motion.div key={resetToken ? 'reset' : account.status} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .25 }}>
+                {resetToken ? <ResetForm /> : account.status === 'user' ? <Profile /> : <AuthForm />}
               </motion.div>
             </div>
           </motion.div>

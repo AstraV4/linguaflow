@@ -12,7 +12,9 @@ import { cleanDays, mergeDays, cleanLessons, mergeLessons, cleanIds, mergeIds } 
 import { cleanReview, mergeReview } from '../src/lib/review.js'
 import { cleanProfile, mergeProfile } from '../src/lib/profile.js'
 import { cleanLang, cleanLangLevels, mergeLangLevels } from '../src/lib/lang.js'
-import { initReminders, reminderApi } from './reminders.js'
+import { initReminders, reminderApi, notifyUser } from './reminders.js'
+import { initPasswordReset, passwordApi, mailAvailable, cleanupResets } from './password.js'
+import { initSocial, socialApi } from './social.js'
 
 const scrypt = promisify(scryptCb)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist')
@@ -50,6 +52,8 @@ async function migrate() {
     );
   `)
   await initReminders(pool)
+  await initPasswordReset(pool)
+  await initSocial(pool, notifyUser)
   dbReady = true
 }
 
@@ -97,7 +101,7 @@ async function currentUser(req) {
   const token = parseCookies(req)[SESSION_COOKIE]
   if (!token || token.length > 100) return null
   const { rows } = await pool.query(
-    `SELECT u.id, u.email FROM sessions s JOIN users u ON u.id = s.user_id
+    `SELECT u.id, u.email, u.username FROM sessions s JOIN users u ON u.id = s.user_id
      WHERE s.token_hash = $1 AND s.expires_at > now()`,
     [sha256(token)],
   )
@@ -176,7 +180,7 @@ function limited(key, max, windowMs) {
 setInterval(() => {
   const now = Date.now()
   for (const [k, a] of attempts) if (a.reset < now) attempts.delete(k)
-  if (dbReady) pool.query('DELETE FROM sessions WHERE expires_at < now()').catch(() => {})
+  if (dbReady) { pool.query('DELETE FROM sessions WHERE expires_at < now()').catch(() => {}); cleanupResets() }
 }, 10 * 60 * 1000).unref()
 const clientIp = (req) => String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '?'
 
@@ -224,12 +228,20 @@ function credentials(body) {
 /* ---------- API ---------- */
 async function api(req, res, url) {
   const route = `${req.method} ${url.pathname}`
-  if (route === 'GET /api/health') return send(res, 200, { ok: true, accounts: dbReady, database: !pool ? 'missing' : dbReady ? 'ready' : 'connecting' })
+  if (route === 'GET /api/health') return send(res, 200, { ok: true, accounts: dbReady, mail: dbReady && mailAvailable(), database: !pool ? 'missing' : dbReady ? 'ready' : 'connecting' })
   if (!dbReady) return send(res, 503, { error: 'accounts_unavailable' })
   if (req.method !== 'GET' && !sameOrigin(req)) return send(res, 403, { error: 'forbidden' })
 
   if (url.pathname.startsWith('/api/reminder')) {
     await reminderApi(route, { req, res, user: await currentUser(req), readJson, send, limited })
+    return
+  }
+  if (url.pathname.startsWith('/api/password/')) {
+    await passwordApi(route, { req, res, readJson, send, limited, clientIp, EMAIL_RE, hashPassword, createSession, sessionCookie, loadProgress, SESSION_DAYS })
+    return
+  }
+  if (url.pathname === '/api/social' || url.pathname.startsWith('/api/social/')) {
+    await socialApi(route, { req, res, user: await currentUser(req), readJson, send, limited })
     return
   }
 
@@ -248,7 +260,7 @@ async function api(req, res, url) {
       const user = ins.rows[0]
       const progress = await saveProgress(user.id, cleanProgress(body.progress))
       const token = await createSession(user.id)
-      return send(res, 201, { user: { email: user.email }, progress }, { 'Set-Cookie': sessionCookie(req, token, SESSION_DAYS * 86400) })
+      return send(res, 201, { user: { email: user.email, username: null }, progress }, { 'Set-Cookie': sessionCookie(req, token, SESSION_DAYS * 86400) })
     }
     case 'POST /api/login': {
       const body = await readJson(req)
@@ -257,11 +269,11 @@ async function api(req, res, url) {
       if (limited(`login-ip:${clientIp(req)}`, 30, 15 * 60 * 1000) || limited(`login:${c.email}`, 10, 15 * 60 * 1000)) {
         return send(res, 429, { error: 'rate_limited' })
       }
-      const { rows } = await pool.query('SELECT id, email, pass_hash FROM users WHERE email = $1', [c.email])
+      const { rows } = await pool.query('SELECT id, email, username, pass_hash FROM users WHERE email = $1', [c.email])
       const ok = await verifyPassword(c.password, rows[0]?.pass_hash || DUMMY_HASH)
       if (!rows[0] || !ok) return send(res, 401, { error: 'bad_credentials' })
       const token = await createSession(rows[0].id)
-      return send(res, 200, { user: { email: rows[0].email }, progress: await loadProgress(rows[0].id) },
+      return send(res, 200, { user: { email: rows[0].email, username: rows[0].username || null }, progress: await loadProgress(rows[0].id) },
         { 'Set-Cookie': sessionCookie(req, token, SESSION_DAYS * 86400) })
     }
     case 'POST /api/logout': {
@@ -272,7 +284,7 @@ async function api(req, res, url) {
     case 'GET /api/me': {
       const user = await currentUser(req)
       if (!user) return send(res, 401, { error: 'not_signed_in' })
-      return send(res, 200, { user: { email: user.email }, progress: await loadProgress(user.id) })
+      return send(res, 200, { user: { email: user.email, username: user.username || null }, progress: await loadProgress(user.id) })
     }
     case 'PUT /api/progress': {
       const user = await currentUser(req)

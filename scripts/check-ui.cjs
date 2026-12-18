@@ -117,7 +117,9 @@ function audit() {
   return [...new Set(issues)]
 }
 
-;(async () => {
+// Utilisable comme module (fonction audit) par d'autres tests.
+module.exports = { audit }
+if (require.main === module) (async () => {
   const b = await chromium.launch()
   const report = {}
   const add = (where, list) => { if (list.length) report[where] = list }

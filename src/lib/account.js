@@ -10,6 +10,23 @@ export const ERRORS = {
   rate_limited: 'Trop de tentatives. Réessayez dans quelques minutes.',
   accounts_unavailable: 'Les comptes sont momentanément indisponibles.',
   network: 'Connexion impossible. Vérifiez votre réseau et réessayez.',
+  mail_unavailable: 'L’envoi d’e-mails n’est pas encore activé sur ce site.',
+  invalid_reset: 'Ce lien n’est plus valable : il a expiré ou a déjà servi. Demandez-en un nouveau.',
+  not_signed_in: 'Connectez-vous d’abord.',
+  invalid_username: 'Pseudo : 3 à 20 caractères, lettres sans accents, chiffres, point ou tiret bas.',
+  username_taken: 'Ce pseudo est déjà pris. Essayez une variante.',
+  username_required: 'Choisissez d’abord votre pseudo.',
+  user_not_found: 'Aucun utilisateur avec ce pseudo.',
+  self: 'C’est votre propre pseudo !',
+  already_friends: 'Vous êtes déjà amis.',
+  too_many_friends: 'Vous avez atteint la limite de 100 amis.',
+  not_friends: 'Vous devez être amis pour vous défier.',
+  no_request: 'Cette demande n’existe plus.',
+  invalid_duel: 'Ce duel ne peut pas être créé.',
+  too_many_duels: 'Trop de duels en attente : attendez que vos amis jouent.',
+  duel_expired: 'Ce duel a expiré.',
+  duel_played: 'Vous avez déjà joué ce duel.',
+  duel_not_found: 'Ce duel n’existe plus.',
 }
 export const errorText = (code) => ERRORS[code] || 'Une erreur est survenue. Réessayez.'
 
@@ -31,12 +48,25 @@ async function call(method, path, body) {
   return data
 }
 
-export async function accountsAvailable() {
-  try { return (await call('GET', 'health')).accounts === true } catch { return false }
-}
+let healthP = null
+const health = () => (healthP ||= call('GET', 'health').catch(() => ({})))
+export async function accountsAvailable() { return (await health()).accounts === true }
+/** L'envoi d'e-mails (mot de passe oublié) est-il configuré sur le serveur ? */
+export async function mailAvailable() { return (await health()).mail === true }
 export const fetchMe = () => call('GET', 'me')
 export const register = (email, password, progress) => call('POST', 'register', { email, password, progress })
 export const login = (email, password) => call('POST', 'login', { email, password })
 export const logout = () => call('POST', 'logout', {})
 export const pushProgress = (progress) => call('PUT', 'progress', { progress })
 export const deleteAccount = (password) => call('POST', 'account/delete', { password })
+export const forgotPassword = (email) => call('POST', 'password/forgot', { email })
+export const resetPassword = (token, password) => call('POST', 'password/reset', { token, password })
+
+/* ---------- Amis, ligue et duels ---------- */
+export const social = () => call('GET', 'social')
+export const setUsername = (username) => call('PUT', 'social/username', { username })
+export const friendRequest = (username) => call('POST', 'social/request', { username })
+export const friendRespond = (username, accept) => call('POST', 'social/respond', { username, accept })
+export const friendRemove = (username) => call('POST', 'social/remove', { username })
+export const createDuel = (username, lang, level) => call('POST', 'social/duel', { username, lang, level })
+export const answerDuel = (id, answers, ms) => call('POST', 'social/duel/answer', { id, answers, ms })

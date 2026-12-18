@@ -84,13 +84,13 @@ export function buildReminder(progress, date) {
 }
 
 /* ---------- Envoi ---------- */
-async function sendTo(userId, message) {
+async function sendTo(userId, message, tag = 'linguaflow-daily') {
   const { rows } = await pool.query('SELECT endpoint, p256dh, auth FROM push_subs WHERE user_id = $1', [userId])
   let sent = 0
   for (const r of rows) {
     try {
       await webpush.sendNotification({ endpoint: r.endpoint, keys: { p256dh: r.p256dh, auth: r.auth } },
-        JSON.stringify({ ...message, tag: 'linguaflow-daily' }), { TTL: 6 * 3600, urgency: 'normal' })
+        JSON.stringify({ ...message, tag }), { TTL: 6 * 3600, urgency: 'normal' })
       sent++
     } catch (err) {
       // Abonnement expiré ou révoqué par l'utilisateur : on l'oublie.
@@ -100,6 +100,9 @@ async function sendTo(userId, message) {
   }
   return sent
 }
+
+/** Notification ponctuelle (amis, duels) : envoyée seulement si l'utilisateur a activé les notifications. */
+export const notifyUser = (userId, message, tag) => (pool ? sendTo(userId, message, tag) : Promise.resolve(0))
 
 let running = false
 async function tick() {

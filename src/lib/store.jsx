@@ -4,6 +4,7 @@ import { dayKey, mergeDays, cleanDays, cleanLessons, mergeLessons, cleanIds, mer
 import { cleanReview, mergeReview, mistake, grade } from './review.js'
 import { cleanProfile, mergeProfile, goalXp } from './profile.js'
 import { cleanLang, cleanLangLevels, mergeLangLevels } from './lang.js'
+import { resetToken } from './links.js'
 import { setSpeechLang } from './speech.js'
 
 const KEY = 'linguaflow:v1'
@@ -29,7 +30,9 @@ export function AppProvider({ children }) {
   const [lang, setLangState] = useState(() => cleanLang(saved.lang))
   const [langLevels, setLangLevels] = useState(() => cleanLangLevels(saved.langLevels))
   const [placementOpen, setPlacementOpen] = useState(false)
-  const [accountOpen, setAccountOpen] = useState(false)
+  // Lien « mot de passe oublié » reçu par e-mail : la fenêtre du compte s'ouvre sur le choix du nouveau mot de passe.
+  const [resetTok, setResetTok] = useState(resetToken)
+  const [accountOpen, setAccountOpen] = useState(!!resetToken)
   // Compte : checking | unavailable | guest | user ; sync : idle | saving | saved | error
   const [account, setAccount] = useState({ status: 'checking', email: null, sync: 'idle' })
   const lastSynced = useRef(null)
@@ -78,7 +81,7 @@ export function AppProvider({ children }) {
   const signedIn = useCallback(async (data, local) => {
     const merged = combine(data.progress, local)
     applyProgress(merged)
-    setAccount({ status: 'user', email: data.user.email, sync: 'saving' })
+    setAccount({ status: 'user', email: data.user.email, username: data.user.username || null, sync: 'saving' })
     try {
       const r = await api.pushProgress(merged)
       lastSynced.current = JSON.stringify({ ...r.progress, theme: merged.theme })
@@ -126,6 +129,13 @@ export function AppProvider({ children }) {
       resetProgress() // l'appareil peut être partagé : la progression reste sur le compte, pas ici
       setAccount({ status: 'guest', email: null, sync: 'idle' })
     },
+    resetPassword: async (password) => {
+      const data = await api.resetPassword(resetTok, password)
+      setResetTok(null)
+      await signedIn(data, snapshot)
+    },
+    cancelReset: () => setResetTok(null),
+    setUsername: (username) => setAccount((a) => ({ ...a, username })),
     deleteAccount: async (password) => {
       await api.deleteAccount(password)
       lastSynced.current = null
@@ -163,7 +173,7 @@ export function AppProvider({ children }) {
     learned, addLearned: () => setLearned((n) => n + 1),
     bestStreak, reportStreak: (s) => setBestStreak((b) => Math.max(b, s)),
     placementOpen, openPlacement: () => setPlacementOpen(true), closePlacement: () => setPlacementOpen(false),
-    account, ...accountActions,
+    account, ...accountActions, resetToken: resetTok,
     accountOpen, openAccount: () => setAccountOpen(true), closeAccount: () => setAccountOpen(false),
   }
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

@@ -13,7 +13,8 @@
     "test:e2e": "node scripts/test-e2e.mjs",
     "test:voice": "node scripts/test-voice.cjs",
     "test:audio": "node scripts/test-audio.cjs",
-    "test:onboarding": "node scripts/test-onboarding.cjs"
+    "test:onboarding": "node scripts/test-onboarding.cjs",
+    "test:accounts": "node scripts/test-accounts.mjs"
   },
   "keywords": [],
   "author": "",

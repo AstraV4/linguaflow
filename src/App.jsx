@@ -11,6 +11,9 @@ import AccountModal from './components/Account.jsx'
 import AppShell from './components/AppShell.jsx'
 import Pronunciation from './components/Pronunciation.jsx'
 import Dialogues from './components/Dialogues.jsx'
+import Friends from './components/Friends.jsx'
+import { openFriends } from './lib/links.js'
+import { useEffect } from 'react'
 import { Celebrations } from './components/Badges.jsx'
 import { Onboarding, Checklist } from './components/Onboarding.jsx'
 import { isAppMode } from './lib/flo.js'
@@ -18,6 +21,11 @@ import { isAppMode } from './lib/flo.js'
 const APP = isAppMode()
 
 export default function App() {
+  // Lien d'invitation ou notification d'un ami : on amène directement à la section Amis.
+  useEffect(() => {
+    if (!openFriends) return
+    setTimeout(() => (APP ? window.dispatchEvent(new CustomEvent('lf:goto', { detail: 'amis' })) : document.getElementById('amis')?.scrollIntoView({ behavior: 'smooth' })), 900)
+  }, [])
   if (APP) return <><AppShell /><Placement /><AccountModal /><Onboarding /><Celebrations /></>
   return (
     <div className="noise relative">
@@ -32,6 +40,7 @@ export default function App() {
         <FalseFriends />
         <Method />
         <Dashboard />
+        <Friends />
         <Faq />
       </main>
       <Footer />

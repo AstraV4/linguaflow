@@ -13,7 +13,7 @@ permissions:
 jobs:
   affichage:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,3 +46,32 @@ jobs:
         run: |
           npm run check:ui
           node scripts/check-ui.cjs http://localhost:8099/ es
+
+  # Comptes : mot de passe oublié (faux service d'e-mails), amis, ligue, duels, sur une vraie base PostgreSQL.
+  comptes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Installer Chromium pour les tests
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Comptes, amis et duels
+        env:
+          DATABASE_URL: postgres://postgres:test@localhost:5432/postgres
+        run: npm run test:accounts

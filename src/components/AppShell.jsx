@@ -19,6 +19,8 @@ import { dayKey, lastWeek, streakOf } from '../lib/days.js'
 import { speak } from '../lib/speech.js'
 import { useContent, useLang } from '../lib/useContent.js'
 import { LangToggle, useSwitchLang } from './LangSwitch.jsx'
+import { FriendsAppSection } from './Friends.jsx'
+import { openFriends } from '../lib/links.js'
 import { LANGS } from '../lib/lang.js'
 
 const TABS = [
@@ -29,7 +31,7 @@ const TABS = [
   { id: 'profile', label: 'Profil', icon: User },
 ]
 // Sections du site → onglet de l'application.
-const SECTION_TAB = { accueil: 'home', parcours: 'cours', cours: 'cours', 'faux-amis': 'cours', prononciation: 'cours', dialogues: 'cours', labo: 'train', methode: 'home', progression: 'profile', rappel: 'profile', faq: 'profile' }
+const SECTION_TAB = { accueil: 'home', parcours: 'cours', cours: 'cours', 'faux-amis': 'cours', prononciation: 'cours', dialogues: 'cours', labo: 'train', methode: 'home', progression: 'profile', rappel: 'profile', faq: 'profile', amis: 'profile' }
 
 function useStats() {
   const { days, review, xp, level, lessonsDone } = useApp()
@@ -337,6 +339,7 @@ function ProfileScreen() {
         <Row icon={Compass} label="Test de niveau" value={detected ? `Niveau ${detected}` : 'À faire'} onClick={openPlacement} />
       </div>
       <div className="mb-4 grid gap-4"><PlayerCard /><BadgeGrid /></div>
+      <FriendsAppSection />
       <Reminder />
       <Dashboard app />
       <Faq />
@@ -353,6 +356,7 @@ export default function AppShell() {
   const [tab, setTab] = useState(() => {
     try {
       if (new URLSearchParams(location.search).has('revision')) return 'review'
+      if (openFriends) return 'profile'
       return sessionStorage.getItem('lf:tab') || 'home'
     } catch { return 'home' }
   })

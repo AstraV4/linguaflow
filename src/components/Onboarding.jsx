@@ -7,6 +7,7 @@ import { useApp, scrollToId } from '../lib/store.jsx'
 import { GOALS, PACES } from '../lib/profile.js'
 import { content } from '../data/index.js'
 import { LANGS } from '../lib/lang.js'
+import { resetToken } from '../lib/links.js'
 import { celebrate } from '../lib/fx.js'
 import { floSay } from '../lib/flo.js'
 
@@ -56,7 +57,7 @@ export function Onboarding() {
     if (!ready || profile.onboarded || decided.current) return
     decided.current = true
     if (!fresh) { updateProfile({ onboarded: true, tourDone: true, checklistHidden: true }); return }
-    if (new URLSearchParams(location.search).has('revision')) return
+    if (new URLSearchParams(location.search).has('revision') || resetToken) return
     const t = setTimeout(() => setOpen(true), 500)
     return () => clearTimeout(t)
   }, [ready, profile.onboarded, fresh]) // eslint-disable-line react-hooks/exhaustive-deps
