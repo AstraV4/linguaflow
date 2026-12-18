@@ -34,5 +34,7 @@ jobs:
           for i in $(seq 1 30); do curl -sf http://localhost:8099/api/health && break; sleep 1; done
       - name: Tests de bout en bout
         run: npm run test:e2e
+      - name: Tests de la voix de Flo
+        run: npm run test:voice
       - name: Contrôler l'affichage
         run: npm run check:ui

@@ -20,9 +20,14 @@ export function pickVoice(accent) {
   return prefer || exact[0] || voices.find((v) => norm(v).startsWith('en')) || null
 }
 
+// Prévient les autres lecteurs (voix de Flo) qu'une lecture commence.
+const listeners = new Set()
+export const onSpeak = (f) => { listeners.add(f); return () => listeners.delete(f) }
+
 export function speak(text, { accent = 'US', rate = 1, pitch = 1, onStart, onEnd, onBoundary } = {}) {
   if (!speechSupported()) return false
   const s = window.speechSynthesis
+  listeners.forEach((f) => f())
   s.cancel()
   const u = new SpeechSynthesisUtterance(text)
   u.lang = accent === 'UK' ? 'en-GB' : 'en-US'

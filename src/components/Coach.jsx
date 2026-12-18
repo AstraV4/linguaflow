@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Send, Mic, MicOff, Volume2, Languages, Bot, Sparkles, RotateCcw, Wand2, Lightbulb, AlertCircle, PencilLine, Check } from 'lucide-react'
+import { Send, Mic, MicOff, Volume2, VolumeX, Languages, Bot, Sparkles, RotateCcw, Wand2, Lightbulb, AlertCircle, PencilLine, Check } from 'lucide-react'
 import { SCENARIOS, getCoach, getDictation } from '../lib/ai.js'
-import { speak } from '../lib/speech.js'
+import { speakFlo, stopFlo, floVoiceAvailable } from '../lib/floVoice.js'
 import { burst } from '../lib/fx.js'
 import Mascot from './Mascot.jsx'
 import { useApp } from '../lib/store.jsx'
 import { spring } from './ui.jsx'
 
-function Bubble({ m, accent }) {
+function Bubble({ m, accent, speaking, onSay }) {
   const [showFr, setShowFr] = useState(false)
   const ai = m.role === 'ai'
   return (
@@ -38,7 +38,7 @@ function Bubble({ m, accent }) {
         </AnimatePresence>
         {ai && (
           <div className="mt-2 flex gap-1">
-            <button onClick={() => speak(m.text, { accent, rate: .95 })} aria-label="Écouter la réponse" className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-muted hover:bg-line/5 hover:text-fg"><Volume2 size={14} />Écouter</button>
+            <button onClick={() => onSay(m.text)} aria-label={speaking ? 'Arrêter' : 'Écouter la réponse avec la voix de Flo'} className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2 text-xs font-semibold hover:bg-line/5 hover:text-fg ${speaking ? 'text-indigo-500' : 'text-muted'}`}>{speaking ? <><span className="h-2 w-2 animate-pulse rounded-full bg-indigo-500" />Flo parle…</> : <><Volume2 size={14} />Écouter</>}</button>
             {m.fr && <button onClick={() => setShowFr((s) => !s)} aria-pressed={showFr} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-muted hover:bg-line/5 hover:text-fg"><Languages size={14} />{showFr ? 'Masquer' : 'Traduire'}</button>}
           </div>
         )}
@@ -52,6 +52,18 @@ function Bubble({ m, accent }) {
 
 export default function Coach({ level, accent }) {
   const { addXp, setLevel } = useApp()
+  // Voix de Flo : lecture automatique des réponses (réglable, mémorisée sur l'appareil).
+  const [autoVoice, setAutoVoice] = useState(() => { try { return localStorage.getItem('lf:flo-voice') !== 'off' } catch { return true } })
+  const [saying, setSaying] = useState(null) // texte en cours de lecture
+  const [realVoice, setRealVoice] = useState(false)
+  useEffect(() => { floVoiceAvailable().then(setRealVoice) }, [])
+  useEffect(() => () => stopFlo(), [])
+  const say = (text) => {
+    if (saying === text) { stopFlo(); setSaying(null); return }
+    setSaying(text)
+    speakFlo(text, { onEnd: () => setSaying((t) => (t === text ? null : t)) })
+  }
+  const toggleVoice = () => setAutoVoice((v) => { const n = !v; try { localStorage.setItem('lf:flo-voice', n ? 'on' : 'off') } catch {} ; if (!n) { stopFlo(); setSaying(null) } return n })
   const [sample, setSample] = useState(undefined) // undefined = chargement, null = indisponible
   const [dict, setDict] = useState(null)
   const [scenario, setScenario] = useState(SCENARIOS[0])
@@ -97,7 +109,7 @@ export default function Coach({ level, accent }) {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const restart = (sc = scenario) => {
-    abortRef.current?.abort()
+    abortRef.current?.abort(); stopFlo(); setSaying(null)
     setScenario(sc); setMsgs([{ role: 'ai', text: sc.opener }]); setSuggestions([]); setError(''); setBusy(false); setInput('')
   }
 
@@ -120,6 +132,7 @@ export default function Coach({ level, accent }) {
         return copy
       })
       setSuggestions(r.suggestions)
+      if (autoVoice) say(r.reply)
       addXp(correction ? 5 : 10)
       if (!correction) burst(sendRef.current)
     } catch (e) {
@@ -173,16 +186,20 @@ export default function Coach({ level, accent }) {
         <div className="flex items-center justify-between gap-2 border-b border-line/10 px-3 py-3 sm:px-4">
           <div className="flex min-w-0 items-center gap-3">
             <span className="relative flex h-11 w-11 items-end justify-center overflow-hidden rounded-xl bg-gradient-to-br from-indigo-500/30 to-cyan-500/30">
-              <Mascot mood={busy ? 'think' : 'listen'} className="h-12 w-11 translate-y-1" title="Flo, votre coach" />
+              <Mascot mood={busy ? 'think' : saying ? 'cheer' : 'listen'} className="h-12 w-11 translate-y-1" title="Flo, votre coach" />
               <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-bg bg-emerald-400" />
             </span>
             <div className="min-w-0"><p className="text-sm font-bold">Flo · coach IA</p><p className="text-xs leading-snug text-muted">{scenario.fr} · niveau {level}</p></div>
           </div>
+          <div className="flex shrink-0 items-center">
+          <button type="button" onClick={toggleVoice} aria-pressed={autoVoice} aria-label={autoVoice ? 'Couper la lecture automatique des réponses' : 'Activer la lecture automatique des réponses'} title={realVoice ? 'Voix de Flo' : 'Lecture des réponses'}
+            className={`inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl ${autoVoice ? 'text-indigo-500' : 'text-muted'} hover:bg-line/5`}>{autoVoice ? <Volume2 size={18} /> : <VolumeX size={18} />}</button>
           <button onClick={() => restart()} aria-label="Recommencer la conversation" title="Recommencer" className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-muted hover:bg-line/5 hover:text-fg"><RotateCcw size={16} /><span className="hidden sm:inline">Recommencer</span></button>
+          </div>
         </div>
 
         <div ref={scroller} className="flex flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-3 sm:p-4" aria-live="polite">
-          {msgs.map((m, i) => <Bubble key={i} m={m} accent={accent} />)}
+          {msgs.map((m, i) => <Bubble key={i} m={m} accent={accent} speaking={m.role === 'ai' && saying === m.text} onSay={say} />)}
           <AnimatePresence>
             {busy && (
               <motion.div key="typing" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-1.5 self-start rounded-2xl border border-line/10 bg-bg/60 px-4 py-3">

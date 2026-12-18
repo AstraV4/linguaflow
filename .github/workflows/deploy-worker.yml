@@ -26,6 +26,8 @@ jobs:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          FLO_VOICE_ID: ${{ secrets.FLO_VOICE_ID }}
         run: |
           missing=""
           [ -n "$CF_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN"
@@ -49,6 +51,17 @@ jobs:
           key=$(printf '%s' "$ANTHROPIC_API_KEY" | tr -d '[:space:]')
           echo "::add-mask::$key"
           echo "ANTHROPIC_API_KEY=$key" >> "$GITHUB_ENV"
+          # Voix de Flo (facultatif) : les deux secrets doivent être présents.
+          el=$(printf '%s' "$ELEVENLABS_API_KEY" | tr -d '[:space:]')
+          vid=$(printf '%s' "$FLO_VOICE_ID" | tr -d '[:space:]')
+          if [ -n "$el" ] && [ -n "$vid" ]; then
+            echo "::add-mask::$el"
+            echo "ELEVENLABS_API_KEY=$el" >> "$GITHUB_ENV"
+            echo "FLO_VOICE_ID=$vid" >> "$GITHUB_ENV"
+            echo "voice=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Voix de Flo non configurée (secrets ELEVENLABS_API_KEY et FLO_VOICE_ID) : le site garde la voix du navigateur."
+          fi
           echo "ready=true" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
         if: steps.check.outputs.ready == 'true'
@@ -72,3 +85,9 @@ jobs:
           workingDirectory: worker
           secrets: |
             ANTHROPIC_API_KEY
+      - name: Voix de Flo (ElevenLabs)
+        if: steps.check.outputs.ready == 'true' && steps.check.outputs.voice == 'true'
+        working-directory: worker
+        run: |
+          printf '%s' "$ELEVENLABS_API_KEY" | npx wrangler secret put ELEVENLABS_API_KEY
+          printf '%s' "$FLO_VOICE_ID" | npx wrangler secret put FLO_VOICE_ID

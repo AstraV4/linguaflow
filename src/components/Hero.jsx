@@ -6,6 +6,7 @@ import { useApp, scrollToId } from '../lib/store.jsx'
 import { COUNTS } from '../data/content.js'
 import { speak } from '../lib/speech.js'
 import Mascot from './Mascot.jsx'
+import { speakFlo } from '../lib/floVoice.js'
 
 const WORDS = [
   { en: 'Speak', fr: 'Parlez-le' },
@@ -98,7 +99,7 @@ function HeroVisual() {
   const talk = () => {
     const [en, fr] = LINES[k % LINES.length]
     setK((n) => n + 1); setMood('cheer'); setBubble(en)
-    speak(en, { onEnd: () => setMood('happy') })
+    speakFlo(en, { onEnd: () => setMood('happy') })
     setTimeout(() => setMood((m) => (m === 'cheer' ? 'happy' : m)), 2600)
     setFr(fr)
   }

@@ -8,6 +8,60 @@ interface Env {
   ALLOWED_ORIGINS: string;
   MODEL: string;
   LIMITER: RateLimit;
+  // Voix de Flo (ElevenLabs) : facultatif. Sans ces deux secrets, le site garde la voix du navigateur.
+  ELEVENLABS_API_KEY?: string;
+  FLO_VOICE_ID?: string;
+  ELEVENLABS_BASE_URL?: string; // tests locaux uniquement
+  TTS_MODEL: string;
+  TTS_LIMITER: RateLimit;
+}
+
+const TTS_MAX_CHARS = 400;
+// Réglages de la voix de Flo : expressive (stabilité moyenne), fidèle à la voix créée, débit naturel.
+const FLO_VOICE_SETTINGS = { stability: 0.45, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true, speed: 1.0 };
+
+async function sha256(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Voix de Flo : renvoie un MP3, mis en cache (une phrase déjà dite n'est jamais refacturée). */
+async function tts(request: Request, env: Env, ctx: ExecutionContext, headers: Record<string, string>): Promise<Response> {
+  const key = env.ELEVENLABS_API_KEY?.trim();
+  const voice = env.FLO_VOICE_ID?.trim();
+  if (!key || !voice) return json({ error: "tts_unavailable" }, 503, headers);
+  let text = "";
+  try {
+    const raw = (await request.json()) as Record<string, unknown>;
+    text = typeof raw?.text === "string" ? raw.text.replace(/\s+/g, " ").trim() : "";
+  } catch { /* corps invalide */ }
+  if (!text || text.length > TTS_MAX_CHARS) return json({ error: "bad_request" }, 400, headers);
+
+  const id = await sha256(`${env.TTS_MODEL}|${voice}|${JSON.stringify(FLO_VOICE_SETTINGS)}|${text}`);
+  const cacheKey = new Request(`https://tts-cache.linguaflow/${id}.mp3`);
+  const cache = caches.default;
+  const hit = await cache.match(cacheKey);
+  const audioHeaders = { ...headers, "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=2592000, immutable" };
+  if (hit) return new Response(hit.body, { status: 200, headers: { ...audioHeaders, "X-Cache": "HIT" } });
+
+  // Limite par adresse IP, uniquement pour les phrases à générer (le cache reste illimité).
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  const { success } = await env.TTS_LIMITER.limit({ key: ip });
+  if (!success) return json({ error: "rate_limited" }, 429, headers);
+
+  const upstream = await fetch(`${env.ELEVENLABS_BASE_URL || "https://api.elevenlabs.io"}/v1/text-to-speech/${encodeURIComponent(voice)}?output_format=mp3_44100_64`, {
+    method: "POST",
+    headers: { "xi-api-key": key, "Content-Type": "application/json", Accept: "audio/mpeg" },
+    body: JSON.stringify({ text, model_id: env.TTS_MODEL, voice_settings: FLO_VOICE_SETTINGS }),
+  });
+  if (!upstream.ok) {
+    console.error(`ElevenLabs ${upstream.status}: ${(await upstream.text()).slice(0, 300)}`);
+    const code = upstream.status === 401 ? "server_misconfigured" : upstream.status === 429 ? "rate_limited" : "upstream";
+    return json({ error: code }, upstream.status === 429 ? 429 : 502, headers);
+  }
+  const audio = await upstream.arrayBuffer();
+  ctx.waitUntil(cache.put(cacheKey, new Response(audio, { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=2592000" } })));
+  return new Response(audio, { status: 200, headers: { ...audioHeaders, "X-Cache": "MISS" } });
 }
 
 type Turn = { role: "ai" | "me"; text: string };
@@ -16,7 +70,7 @@ function cors(origin: string | null, env: Env): Record<string, string> {
   const allowed = env.ALLOWED_ORIGINS.split(",").map((s) => s.trim());
   const ok = origin && (allowed.includes(origin) || /^http:\/\/localhost:\d+$/.test(origin));
   return ok
-    ? { "Access-Control-Allow-Origin": origin!, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400", Vary: "Origin" }
+    ? { "Access-Control-Allow-Origin": origin!, "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400", Vary: "Origin" }
     : { Vary: "Origin" };
 }
 
@@ -44,13 +98,17 @@ function parseBody(raw: unknown): { level: string; scenarioId: string; history: 
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const origin = request.headers.get("Origin");
     const headers = cors(origin, env);
     const url = new URL(request.url);
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
-    if (url.pathname === "/health") return json({ ok: true }, 200, headers);
+    if (url.pathname === "/health") return json({ ok: true, voice: !!(env.ELEVENLABS_API_KEY?.trim() && env.FLO_VOICE_ID?.trim()) }, 200, headers);
+    if (url.pathname === "/tts" && request.method === "POST") {
+      if (!headers["Access-Control-Allow-Origin"]) return json({ error: "origin_not_allowed" }, 403, headers);
+      try { return await tts(request, env, ctx, headers); } catch (e) { console.error(e); return json({ error: "internal" }, 500, headers); }
+    }
     if (url.pathname !== "/chat" || request.method !== "POST") return json({ error: "not_found" }, 404, headers);
     if (!headers["Access-Control-Allow-Origin"]) return json({ error: "origin_not_allowed" }, 403, headers);
 

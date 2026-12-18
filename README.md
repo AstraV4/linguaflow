@@ -115,3 +115,18 @@ VITE_COACH_URL=http://127.0.0.1:8787 npm run dev
 
 - `src/data/content.js` : niveaux, contenu de base et fusion.
 - `src/data/content-plus.js` : contenu supplémentaire par niveau.
+
+## Voix de Flo (ElevenLabs)
+
+Le coach IA et Flo parlent avec une voix créée pour la mascotte sur [ElevenLabs](https://elevenlabs.io). Sans configuration, le site utilise la voix du navigateur (réglée plus aiguë et enjouée).
+
+1. Créer un compte ElevenLabs, puis **Voices › Voice Design** avec cette description :
+   > A young, bright and bubbly cartoon fox character with a light British accent. High-pitched but clear and natural, playful and warm, speaking at a friendly, moderate pace with crisp articulation, like a cheerful animated sidekick helping people learn English. Studio quality, no background noise.
+
+   Texte d'essai : *Hi, I'm Flo! Let's learn English together. Five minutes a day is all it takes!*
+2. Écouter les propositions, enregistrer la préférée (nom : « Flo »), puis copier son **Voice ID**.
+3. Créer une **clé API** ElevenLabs (droit « Text to Speech » suffisant).
+4. Dans GitHub › Settings › Secrets and variables › Actions, ajouter `ELEVENLABS_API_KEY` et `FLO_VOICE_ID`.
+5. Relancer le workflow **Déploiement du coach IA** (Actions › Run workflow).
+
+Le Worker (`/tts`) garde la clé côté serveur, met chaque phrase en cache 30 jours (une phrase déjà dite n'est pas refacturée) et limite à 30 phrases nouvelles par minute et par adresse IP. Modèle utilisé : `eleven_flash_v2_5` (variable `TTS_MODEL` dans `worker/wrangler.toml`).
