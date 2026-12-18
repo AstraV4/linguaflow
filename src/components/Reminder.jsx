@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { BellRing, BellOff, Send, Share, PlusSquare, Loader2 } from 'lucide-react'
 import Mascot from './Mascot.jsx'
 import { useApp } from '../lib/store.jsx'
+import { track } from '../lib/analytics.js'
 import { pushSupported, isIOS, isStandalone, getReminder, setReminder, enablePush, disablePush, currentSubscription, sendTest } from '../lib/push.js'
 
 const HOURS = Array.from({ length: 17 }, (_, i) => i + 6) // 6 h → 22 h
@@ -49,7 +50,7 @@ export default function Reminder() {
   }
   const toggle = () => run(async () => {
     if (device) { setS(await disablePush()); setDevice(false); setMsg({ ok: 'Rappel coupé sur cet appareil.' }) }
-    else { setS(await enablePush(s.publicKey, s.hour)); setDevice(true); setMsg({ ok: `C’est noté : rappel chaque jour vers ${s.hour} h, seulement s’il reste quelque chose à faire.` }) }
+    else { setS(await enablePush(s.publicKey, s.hour)); setDevice(true); track('push_on'); setMsg({ ok: `C’est noté : rappel chaque jour vers ${s.hour} h, seulement s’il reste quelque chose à faire.` }) }
   })
   const changeHour = (h) => run(async () => { setS(await setReminder(h, s.enabled || device)) })
   const test = () => run(async () => {

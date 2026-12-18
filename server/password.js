@@ -110,3 +110,64 @@ export async function passwordApi(route, ctx) {
   }
   return send(res, 404, { error: 'not_found' })
 }
+
+/**
+ * Sécurité du compte depuis le profil (connecté) :
+ * POST /api/account/password { current, next } : les autres appareils sont déconnectés.
+ * POST /api/account/email { password, email } : un avis est envoyé à l'ancienne adresse si l'envoi d'e-mails est actif.
+ * GET  /api/account/export : toutes les données du compte, en JSON (droit à la portabilité).
+ */
+export async function accountApi(route, ctx) {
+  const { req, res, user, readJson, send, limited, EMAIL_RE, hashPassword, verifyPassword, loadProgress } = ctx
+  if (!user) return send(res, 401, { error: 'not_signed_in' })
+  if (route === 'GET /api/account/export') {
+    if (limited(`export:${user.id}`, 10, 60 * 60 * 1000)) return send(res, 429, { error: 'rate_limited' })
+    const { rows: u } = await pool.query('SELECT email, username, created_at FROM users WHERE id = $1', [user.id])
+    const { rows: friends } = await pool.query(
+      `SELECT u.username, f.status, f.created_at FROM friendships f
+       JOIN users u ON u.id = CASE WHEN f.user_a = $1 THEN f.user_b ELSE f.user_a END
+       WHERE f.user_a = $1 OR f.user_b = $1`, [user.id])
+    const { rows: duels } = await pool.query(
+      `SELECT d.id, d.lang, d.level, d.created_at, uf.username AS challenger, ut.username AS opponent, d.from_score, d.to_score
+       FROM duels d JOIN users uf ON uf.id = d.from_id JOIN users ut ON ut.id = d.to_id
+       WHERE d.from_id = $1 OR d.to_id = $1`, [user.id])
+    const data = { exportedAt: new Date().toISOString(), account: u[0], progress: await loadProgress(user.id), friends, duels }
+    return send(res, 200, data, { 'Content-Disposition': 'attachment; filename="linguaflow-mes-donnees.json"' })
+  }
+  if (limited(`acct:${user.id}`, 10, 15 * 60 * 1000)) return send(res, 429, { error: 'rate_limited' })
+  const body = await readJson(req)
+  const { rows } = await pool.query('SELECT email, pass_hash FROM users WHERE id = $1', [user.id])
+  if (!rows[0]) return send(res, 401, { error: 'not_signed_in' })
+  if (route === 'POST /api/account/password') {
+    const next = String(body.next || '')
+    if (!(await verifyPassword(String(body.current || ''), rows[0].pass_hash))) return send(res, 401, { error: 'bad_password' })
+    if (next.length < 8) return send(res, 400, { error: 'weak_password' })
+    if (next.length > 128) return send(res, 400, { error: 'invalid_password' })
+    await pool.query('UPDATE users SET pass_hash = $1 WHERE id = $2', [await hashPassword(next), user.id])
+    await pool.query('DELETE FROM sessions WHERE user_id = $1 AND token_hash <> $2', [user.id, user.tokenHash])
+    await pool.query('DELETE FROM password_resets WHERE user_id = $1', [user.id])
+    return send(res, 200, { ok: true })
+  }
+  if (route === 'POST /api/account/email') {
+    const email = String(body.email || '').trim().toLowerCase()
+    if (!(await verifyPassword(String(body.password || ''), rows[0].pass_hash))) return send(res, 401, { error: 'bad_password' })
+    if (!EMAIL_RE.test(email) || email.length > 254) return send(res, 400, { error: 'invalid_email' })
+    if (email === rows[0].email) return send(res, 200, { user: { email } })
+    try {
+      await pool.query('UPDATE users SET email = $1 WHERE id = $2', [email, user.id])
+    } catch (err) {
+      if (err.code === '23505') return send(res, 409, { error: 'email_taken' })
+      throw err
+    }
+    if (mailAvailable()) {
+      sendMail({
+        to: rows[0].email,
+        subject: 'Votre adresse e-mail LinguaFlow a été modifiée',
+        text: `Bonjour,\n\nL'adresse e-mail de votre compte LinguaFlow vient d'être remplacée par ${email}.\nSi vous n'êtes pas à l'origine de ce changement, répondez à cet e-mail ou contactez-nous rapidement.\n\nL'équipe LinguaFlow`,
+        html: `<p>Bonjour,</p><p>L’adresse e-mail de votre compte LinguaFlow vient d’être remplacée par <b>${email.replace(/[<>&"]/g, '')}</b>.</p><p>Si vous n’êtes pas à l’origine de ce changement, répondez à cet e-mail ou contactez-nous rapidement.</p><p>L’équipe LinguaFlow</p>`,
+      }).catch((err) => console.error(`Avis de changement d'e-mail non envoyé : ${err.message}`))
+    }
+    return send(res, 200, { user: { email } })
+  }
+  return send(res, 404, { error: 'not_found' })
+}

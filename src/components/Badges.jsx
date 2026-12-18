@@ -1,27 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Lock, Trophy } from 'lucide-react'
+import { Lock, Trophy, Check, ArrowRight, Lightbulb } from 'lucide-react'
 import Mascot from './Mascot.jsx'
-import { LiquidBar } from './ui.jsx'
-import { useApp } from '../lib/store.jsx'
-import { badgeList, playerLevel, TITLES } from '../lib/badges.js'
+import { LiquidBar, Sheet, Button } from './ui.jsx'
+import { useApp, scrollToId } from '../lib/store.jsx'
+import { badgeList, playerLevel, TITLES, BADGE_HELP } from '../lib/badges.js'
 import { celebrate } from '../lib/fx.js'
 
 function useProgress() {
   const a = useApp()
-  return { xp: a.xp, detected: a.detected, learned: a.learned, bestStreak: a.bestStreak, days: a.days, lessonsDone: a.lessonsDone, review: a.review, pronDone: a.pronDone, dialoguesDone: a.dialoguesDone, badgesSeen: a.badgesSeen }
+  return { xp: a.xp, detected: a.detected, detectedEn: a.detectedEn, langLevels: a.langLevels, learned: a.learned, bestStreak: a.bestStreak, days: a.days, lessonsDone: a.lessonsDone, review: a.review, pronDone: a.pronDone, dialoguesDone: a.dialoguesDone, badgesSeen: a.badgesSeen }
 }
 
 /* ---------- Carte de joueur : niveau, titre, XP jusqu'au niveau suivant ---------- */
 export function PlayerCard() {
-  const { xp } = useApp()
+  const { xp, profile } = useApp()
   const L = playerLevel(xp)
   const next = TITLES.find(([min]) => min > L.n)
   return (
     <div className="glass relative overflow-hidden rounded-3xl p-5">
       <div className="relative flex items-center gap-4">
         <div className="relative shrink-0">
-          <Mascot mood="cheer" className="h-24 w-20" title="Flo" />
+          <Mascot mood="cheer" fur={profile.avatar.fur} acc={profile.avatar.acc} className="h-24 w-20" title="Ton avatar" />
           <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-2.5 py-0.5 text-xs font-extrabold text-white shadow">Niv. {L.n}</span>
         </div>
         <div className="min-w-0 flex-1">
@@ -33,6 +33,50 @@ export function PlayerCard() {
         </div>
       </div>
     </div>
+  )
+}
+
+/* ---------- Fiche d'un badge : comment l'obtenir et où aller ---------- */
+function goTo(target, openPlacement) {
+  if (target === 'placement') return openPlacement()
+  if (target.startsWith('mode:')) {
+    const mode = target.slice(5)
+    scrollToId('labo')
+    setTimeout(() => window.dispatchEvent(new CustomEvent('lf:mode', { detail: mode })), 350)
+    return
+  }
+  scrollToId(target)
+}
+function BadgeSheet({ b, onClose }) {
+  const { openPlacement } = useApp()
+  const help = BADGE_HELP[b.id] || {}
+  const progress = b.unitPct ? `${b.v} %` : `${b.v} / ${b.goal}`
+  return (
+    <Sheet title={`Badge · ${b.cat}`} onClose={onClose}>
+      <div className="flex items-center gap-4">
+        <span className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl border text-5xl ${b.earned ? 'border-amber-400/40 bg-gradient-to-br from-amber-400/20 to-rose-500/10' : 'border-dashed border-line/20'}`} aria-hidden>
+          <span className={b.earned ? '' : 'opacity-40 grayscale'}>{b.icon}</span>
+        </span>
+        <div className="min-w-0">
+          <p className="font-display text-2xl font-extrabold leading-tight">{b.name}</p>
+          <p className={`mt-1 inline-flex items-center gap-1.5 text-sm font-semibold ${b.earned ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted'}`}>
+            {b.earned ? <><Check size={15} />Obtenu</> : <><Lock size={14} />À débloquer</>}
+          </p>
+        </div>
+      </div>
+      <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-muted">Comment l’obtenir</p>
+      <p className="mt-1 text-[15px] leading-relaxed">{help.how || b.desc}</p>
+      {!b.earned && (
+        <div className="mt-4">
+          <div className="flex items-center justify-between text-sm"><span className="text-muted">Ta progression</span><span className="font-semibold tabular-nums">{progress}</span></div>
+          <LiquidBar value={b.pct * 100} className="mt-1.5 h-2.5" />
+        </div>
+      )}
+      {help.tip && <p className="mt-4 flex items-start gap-2 rounded-2xl bg-cyan-500/10 px-4 py-3 text-sm"><Lightbulb size={16} className="mt-0.5 shrink-0 text-cyan-500" />{help.tip}</p>}
+      {help.go && !b.earned && (
+        <Button className="mt-5 w-full" onClick={() => { onClose(); setTimeout(() => goTo(help.go[1], openPlacement), 200) }}>{help.go[0]}<ArrowRight size={17} /></Button>
+      )}
+    </Sheet>
   )
 }
 
@@ -52,7 +96,7 @@ export function BadgeGrid() {
       <LiquidBar value={(earned / list.length) * 100} className="mt-2 h-2" color="from-amber-400 via-rose-500 to-indigo-500" />
       <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-6">
         {list.map((x) => (
-          <button key={x.id} type="button" onClick={() => setSel(sel === x.id ? null : x.id)} aria-pressed={sel === x.id}
+          <button key={x.id} type="button" onClick={() => setSel(x.id)} aria-haspopup="dialog"
             aria-label={`${x.name} : ${x.desc}${x.earned ? ' (obtenu)' : ` (${Math.round(x.pct * 100)} %)`}`}
             className={`relative flex aspect-square flex-col items-center justify-center rounded-2xl border text-center transition-colors ${x.earned ? 'border-amber-400/40 bg-gradient-to-br from-amber-400/20 to-rose-500/10' : 'border-dashed border-line/15'} ${sel === x.id ? 'ring-2 ring-indigo-500' : ''}`}>
             <span className={`text-2xl leading-none sm:text-3xl ${x.earned ? '' : 'opacity-30 grayscale'}`} aria-hidden>{x.icon}</span>
@@ -61,17 +105,8 @@ export function BadgeGrid() {
           </button>
         ))}
       </div>
-      <div className="mt-3 min-h-[64px] rounded-2xl bg-line/[0.04] p-3" role="status">
-        {b ? (
-          <div className="flex items-center gap-3">
-            <span className="text-3xl" aria-hidden>{b.icon}</span>
-            <div className="min-w-0">
-              <p className="font-display font-extrabold">{b.name} {b.earned && <span className="text-sm text-emerald-600 dark:text-emerald-400">· obtenu</span>}</p>
-              <p className="text-sm text-muted">{b.desc}{!b.earned && (b.unitPct ? ` · ${b.v} %` : ` · ${b.v} / ${b.goal}`)}</p>
-            </div>
-          </div>
-        ) : <p className="text-sm text-muted">Touche un badge pour voir comment l’obtenir.</p>}
-      </div>
+      <p className="mt-3 flex items-center gap-2 text-sm text-muted"><Lightbulb size={15} className="shrink-0 text-cyan-500" />Touche un badge pour savoir comment l’obtenir.</p>
+      <AnimatePresence>{b && <BadgeSheet key={b.id} b={b} onClose={() => setSel(null)} />}</AnimatePresence>
     </div>
   )
 }

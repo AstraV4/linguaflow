@@ -8,6 +8,7 @@ import Mascot from './Mascot.jsx'
 import { useApp } from '../lib/store.jsx'
 import { spring } from './ui.jsx'
 import { LANGS } from '../lib/lang.js'
+import { track } from '../lib/analytics.js'
 
 function Bubble({ m, accent, speaking, onSay }) {
   const [showFr, setShowFr] = useState(false)
@@ -136,6 +137,7 @@ export default function Coach({ level, accent }) {
         return copy
       })
       setSuggestions(r.suggestions)
+      track('coach')
       if (!profile.coachUsed) updateProfile({ coachUsed: true })
       if (autoVoice) say(r.reply)
       addXp(correction ? 5 : 10)

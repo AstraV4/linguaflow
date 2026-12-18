@@ -56,6 +56,35 @@ export const BADGES = [
   { id: 'sommet', cat: 'Débuts', icon: '⛰️', name: 'Sommet', desc: 'Être placé au niveau C1 ou C2', goal: 1, value: (s) => (lv(s.detected) >= 4 ? 1 : 0) },
 ]
 
+// Fiche de chaque badge : comment l'obtenir, une astuce, et où aller pour le gagner.
+// go : 'placement' (test de niveau), 'mode:…' (exercice du labo) ou identifiant d'une section du site.
+export const BADGE_HELP = {
+  'premiers-pas': { how: 'Gagne n’importe quel XP : une flashcard, une question de quiz ou une leçon suffit.', tip: 'Le plus simple : une flashcard du labo.', go: ['Faire une flashcard', 'mode:cards'] },
+  boussole: { how: 'Passe le test de niveau (5 questions adaptatives), dans n’importe quelle langue.', tip: 'Il dure environ une minute et règle ton parcours.', go: ['Passer le test', 'placement'] },
+  'objectif-jour': { how: 'Gagne 50 XP dans la même journée.', tip: 'Une leçon complète rapporte vite des XP, et chaque bonne réponse au quiz aussi.', go: ['Ouvrir les cours', 'cours'] },
+  'serie-3': { how: 'Gagne au moins 1 XP trois jours de suite.', tip: 'Active le rappel quotidien pour ne pas casser ta série.', go: ['Régler le rappel', 'rappel'] },
+  'serie-7': { how: 'Gagne au moins 1 XP sept jours de suite.', tip: 'Quelques minutes par jour suffisent : la régularité compte plus que la durée.', go: ['Régler le rappel', 'rappel'] },
+  'serie-30': { how: 'Gagne au moins 1 XP trente jours de suite.', tip: 'Fais tes révisions du jour : c’est rapide et ça compte pour la série.', go: ['Mes révisions', 'mode:review'] },
+  'xp-100': { how: 'Atteins 100 XP au total.', tip: 'Le quiz express et les leçons sont les plus rentables.', go: ['Faire un quiz', 'mode:quiz'] },
+  'xp-1000': { how: 'Atteins 1 000 XP au total.', tip: 'Varie les exercices : leçons, dialogues, coach IA et duels rapportent tous des XP.', go: ['Ouvrir les cours', 'cours'] },
+  'xp-5000': { how: 'Atteins 5 000 XP au total.', tip: 'Un objectif au long cours : garde ta série et défie tes amis.', go: ['Mes amis', 'amis'] },
+  'lecon-1': { how: 'Termine une leçon : au moins 2 bonnes réponses sur 3 à son petit quiz final.', tip: 'Commence par la première leçon de ton niveau.', go: ['Ouvrir les cours', 'cours'] },
+  'lecon-10': { how: 'Termine 10 leçons, toutes langues confondues.', tip: 'Une leçon prend environ 5 minutes.', go: ['Ouvrir les cours', 'cours'] },
+  'niveau-complet': { how: 'Termine les 8 leçons d’un même niveau (grammaire, vocabulaire et expressions).', tip: 'Ta progression par niveau s’affiche en haut de la liste des leçons.', go: ['Ouvrir les cours', 'cours'] },
+  'lecons-toutes': { how: 'Termine toutes les leçons d’une langue, du A1 au C2.', tip: 'Le pourcentage montre ton avancée dans la langue la plus avancée.', go: ['Ouvrir les cours', 'cours'] },
+  'pron-1': { how: 'Valide une leçon de prononciation : écoute, test d’oreille, puis parle.', tip: 'Autorise le micro pour que Flo puisse t’écouter.', go: ['Prononciation', 'prononciation'] },
+  'pron-toutes': { how: 'Valide toutes les leçons de prononciation d’une langue.', tip: 'Le mode lent aide beaucoup pour les sons difficiles.', go: ['Prononciation', 'prononciation'] },
+  'dialogue-1': { how: 'Écoute un dialogue et réponds juste aux questions de compréhension.', tip: 'Tu peux afficher la traduction réplique par réplique.', go: ['Les dialogues', 'dialogues'] },
+  'dialogue-tous': { how: 'Comprends tous les dialogues d’une langue.', tip: 'Rejoue ensuite chaque scène avec le coach IA.', go: ['Les dialogues', 'dialogues'] },
+  'cartes-8': { how: 'Maîtrise 8 flashcards en appuyant sur « Je connais ».', tip: 'Retourne la carte et écoute la prononciation avant de répondre.', go: ['Faire des flashcards', 'mode:cards'] },
+  'cartes-50': { how: 'Maîtrise 50 flashcards.', tip: 'Change de niveau dans le labo pour découvrir d’autres cartes.', go: ['Faire des flashcards', 'mode:cards'] },
+  'quiz-serie-3': { how: 'Donne 3 bonnes réponses d’affilée au quiz express.', tip: 'Lis bien l’explication après chaque erreur.', go: ['Faire un quiz', 'mode:quiz'] },
+  'quiz-serie-10': { how: 'Donne 10 bonnes réponses d’affilée au quiz express.', tip: 'Commence par un niveau où tu te sens à l’aise.', go: ['Faire un quiz', 'mode:quiz'] },
+  'revision-1': { how: 'Réussis un élément en révision plusieurs fois, à des jours différents, jusqu’à le maîtriser.', tip: 'Tes erreurs arrivent automatiquement dans la révision.', go: ['Mes révisions', 'mode:review'] },
+  'revision-25': { how: 'Maîtrise 25 éléments en révision.', tip: 'Fais tes révisions chaque jour : elles reviennent au bon moment.', go: ['Mes révisions', 'mode:review'] },
+  sommet: { how: 'Obtiens le niveau C1 ou C2 au test de niveau, dans n’importe quelle langue.', tip: 'Tu peux repasser le test quand tu veux.', go: ['Passer le test', 'placement'] },
+}
+
 const bestDetected = (p) => [p.detected, p.detectedEn, ...Object.values(p.langLevels || {}).map((x) => x?.detected)]
   .filter((d) => lv(d) >= 0).sort((a, b) => lv(b) - lv(a))[0] || null
 export function statsOf(p) {

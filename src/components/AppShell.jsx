@@ -20,7 +20,9 @@ import { speak } from '../lib/speech.js'
 import { useContent, useLang } from '../lib/useContent.js'
 import { LangToggle, useSwitchLang } from './LangSwitch.jsx'
 import { FriendsAppSection } from './Friends.jsx'
+import ProfileEditor, { ProfileHeader } from './ProfileEditor.jsx'
 import { openFriends } from '../lib/links.js'
+import { trackSection } from '../lib/analytics.js'
 import { LANGS } from '../lib/lang.js'
 
 const TABS = [
@@ -320,26 +322,13 @@ function ReviewScreen() {
   )
 }
 function ProfileScreen() {
-  const { account, openAccount, theme, toggleTheme, openPlacement, detected, xp, bestStreak } = useApp()
-  const { lang, go: switchLang } = useSwitchLang()
-  const signed = account.status === 'user'
-  const Row = ({ icon: Icon, label, value, onClick }) => (
-    <button type="button" onClick={onClick} className="flex min-h-[54px] w-full items-center gap-3 px-4 text-left">
-      <Icon size={19} className="shrink-0 text-indigo-500" /><span className="flex-1 font-semibold">{label}</span>
-      {value && <span className="text-sm text-muted">{value}</span>}<ChevronRight size={18} className="text-muted" />
-    </button>
-  )
   return (
     <>
-      <FloHello mood="cheer" title={signed ? account.email : 'Ton profil'} text={`${xp} XP au total · meilleure série de bonnes réponses : ${bestStreak}`} />
-      <div className="glass mb-4 divide-y divide-line/10 overflow-hidden rounded-3xl">
-        {account.status !== 'unavailable' && <Row icon={UserCircle2} label={signed ? 'Mon compte' : 'Créer un compte / se connecter'} value={signed ? (account.sync === 'saved' ? 'Synchronisé' : '') : 'Sauvegarde'} onClick={openAccount} />}
-        <Row icon={Languages} label="Langue apprise" value={`${LANGS[lang].flag} ${LANGS[lang].label}`} onClick={() => switchLang()} />
-        <Row icon={theme === 'dark' ? Moon : Sun} label="Thème" value={theme === 'dark' ? 'Sombre' : 'Clair'} onClick={toggleTheme} />
-        <Row icon={Compass} label="Test de niveau" value={detected ? `Niveau ${detected}` : 'À faire'} onClick={openPlacement} />
-      </div>
+      <ProfileHeader />
       <div className="mb-4 grid gap-4"><PlayerCard /><BadgeGrid /></div>
       <FriendsAppSection />
+      <p className="mb-2 px-1 font-display text-lg font-bold">Réglages</p>
+      <ProfileEditor showHeader={false} />
       <Reminder />
       <Dashboard app />
       <Faq />
@@ -366,6 +355,7 @@ export default function AppShell() {
   const pos = useRef({})
   const tabRef = useRef(tab)
   tabRef.current = tab
+  useEffect(() => { trackSection(`app-${tab}`) }, [tab])
   const go = useCallback((t) => {
     const cur = tabRef.current
     if (t === cur) { window.scrollTo({ top: 0, behavior: 'smooth' }); return }

@@ -23,7 +23,7 @@ const mailServer = http.createServer((req, res) => {
 }).listen(MAIL_PORT)
 
 const srv = spawn(process.execPath, ['server/index.js'], {
-  env: { ...process.env, PORT: String(PORT), RESEND_API_KEY: 're_test', RESEND_BASE_URL: `http://localhost:${MAIL_PORT}`, PUBLIC_URL: BASE, MAIL_FROM: 'LinguaFlow <noreply@example.test>' },
+  env: { ...process.env, PORT: String(PORT), RESEND_API_KEY: 're_test', RESEND_BASE_URL: `http://localhost:${MAIL_PORT}`, PUBLIC_URL: BASE, MAIL_FROM: 'LinguaFlow <noreply@example.test>', ADMIN_EMAILS: 'admin@example.test' },
   stdio: ['ignore', 'pipe', 'pipe'],
 })
 let srvLog = ''
@@ -139,6 +139,50 @@ try {
   check(!a.friends.some((f) => f.username === 'carol'), 'Alice retire Carol de ses amis')
   check((await carol.call('GET', 'social')).data.friends.length === 0, 'Carol ne voit plus Alice')
 
+  console.log('\n=== Profil : sécurité, confidentialité, export ===')
+  check((await bob.call('POST', 'account/password', { current: 'mauvais', next: 'bobautre12' })).data.error === 'bad_password', 'mot de passe actuel vérifié')
+  const bobOther = client(); await bobOther.call('POST', 'login', { email: 'bob@example.test', password: 'motdepasse2' })
+  check((await bob.call('POST', 'account/password', { current: 'motdepasse2', next: 'bobautre12' })).status === 200, 'changement de mot de passe')
+  check((await bob.call('GET', 'me')).status === 200 && (await bobOther.call('GET', 'me')).status === 401, 'cet appareil reste connecté, les autres sont déconnectés')
+  check((await bob.call('POST', 'account/email', { password: 'bobautre12', email: 'carol@example.test' })).data.error === 'email_taken', 'adresse déjà utilisée refusée')
+  const nMails = mails.length
+  const em = await bob.call('POST', 'account/email', { password: 'bobautre12', email: 'Bob.Nouveau@example.test' })
+  await sleep(300)
+  check(em.data.user?.email === 'bob.nouveau@example.test' && mails.length === nMails + 1 && mails.at(-1).to[0] === 'bob@example.test', 'changement d’e-mail, avis envoyé à l’ancienne adresse')
+  check((await client().call('POST', 'login', { email: 'bob.nouveau@example.test', password: 'bobautre12' })).status === 200, 'connexion avec la nouvelle adresse')
+  const ex = await bob.call('GET', 'account/export')
+  check(ex.data.account?.email === 'bob.nouveau@example.test' && Array.isArray(ex.data.friends) && ex.data.progress, 'export des données du compte')
+  await bob.call('PUT', 'progress', { progress: { xp: 500, days: { [today]: 40 }, lang: 'es', langLevels: { es: { level: 'B2', detected: 'B2' } }, profile: { hideStats: true, avatar: { fur: 'night', acc: 'crown' } } } })
+  a = (await alice.call('GET', 'social')).data
+  const hid = a.friends.find((f) => f.username === 'Bob.B')
+  check(hid?.hidden === true && hid.weekXp === 0 && hid.level === null && hid.avatar?.fur === 'night', 'progression masquée : les amis voient seulement pseudo et avatar')
+  check((await bob.call('GET', 'social')).data.me.weekXp === 40, 'Bob voit toujours ses propres statistiques')
+  await bob.call('PUT', 'progress', { progress: { xp: 500, days: { [today]: 40 }, lang: 'es', langLevels: { es: { level: 'B2', detected: 'B2' } }, profile: { hideStats: false, avatar: { fur: 'night', acc: 'crown' } } } })
+
+  console.log('\n=== Mesure d’audience et tableau de bord ===')
+  const beacon = (body, ua = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148 Safari/604.1') =>
+    fetch(`${BASE}/api/a`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': ua, 'X-Forwarded-For': '203.0.113.7' }, body: JSON.stringify(body) })
+  check((await beacon({ t: 'view', app: true, installed: true, lang: 'es', ref: 'www.google.com', nav: 'fr' })).status === 204, 'visite enregistrée (204)')
+  await beacon({ t: 'view', app: true, installed: true, lang: 'es' })
+  await beacon({ t: 'view', lang: 'en' }, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0 Safari/537.36')
+  await beacon({ t: 'view' }, 'Googlebot/2.1 (+http://www.google.com/bot.html)')
+  await beacon({ t: 'time', s: 95 }); await beacon({ t: 'time', s: 5000 })
+  await beacon({ t: 'section', id: 'cours' }); await beacon({ t: 'section', id: '<script>' })
+  await beacon({ t: 'install' }); await beacon({ t: 'event', e: 'lesson' }); await beacon({ t: 'event', e: 'nimporte' })
+  const admin = client()
+  await admin.call('POST', 'register', { email: 'admin@example.test', password: 'adminadmin1' })
+  check((await alice.call('GET', 'admin/stats')).status === 403, 'tableau de bord refusé à un compte non autorisé')
+  check((await client().call('GET', 'admin/stats')).status === 401, 'tableau de bord refusé sans connexion')
+  check((await admin.call('GET', 'me')).data.user?.admin === true, 'le compte administrateur est reconnu')
+  const st = (await admin.call('GET', 'admin/stats?days=7')).data
+  check(st.total?.visitors === 2 && st.total.views === 3, `visiteurs uniques 2, visites 3, robot ignoré (${st.total?.visitors}/${st.total?.views})`)
+  check(st.total.time === 95 + 1800, 'temps à l’écran plafonné à 30 min par envoi')
+  check(st.total.installs === 1 && st.total.installed_users === 1, 'installation et utilisateur depuis l’icône comptés')
+  check(st.dist.os.some((x) => x.k === 'iOS') && st.dist.os.some((x) => x.k === 'Windows') && st.dist.referrer.some((x) => x.k === 'google.com'), 'appareils et provenance')
+  check(st.dist.section.length === 1 && st.dist.event.length === 1, 'sections et événements inconnus ignorés')
+  check(st.users.total >= 5 && st.learn && st.social.friendships >= 1, 'statistiques des comptes et de l’apprentissage')
+  check(!JSON.stringify(st).includes('203.0.113.7') && !JSON.stringify(st).includes('@example.test'), 'aucune adresse IP ni e-mail dans les statistiques')
+
   // Interface : Alice voit la ligue et joue un duel depuis le site.
   console.log('\n=== Interface ===')
   const require = createRequire(import.meta.url)
@@ -174,7 +218,7 @@ try {
   await q.getByRole('button', { name: 'Se connecter ou créer un compte' }).first().click()
   await q.getByRole('tab', { name: 'Se connecter' }).click()
   await q.getByRole('button', { name: 'Mot de passe oublié ?' }).click()
-  await q.getByLabel('Adresse e-mail').fill('bob@example.test')
+  await q.getByLabel('Adresse e-mail').fill('bob.nouveau@example.test')
   const before = mails.length
   await q.getByRole('button', { name: 'Envoyer le lien' }).click()
   await q.waitForTimeout(800)
@@ -188,7 +232,7 @@ try {
   await q2.locator('#acc-newpass').fill('bobnouveau1')
   await q2.getByRole('button', { name: 'Enregistrer et me connecter' }).click()
   await q2.waitForTimeout(1200)
-  check(await q2.getByText('bob@example.test').first().isVisible(), 'Bob est connecté avec son nouveau mot de passe')
+  check(await q2.getByText('bob.nouveau@example.test').first().isVisible(), 'Bob est connecté avec son nouveau mot de passe')
   // Affichage de la section Amis (connecté, avec amis et duels) sur toutes les largeurs.
   const { audit } = require('./check-ui.cjs')
   for (const w of [320, 360, 390, 768, 1280]) {

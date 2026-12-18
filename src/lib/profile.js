@@ -14,7 +14,11 @@ export const PACES = [
   { minutes: 15, xp: 80, label: 'Sérieux' },
   { minutes: 20, xp: 120, label: 'Intensif' },
 ]
-export const DEFAULT_PROFILE = { goal: null, minutes: 10, onboarded: false, coachUsed: false, tourDone: false, checklistHidden: false }
+// Avatar : Flo personnalisé (pelage et accessoire). Confidentialité : masquer sa progression aux amis.
+export const FURS = ['orange', 'arctic', 'fennec', 'night', 'rose']
+export const ACCESSORIES = ['none', 'glasses', 'crown', 'bow', 'beret']
+export const DEFAULT_PROFILE = { goal: null, minutes: 10, onboarded: false, coachUsed: false, tourDone: false, checklistHidden: false, avatar: { fur: 'orange', acc: 'none' }, hideStats: false }
+export const cleanAvatar = (a) => ({ fur: FURS.includes(a?.fur) ? a.fur : 'orange', acc: ACCESSORIES.includes(a?.acc) ? a.acc : 'none' })
 
 export function cleanProfile(p) {
   if (!p || typeof p !== 'object') return { ...DEFAULT_PROFILE }
@@ -25,6 +29,8 @@ export function cleanProfile(p) {
     coachUsed: p.coachUsed === true,
     tourDone: p.tourDone === true,
     checklistHidden: p.checklistHidden === true,
+    avatar: cleanAvatar(p.avatar),
+    hideStats: p.hideStats === true,
   }
 }
 // Fusion entre appareils : préférences du dernier appareil, étapes franchies jamais perdues.
@@ -37,6 +43,9 @@ export function mergeProfile(stored, incoming) {
     coachUsed: a.coachUsed || b.coachUsed,
     tourDone: a.tourDone || b.tourDone,
     checklistHidden: a.checklistHidden || b.checklistHidden,
+    // Choix personnels : ceux de l'appareil le plus récent.
+    avatar: b.avatar,
+    hideStats: b.hideStats,
   }
 }
 export const goalXp = (profile) => (PACES.find((x) => x.minutes === profile?.minutes) || PACES[1]).xp

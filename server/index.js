@@ -13,8 +13,9 @@ import { cleanReview, mergeReview } from '../src/lib/review.js'
 import { cleanProfile, mergeProfile } from '../src/lib/profile.js'
 import { cleanLang, cleanLangLevels, mergeLangLevels } from '../src/lib/lang.js'
 import { initReminders, reminderApi, notifyUser } from './reminders.js'
-import { initPasswordReset, passwordApi, mailAvailable, cleanupResets } from './password.js'
+import { initPasswordReset, passwordApi, accountApi, mailAvailable, cleanupResets } from './password.js'
 import { initSocial, socialApi } from './social.js'
+import { initAnalytics, collect, adminStats, isAdmin, cleanupAnalytics } from './analytics.js'
 
 const scrypt = promisify(scryptCb)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist')
@@ -54,6 +55,7 @@ async function migrate() {
   await initReminders(pool)
   await initPasswordReset(pool)
   await initSocial(pool, notifyUser)
+  await initAnalytics(pool)
   dbReady = true
 }
 
@@ -180,7 +182,7 @@ function limited(key, max, windowMs) {
 setInterval(() => {
   const now = Date.now()
   for (const [k, a] of attempts) if (a.reset < now) attempts.delete(k)
-  if (dbReady) { pool.query('DELETE FROM sessions WHERE expires_at < now()').catch(() => {}); cleanupResets() }
+  if (dbReady) { pool.query('DELETE FROM sessions WHERE expires_at < now()').catch(() => {}); cleanupResets(); cleanupAnalytics() }
 }, 10 * 60 * 1000).unref()
 const clientIp = (req) => String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '?'
 
@@ -236,8 +238,18 @@ async function api(req, res, url) {
     await reminderApi(route, { req, res, user: await currentUser(req), readJson, send, limited })
     return
   }
+  if (route === 'POST /api/a') return collect(req, res, { readJson, clientIp, limited })
+  if (route === 'GET /api/admin/stats') {
+    const user = await currentUser(req)
+    if (!isAdmin(user)) return send(res, user ? 403 : 401, { error: 'forbidden' })
+    return send(res, 200, await adminStats(user, Number(url.searchParams.get('days')) || 30))
+  }
   if (url.pathname.startsWith('/api/password/')) {
     await passwordApi(route, { req, res, readJson, send, limited, clientIp, EMAIL_RE, hashPassword, createSession, sessionCookie, loadProgress, SESSION_DAYS })
+    return
+  }
+  if (['POST /api/account/password', 'POST /api/account/email', 'GET /api/account/export'].includes(route)) {
+    await accountApi(route, { req, res, user: await currentUser(req), readJson, send, limited, EMAIL_RE, hashPassword, verifyPassword, loadProgress })
     return
   }
   if (url.pathname === '/api/social' || url.pathname.startsWith('/api/social/')) {
@@ -273,7 +285,7 @@ async function api(req, res, url) {
       const ok = await verifyPassword(c.password, rows[0]?.pass_hash || DUMMY_HASH)
       if (!rows[0] || !ok) return send(res, 401, { error: 'bad_credentials' })
       const token = await createSession(rows[0].id)
-      return send(res, 200, { user: { email: rows[0].email, username: rows[0].username || null }, progress: await loadProgress(rows[0].id) },
+      return send(res, 200, { user: { email: rows[0].email, username: rows[0].username || null, admin: isAdmin(rows[0]) }, progress: await loadProgress(rows[0].id) },
         { 'Set-Cookie': sessionCookie(req, token, SESSION_DAYS * 86400) })
     }
     case 'POST /api/logout': {
@@ -284,7 +296,7 @@ async function api(req, res, url) {
     case 'GET /api/me': {
       const user = await currentUser(req)
       if (!user) return send(res, 401, { error: 'not_signed_in' })
-      return send(res, 200, { user: { email: user.email, username: user.username || null }, progress: await loadProgress(user.id) })
+      return send(res, 200, { user: { email: user.email, username: user.username || null, admin: isAdmin(user) }, progress: await loadProgress(user.id) })
     }
     case 'PUT /api/progress': {
       const user = await currentUser(req)
@@ -335,6 +347,7 @@ async function serveStatic(req, res, url) {
   try { rel = decodeURIComponent(url.pathname) } catch { res.writeHead(400).end(); return }
   let file = path.resolve(ROOT, '.' + rel)
   if (file !== ROOT && !file.startsWith(ROOT + path.sep)) { res.writeHead(403).end(); return }
+  if (rel === '/admin/') { res.writeHead(301, { Location: '/admin' }).end(); return }
   if (rel.endsWith('/')) file = path.join(file, 'index.html')
   let entry = await loadFile(file)
   let isIndex = path.basename(file) === 'index.html'

@@ -6,6 +6,7 @@ import { useApp } from '../lib/store.jsx'
 import { errorText, mailAvailable, forgotPassword } from '../lib/account.js'
 import { floSay } from '../lib/flo.js'
 import Mascot from './Mascot.jsx'
+import ProfileEditor, { ProfileHeader } from './ProfileEditor.jsx'
 
 /* Bouton du header : « Se connecter » ou initiale de l'utilisateur */
 export function AccountButton({ className = '', full = false, onClick }) {
@@ -222,61 +223,13 @@ function AuthForm() {
 }
 
 function Profile() {
-  const { account, logout, deleteAccount, xp, level, learned, bestStreak, closeAccount } = useApp()
-  const [confirm, setConfirm] = useState(false)
-  const [password, setPassword] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const controls = useAnimationControls()
-
-  const remove = async (e) => {
-    e.preventDefault()
-    setBusy(true); setError('')
-    try { await deleteAccount(password) ; closeAccount() }
-    catch (err) { setError(errorText(err.code)); controls.start(shake) }
-    finally { setBusy(false) }
-  }
-
+  const { account } = useApp()
   return (
     <div className="mt-6">
-      <div className="flex items-center gap-4">
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-xl font-bold uppercase text-white">{(account.email || '?')[0]}</span>
-        <div className="min-w-0">
-          <h2 id="acc-title" className="truncate text-xl font-extrabold">{account.email || ''}</h2>
-          <SyncLine sync={account.sync} />
-        </div>
-      </div>
-
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {[['Niveau', level], ['XP', xp], ['Mots appris', learned], ['Meilleure série', bestStreak]].map(([k, v]) => (
-          <div key={k} className="rounded-2xl border border-line/10 bg-line/[0.03] p-4">
-            <p className="text-xs text-muted">{k}</p><p className="mt-1 font-display text-2xl font-extrabold">{v}</p>
-          </div>
-        ))}
-      </div>
-      <p className="mt-4 flex items-start gap-2 text-sm text-muted"><Smartphone size={16} className="mt-0.5 shrink-0 text-indigo-500" />Connectez-vous avec la même adresse sur un autre appareil : votre progression s’y retrouve automatiquement.</p>
-
-      <Button variant="ghost" onClick={() => { closeAccount(); logout() }} className="mt-6 w-full"><LogOut size={16} />Se déconnecter</Button>
-
-      <div className="mt-6 border-t border-line/10 pt-5">
-        {!confirm ? (
-          <button onClick={() => setConfirm(true)} className="flex min-h-[44px] items-center gap-2 text-sm font-medium text-rose-600 hover:underline dark:text-rose-400">
-            <Trash2 size={15} />Supprimer mon compte et mes données
-          </button>
-        ) : (
-          <motion.form animate={controls} onSubmit={remove} className="space-y-3">
-            <p className="text-sm">La suppression est définitive : votre compte et votre progression seront effacés. Confirmez avec votre mot de passe.</p>
-            <Field id="acc-del" icon={Lock} label="Mot de passe" toggle value={password} onChange={setPassword} autoComplete="current-password" />
-            {error && <p role="alert" className="text-sm font-medium text-rose-600 dark:text-rose-400">{error}</p>}
-            <div className="flex gap-2">
-              <Button type="button" variant="ghost" onClick={() => { setConfirm(false); setPassword(''); setError('') }} className="flex-1">Annuler</Button>
-              <button type="submit" disabled={busy || !password} className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-2xl bg-rose-600 px-4 text-sm font-semibold text-white disabled:opacity-50">
-                {busy ? <Loader2 size={16} className="animate-spin" /> : <><Trash2 size={15} />Supprimer</>}
-              </button>
-            </div>
-          </motion.form>
-        )}
-      </div>
+      <h2 id="acc-title" className="sr-only">Mon profil</h2>
+      <ProfileHeader />
+      <div className="-mt-2 mb-4 px-1"><SyncLine sync={account.sync} /></div>
+      <ProfileEditor showHeader={false} />
     </div>
   )
 }

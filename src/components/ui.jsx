@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import floMark from '../assets/flo-mark.svg'
+import { X } from 'lucide-react'
 import { motion, useMotionValue, useSpring, useTransform, useInView, animate } from 'framer-motion'
 
 export const spring = { type: 'spring', stiffness: 380, damping: 30 }
@@ -121,3 +122,28 @@ export function SectionHead({ eyebrow, title, sub, icon: Icon, center = true }) 
 
 /* Secousse en cas d'erreur */
 export const shake = { x: [0, -10, 10, -8, 8, -4, 4, 0], transition: { duration: .5 } }
+
+/* ---------- Fenêtre (sheet) : en bas sur mobile, centrée sur ordinateur ---------- */
+export function Sheet({ title, onClose, children }) {
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const k = (e) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', k)
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', k) }
+  }, [onClose])
+  return (
+    <motion.div className="fixed inset-0 z-[75] flex items-end justify-center sm:items-center sm:p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="absolute inset-0 bg-[#090D16]/70 backdrop-blur-md" onClick={onClose} aria-hidden />
+      <motion.div role="dialog" aria-modal="true" aria-label={title} initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={spring}
+        className="relative max-h-[92svh] w-full max-w-lg overflow-y-auto rounded-t-[28px] border border-line/10 bg-bg p-6 shadow-2xl sm:rounded-[28px]">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <p className="min-w-0 truncate font-display text-lg font-bold">{title}</p>
+          <button type="button" onClick={onClose} aria-label="Fermer" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line/10 hover:bg-line/5"><X size={18} /></button>
+        </div>
+        {children}
+      </motion.div>
+    </motion.div>
+  )
+}
+

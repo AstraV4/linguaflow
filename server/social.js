@@ -6,6 +6,7 @@ import { randomInt } from 'node:crypto'
 import { content, ALL_LANGS } from '../src/data/index.js'
 import { badgeList } from '../src/lib/badges.js'
 import { localNow } from './reminders.js'
+import { cleanAvatar } from '../src/lib/profile.js'
 
 const TZ = 'Europe/Paris'
 const USERNAME_RE = /^[A-Za-z0-9_.]{3,20}$/
@@ -68,7 +69,10 @@ export function publicStats(data, now = new Date()) {
   while (days[d]) { streak++; d = shift(d, -1) }
   const lang = ALL_LANGS.includes(p.lang) ? p.lang : 'en'
   const level = lang === 'en' ? p.level || 'A1' : p.langLevels?.[lang]?.level || 'A1'
-  return { lang, level, weekXp, streak, badges: badgeList(p).filter((b) => b.earned).length }
+  const avatar = cleanAvatar(p.profile?.avatar)
+  // Progression masquée par l'utilisateur : ses amis voient seulement son pseudo et son avatar.
+  if (p.profile?.hideStats === true) return { hidden: true, avatar, lang: null, level: null, weekXp: 0, streak: 0, badges: 0 }
+  return { avatar, lang, level, weekXp, streak, badges: badgeList(p).filter((b) => b.earned).length }
 }
 
 /* ---------- Requêtes utilitaires ---------- */
@@ -147,7 +151,9 @@ async function overview(user) {
     [user.id],
   )
   const duels = duelRows.map((d) => duelView(d, user.id, { [String(d.from_id)]: d.from_name, [String(d.to_id)]: d.to_name }))
-  const me = { username: meRows[0]?.username || null, ...publicStats(meRows[0]?.data) }
+  // Ses propres statistiques restent visibles pour soi, même masquées aux amis.
+  const myData = meRows[0]?.data || {}
+  const me = { username: meRows[0]?.username || null, ...publicStats({ ...myData, profile: { ...myData.profile, hideStats: false } }), hiddenFromFriends: myData.profile?.hideStats === true }
   return { me, friends, incoming, outgoing, duels, week: weekInfo() }
 }
 

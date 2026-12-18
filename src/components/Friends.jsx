@@ -2,13 +2,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Users, UserPlus, Share2, Check, X, Loader2, Swords, Trophy, Flame, Medal, AtSign, Clock, ChevronRight, UserMinus, Sparkles, Copy } from 'lucide-react'
-import { Button, SectionHead, spring } from './ui.jsx'
+import { Button, SectionHead, Sheet } from './ui.jsx'
 import { useApp } from '../lib/store.jsx'
 import * as api from '../lib/account.js'
 import { LANGS } from '../lib/lang.js'
 import { content } from '../data/index.js'
 import { floSay, floRight } from '../lib/flo.js'
 import { celebrate } from '../lib/fx.js'
+import { track } from '../lib/analytics.js'
 import { pendingInvite, clearInvite, inviteLink } from '../lib/links.js'
 
 const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`
@@ -88,6 +89,7 @@ function AddFriend({ me, onData }) {
   }
   const share = async () => {
     const url = inviteLink(me)
+    track('share')
     const text = `Rejoins-moi sur LinguaFlow pour apprendre les langues ensemble ! Mon pseudo : @${me}`
     try {
       if (navigator.share) { await navigator.share({ title: 'LinguaFlow', text, url }); return }
@@ -202,6 +204,7 @@ function DuelPlay({ duel, onClose, onDone }) {
     setBusy(true); setError('')
     try {
       const { duel: d } = await api.answerDuel(duel.id, all, Date.now() - t0.current)
+      track('duel')
       setResult(d); onDone(d)
       const xp = d.myScore * 2
       if (xp) addXp(xp)
@@ -290,30 +293,6 @@ function DuelList({ duels, onPlay, onView }) {
         ))}
       </ul>
     </div>
-  )
-}
-
-/* ---------- Fenêtre (sheet) ---------- */
-function Sheet({ title, onClose, children }) {
-  useEffect(() => {
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const k = (e) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', k)
-    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', k) }
-  }, [onClose])
-  return (
-    <motion.div className="fixed inset-0 z-[75] flex items-end justify-center sm:items-center sm:p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-      <div className="absolute inset-0 bg-[#090D16]/70 backdrop-blur-md" onClick={onClose} aria-hidden />
-      <motion.div role="dialog" aria-modal="true" aria-label={title} initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={spring}
-        className="relative max-h-[92svh] w-full max-w-lg overflow-y-auto rounded-t-[28px] border border-line/10 bg-bg p-6 shadow-2xl sm:rounded-[28px]">
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <p className="min-w-0 truncate font-display text-lg font-bold">{title}</p>
-          <button type="button" onClick={onClose} aria-label="Fermer" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line/10 hover:bg-line/5"><X size={18} /></button>
-        </div>
-        {children}
-      </motion.div>
-    </motion.div>
   )
 }
 

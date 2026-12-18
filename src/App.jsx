@@ -13,7 +13,9 @@ import Pronunciation from './components/Pronunciation.jsx'
 import Dialogues from './components/Dialogues.jsx'
 import Friends from './components/Friends.jsx'
 import { openFriends } from './lib/links.js'
-import { useEffect } from 'react'
+import { useEffect, lazy, Suspense } from 'react'
+const AdminDashboard = lazy(() => import('./components/AdminDashboard.jsx'))
+const ADMIN = typeof location !== 'undefined' && location.pathname.replace(/\/+$/, '') === '/admin'
 import { Celebrations } from './components/Badges.jsx'
 import { Onboarding, Checklist } from './components/Onboarding.jsx'
 import { isAppMode } from './lib/flo.js'
@@ -26,6 +28,7 @@ export default function App() {
     if (!openFriends) return
     setTimeout(() => (APP ? window.dispatchEvent(new CustomEvent('lf:goto', { detail: 'amis' })) : document.getElementById('amis')?.scrollIntoView({ behavior: 'smooth' })), 900)
   }, [])
+  if (ADMIN) return <Suspense fallback={null}><AdminDashboard /><AccountModal /></Suspense>
   if (APP) return <><AppShell /><Placement /><AccountModal /><Onboarding /><Celebrations /></>
   return (
     <div className="noise relative">

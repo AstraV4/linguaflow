@@ -12,6 +12,7 @@ import { SectionHead, Button, LiquidBar, spring, shake } from './ui.jsx'
 import { IpaHelp } from './Ipa.jsx'
 import { useApp } from '../lib/store.jsx'
 import { speak, stopSpeaking, speechSupported } from '../lib/speech.js'
+import { track } from '../lib/analytics.js'
 import { burst, celebrate } from '../lib/fx.js'
 
 const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]] } return r }
@@ -175,6 +176,7 @@ function Quiz({ level, accent }) {
   const choose = (k) => {
     if (picked != null) return
     setPicked(k)
+    track('quiz')
     if (k === q.answer) {
       setScore((s) => s + 1); addXp(10)
       setStreak((s) => { const n = s + 1; reportStreak(n); return n })

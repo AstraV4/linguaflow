@@ -27,6 +27,7 @@ export const ERRORS = {
   duel_expired: 'Ce duel a expiré.',
   duel_played: 'Vous avez déjà joué ce duel.',
   duel_not_found: 'Ce duel n’existe plus.',
+  bad_password: 'Mot de passe actuel incorrect.',
 }
 export const errorText = (code) => ERRORS[code] || 'Une erreur est survenue. Réessayez.'
 
@@ -70,3 +71,15 @@ export const friendRespond = (username, accept) => call('POST', 'social/respond'
 export const friendRemove = (username) => call('POST', 'social/remove', { username })
 export const createDuel = (username, lang, level) => call('POST', 'social/duel', { username, lang, level })
 export const answerDuel = (id, answers, ms) => call('POST', 'social/duel/answer', { id, answers, ms })
+
+/* ---------- Sécurité du compte (profil) ---------- */
+export const changePassword = (current, next) => call('POST', 'account/password', { current, next })
+export const changeEmail = (password, email) => call('POST', 'account/email', { password, email })
+/** Télécharge toutes les données du compte (fichier JSON). */
+export async function exportData() {
+  const data = await call('GET', 'account/export')
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
+  const a = Object.assign(document.createElement('a'), { href: url, download: 'linguaflow-mes-donnees.json' })
+  document.body.appendChild(a); a.click(); a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 5000)
+}

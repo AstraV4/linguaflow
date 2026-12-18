@@ -5,6 +5,7 @@ import { cleanReview, mergeReview, mistake, grade } from './review.js'
 import { cleanProfile, mergeProfile, goalXp } from './profile.js'
 import { cleanLang, cleanLangLevels, mergeLangLevels } from './lang.js'
 import { resetToken } from './links.js'
+import { track } from './analytics.js'
 import { setSpeechLang } from './speech.js'
 
 const KEY = 'linguaflow:v1'
@@ -72,7 +73,8 @@ export function AppProvider({ children }) {
     pronDone: mergeIds(server.pronDone, local.pronDone, 'pron'),
     dialoguesDone: mergeIds(server.dialoguesDone, local.dialoguesDone, 'dialogue'),
     badgesSeen: mergeIds(server.badgesSeen, local.badgesSeen, 'badge'),
-    profile: mergeProfile(server.profile, local.profile),
+    // Avatar et confidentialité : à la connexion, les choix enregistrés sur le compte priment.
+    profile: { ...mergeProfile(server.profile, local.profile), ...(server.profile ? { avatar: cleanProfile(server.profile).avatar, hideStats: cleanProfile(server.profile).hideStats } : {}) },
     // Comme le niveau : à la connexion, la langue et les niveaux enregistrés sur le compte priment.
     lang: cleanLang(server.lang || local.lang),
     langLevels: mergeLangLevels(local.langLevels, server.langLevels),
@@ -81,7 +83,7 @@ export function AppProvider({ children }) {
   const signedIn = useCallback(async (data, local) => {
     const merged = combine(data.progress, local)
     applyProgress(merged)
-    setAccount({ status: 'user', email: data.user.email, username: data.user.username || null, sync: 'saving' })
+    setAccount({ status: 'user', email: data.user.email, username: data.user.username || null, admin: data.user.admin === true, sync: 'saving' })
     try {
       const r = await api.pushProgress(merged)
       lastSynced.current = JSON.stringify({ ...r.progress, theme: merged.theme })
@@ -121,7 +123,7 @@ export function AppProvider({ children }) {
 
   const resetProgress = () => { setLevel('A1'); setDetected(null); setXp(0); setLearned(0); setBestStreak(0); setDays({}); setLessonsDone([]); setReview({}); setPronDone([]); setDialoguesDone([]); setBadgesSeen([]); setProfile(cleanProfile(null)); setLangLevels(cleanLangLevels(null)) }
   const accountActions = {
-    register: async (email, password) => signedIn(await api.register(email, password, snapshot), snapshot),
+    register: async (email, password) => { const d = await api.register(email, password, snapshot); track('signup'); return signedIn(d, snapshot) },
     login: async (email, password) => signedIn(await api.login(email, password), snapshot),
     logout: async () => {
       await api.logout().catch(() => {})
@@ -136,6 +138,7 @@ export function AppProvider({ children }) {
     },
     cancelReset: () => setResetTok(null),
     setUsername: (username) => setAccount((a) => ({ ...a, username })),
+    setAccountEmail: (email) => setAccount((a) => ({ ...a, email })),
     deleteAccount: async (password) => {
       await api.deleteAccount(password)
       lastSynced.current = null
@@ -157,6 +160,7 @@ export function AppProvider({ children }) {
     else setLangLevels((v) => cleanLangLevels({ ...v, [lang]: { ...v[lang], level: l } }))
   }, [lang])
   const setCurDetected = useCallback((d) => {
+    if (d) track('placement')
     if (lang === 'en') setDetected(d)
     else setLangLevels((v) => cleanLangLevels({ ...v, [lang]: { ...v[lang], detected: d } }))
   }, [lang])
@@ -164,13 +168,13 @@ export function AppProvider({ children }) {
     lang, setLang: (l) => setLangState(cleanLang(l)), langLevels, detectedEn: detected,
     theme, toggleTheme: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
     level: cur.level, setLevel: setCurLevel, detected: cur.detected, setDetected: setCurDetected, xp, addXp, days,
-    lessonsDone, completeLesson: (id) => setLessonsDone((l) => mergeLessons(l, [id])),
+    lessonsDone, completeLesson: (id) => { track('lesson'); setLessonsDone((l) => mergeLessons(l, [id])) },
     review, addMistake, gradeReview,
-    pronDone, completePron: (id) => setPronDone((l) => mergeIds(l, [id], 'pron')),
-    dialoguesDone, completeDialogue: (id) => setDialoguesDone((l) => mergeIds(l, [id], 'dialogue')),
+    pronDone, completePron: (id) => { track('pron'); setPronDone((l) => mergeIds(l, [id], 'pron')) },
+    dialoguesDone, completeDialogue: (id) => { track('dialogue'); setDialoguesDone((l) => mergeIds(l, [id], 'dialogue')) },
     profile, updateProfile: (patch) => setProfile((p) => cleanProfile({ ...p, ...patch })), dailyGoal: goalXp(profile),
     badgesSeen, markBadges: (ids) => setBadgesSeen((l) => mergeIds(l, ids, 'badge')),
-    learned, addLearned: () => setLearned((n) => n + 1),
+    learned, addLearned: () => { track('flashcard'); setLearned((n) => n + 1) },
     bestStreak, reportStreak: (s) => setBestStreak((b) => Math.max(b, s)),
     placementOpen, openPlacement: () => setPlacementOpen(true), closePlacement: () => setPlacementOpen(false),
     account, ...accountActions, resetToken: resetTok,

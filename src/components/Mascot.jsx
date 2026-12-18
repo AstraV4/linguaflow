@@ -5,11 +5,46 @@ import { useId } from 'react'
   Illustration vectorielle originale. Humeurs : happy (sourire), wave (salue), think (réfléchit),
   cheer (fête une réussite), listen (écoute, casque allumé).
 */
-const ORANGE_DARK = '#C2410C'
 const INK = '#1E1B2E'
 const CREAM = '#FFF7ED'
+// Pelages au choix (avatar du profil) : dégradé du pelage, pattes, bras, intérieur des oreilles.
+export const FUR_STYLES = {
+  orange: { label: 'Roux', stops: ['#FDBA74', '#FB923C', '#EA580C'], dark: '#C2410C', arm: '#F97316', ear: '#7C2D12' },
+  arctic: { label: 'Arctique', stops: ['#F8FAFC', '#E2E8F0', '#CBD5E1'], dark: '#94A3B8', arm: '#E2E8F0', ear: '#64748B' },
+  fennec: { label: 'Fennec', stops: ['#FDE68A', '#FCD34D', '#D97706'], dark: '#B45309', arm: '#FBBF24', ear: '#92400E' },
+  night: { label: 'Nuit', stops: ['#A5B4FC', '#818CF8', '#4F46E5'], dark: '#3730A3', arm: '#6366F1', ear: '#312E81' },
+  rose: { label: 'Rose', stops: ['#FBCFE8', '#F472B6', '#DB2777'], dark: '#9D174D', arm: '#EC4899', ear: '#831843' },
+}
+export const ACCESSORY_LABELS = { none: 'Aucun', glasses: 'Lunettes', crown: 'Couronne', bow: 'Nœud', beret: 'Béret' }
 
-export default function Mascot({ mood = 'happy', className = 'h-40 w-40', animate = true, title = 'Flo, la mascotte de LinguaFlow' }) {
+function Accessory({ acc }) {
+  if (acc === 'glasses') return (
+    <g fill="#ffffff" fillOpacity=".12" stroke={INK} strokeWidth="3.5">
+      <circle cx="80" cy="91" r="15" /><circle cx="120" cy="91" r="15" />
+      <path d="M95 89 Q100 85 105 89" fill="none" />
+    </g>
+  )
+  if (acc === 'crown') return (
+    <path d="M76 46 L80 20 L91 33 L100 14 L109 33 L120 20 L124 46 Z" fill="#FACC15" stroke="#CA8A04" strokeWidth="2.5" strokeLinejoin="round" />
+  )
+  if (acc === 'bow') return (
+    <g transform="translate(70 50) rotate(-20)">
+      <path d="M0 0 L-16 -10 L-16 10 Z M0 0 L16 -10 L16 10 Z" fill="#F43F5E" stroke="#BE123C" strokeWidth="2" strokeLinejoin="round" />
+      <circle cx="0" cy="0" r="4.5" fill="#BE123C" />
+    </g>
+  )
+  if (acc === 'beret') return (
+    <g>
+      <path d="M58 52 Q62 26 100 24 Q140 26 146 50 Q120 42 100 43 Q78 44 58 52 Z" fill="#1E293B" />
+      <circle cx="100" cy="22" r="4" fill="#1E293B" />
+    </g>
+  )
+  return null
+}
+
+export default function Mascot({ mood = 'happy', className = 'h-40 w-40', animate = true, title = 'Flo, la mascotte de LinguaFlow', fur = 'orange', acc = 'none' }) {
+  const F = FUR_STYLES[fur] || FUR_STYLES.orange
+  const ORANGE_DARK = F.dark
   const id = useId().replace(/:/g, '')
   const g = (n) => `${id}-${n}`
   // Animation CSS dont le centre de rotation est exprimé dans les coordonnées du dessin (viewBox).
@@ -24,7 +59,7 @@ export default function Mascot({ mood = 'happy', className = 'h-40 w-40', animat
     <svg viewBox="0 0 200 230" className={`flo ${className}`} role="img" aria-label={title}>
       <defs>
         <linearGradient id={g('fur')} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FDBA74" /><stop offset=".45" stopColor="#FB923C" /><stop offset="1" stopColor="#EA580C" />
+          <stop offset="0" stopColor={F.stops[0]} /><stop offset=".45" stopColor={F.stops[1]} /><stop offset="1" stopColor={F.stops[2]} />
         </linearGradient>
         <linearGradient id={g('scarf')} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#6366F1" /><stop offset="1" stopColor="#06B6D4" />
@@ -56,10 +91,10 @@ export default function Mascot({ mood = 'happy', className = 'h-40 w-40', animat
         <ellipse cx="100" cy="180" rx="27" ry="28" fill={CREAM} />
 
         {/* Bras gauche */}
-        <ellipse cx="62" cy="172" rx="10" ry="18" fill="#F97316" transform="rotate(18 62 172)" />
+        <ellipse cx="62" cy="172" rx="10" ry="18" fill={F.arm} transform="rotate(18 62 172)" />
 
         {/* Bras droit au repos (les poses levées sont dessinées après la tête) */}
-        {!wave && !think && <ellipse cx="138" cy="172" rx="10" ry="18" fill="#F97316" transform="rotate(-18 138 172)" />}
+        {!wave && !think && <ellipse cx="138" cy="172" rx="10" ry="18" fill={F.arm} transform="rotate(-18 138 172)" />}
 
         {/* Écharpe */}
         <path d="M64 136 Q100 154 136 136 L139 149 Q100 169 61 149 Z" fill={`url(#${g('scarf')})`} />
@@ -72,11 +107,11 @@ export default function Mascot({ mood = 'happy', className = 'h-40 w-40', animat
           {/* Oreilles */}
           <g style={anim('flo-ear-l', 70, 62, 5)}>
             <path d="M56 74 Q44 30 50 16 Q66 22 94 50 Z" fill={`url(#${g('fur')})`} />
-            <path d="M61 64 Q53 38 56 28 Q68 34 84 50 Z" fill="#7C2D12" />
+            <path d="M61 64 Q53 38 56 28 Q68 34 84 50 Z" fill={F.ear} />
           </g>
           <g style={anim('flo-ear-r', 130, 62, 5)}>
             <path d="M144 74 Q156 30 150 16 Q134 22 106 50 Z" fill={`url(#${g('fur')})`} />
-            <path d="M139 64 Q147 38 144 28 Q132 34 116 50 Z" fill="#7C2D12" />
+            <path d="M139 64 Q147 38 144 28 Q132 34 116 50 Z" fill={F.ear} />
           </g>
 
           {/* Visage */}
@@ -126,20 +161,21 @@ export default function Mascot({ mood = 'happy', className = 'h-40 w-40', animat
           ) : (
             <path d="M91 119 Q100 128 109 119" fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" />
           )}
+          <Accessory acc={acc} />
         </g>
         </g>
 
         {/* Bras droit levé : salue / fête */}
         {wave && (
           <g transform={animate ? undefined : 'rotate(-160 134 152)'} style={anim(cheer ? 'flo-wave-fast' : 'flo-wave', 134, 152, cheer ? .45 : .7)}>
-            <ellipse cx="134" cy="174" rx="10" ry="19" fill="#F97316" />
+            <ellipse cx="134" cy="174" rx="10" ry="19" fill={F.arm} />
             <circle cx="134" cy="191" r="8" fill={CREAM} />
           </g>
         )}
         {/* Bras droit sous le menton : réfléchit */}
         {think && (
           <g>
-            <ellipse cx="128" cy="158" rx="9" ry="17" fill="#F97316" transform="rotate(-40 128 158)" />
+            <ellipse cx="128" cy="158" rx="9" ry="17" fill={F.arm} transform="rotate(-40 128 158)" />
             <circle cx="117" cy="143" r="7.5" fill={CREAM} />
           </g>
         )}
