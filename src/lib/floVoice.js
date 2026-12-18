@@ -29,7 +29,7 @@ onSpeak(() => { if (current) { current.cancelled = true; current = null } })
 const cache = new Map() // texte → URL de l'audio (mémoire de la page)
 
 /** Fait parler Flo. onStart / onEnd comme speak(). Renvoie une promesse résolue à la fin de la lecture. */
-export async function speakFlo(text, { onStart, onEnd } = {}) {
+export async function speakFlo(text, { onStart, onEnd, lang = 'en' } = {}) {
   const clean = String(text || '').replace(/\s+/g, ' ').trim().slice(0, MAX)
   if (!clean) return
   stopFlo()
@@ -37,16 +37,17 @@ export async function speakFlo(text, { onStart, onEnd } = {}) {
   if (typeof window !== 'undefined') window.speechSynthesis?.cancel()
   const job = { cancelled: false, playing: false, onEnd }
   current = job
-  const fallback = () => { if (!job.cancelled) speak(clean, { ...FALLBACK, onStart, onEnd: () => { if (current === job) current = null; onEnd?.() } }) }
+  const fallback = () => { if (!job.cancelled) speak(clean, { ...FALLBACK, lang, onStart, onEnd: () => { if (current === job) current = null; onEnd?.() } }) }
 
   if (!(await floVoiceAvailable())) { current = null; return fallback() }
   try {
-    let url = cache.get(clean)
+    const ck = `${lang}|${clean}`
+    let url = cache.get(ck)
     if (!url) {
-      const r = await fetch(`${BASE}/tts`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: clean }) })
+      const r = await fetch(`${BASE}/tts`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lang === 'es' ? { text: clean, lang } : { text: clean }) })
       if (!r.ok) throw new Error(`tts ${r.status}`)
       url = URL.createObjectURL(await r.blob())
-      cache.set(clean, url)
+      cache.set(ck, url)
       if (cache.size > 60) { const [k, u] = cache.entries().next().value; URL.revokeObjectURL(u); cache.delete(k) }
     }
     if (job.cancelled) return

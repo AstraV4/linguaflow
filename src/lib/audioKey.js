@@ -3,11 +3,12 @@
 export const VOICES = {
   UK: { f: 'bf_emma', f2: 'bf_isabella', m: 'bm_george', m2: 'bm_lewis' },
   US: { f: 'af_heart', f2: 'af_bella', m: 'am_michael', m2: 'am_fenrir' },
+  ES: { f: 'ef_dora', f2: 'ef_dora', m: 'em_alex', m2: 'em_santa' },
 }
-export const LANG = { UK: 'en-gb', US: 'en-us' }
+export const LANG = { UK: 'en-gb', US: 'en-us', ES: 'es' }
 export const cleanText = (t) => String(t ?? '').replace(/\s+/g, ' ').trim()
 export const voiceFor = (accent, role = 'f') => {
-  const set = VOICES[accent === 'UK' ? 'UK' : 'US']
+  const set = VOICES[accent] || VOICES.US
   return set[role] || set.f
 }
 // Hachage cyrb53 (rapide, sans dépendance) → 14 caractères hexadécimaux.

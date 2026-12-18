@@ -7,8 +7,7 @@ import { useApp } from '../lib/store.jsx'
 import { speak, stopSpeaking } from '../lib/speech.js'
 import { keys as reviewKeys } from '../lib/review.js'
 import { floRight, floWrong, floSay } from '../lib/flo.js'
-import { DIALOGUES, DIALOGUE_COUNT } from '../data/dialogues.js'
-import { LEVELS } from '../data/content.js'
+import { useContent, useLang } from '../lib/useContent.js'
 
 // Voix des personnages : enregistrements homme / femme (d.voices) ; hauteur différente en secours (voix du navigateur).
 const VOICE = { A: { pitch: .85, rate: .92 }, B: { pitch: 1.2, rate: .92 } }
@@ -188,7 +187,12 @@ export default function Dialogues({ app = false }) {
   const { dialoguesDone, level } = useApp()
   const [open, setOpen] = useState(null)
   const [lvl, setLvl] = useState('all')
-  const [accent, setAccent] = useState('UK')
+  const { DIALOGUES, DIALOGUE_COUNT, LEVELS } = useContent()
+  const L = useLang()
+  const [accentChoice, setAccent] = useState('UK')
+  const accent = L.accents.includes(accentChoice) ? accentChoice : L.pronAccent
+  useEffect(() => { setOpen(null); setLvl('all') }, [L.id])
+  const doneHere = DIALOGUES.filter((x) => dialoguesDone.includes(x.id)).length
   const d = DIALOGUES.find((x) => x.id === open)
   const list = lvl === 'all' ? DIALOGUES : DIALOGUES.filter((x) => x.level === lvl)
 
@@ -197,16 +201,16 @@ export default function Dialogues({ app = false }) {
       <div className="wrap">
         {!app && (
           <SectionHead icon={MessagesSquare} eyebrow="Dialogues" title={<>Écoute la vraie vie, <span className="grad-text">puis joue-la avec Flo</span></>}
-            sub="Douze mises en situation, du café à la négociation : audio réplique par réplique, traduction, compréhension, puis tu rejoues la scène avec le coach IA." />
+            sub={`${DIALOGUE_COUNT} mises en situation de la vie réelle : audio réplique par réplique, traduction, compréhension, puis tu rejoues la scène avec le coach IA.`} />
         )}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-semibold"><span className="tabular-nums">{dialoguesDone.length}</span> / {DIALOGUE_COUNT} dialogues compris</p>
-          <div className="flex gap-1 rounded-2xl bg-line/5 p-1" role="group" aria-label="Accent">
-            {['UK', 'US'].map((a) => (
+          <p className="text-sm font-semibold"><span className="tabular-nums">{doneHere}</span> / {DIALOGUE_COUNT} dialogues compris</p>
+          {L.accents.length > 1 && <div className="flex gap-1 rounded-2xl bg-line/5 p-1" role="group" aria-label="Accent">
+            {L.accents.map((a) => (
               <button key={a} type="button" onClick={() => setAccent(a)} aria-pressed={accent === a}
                 className={`min-h-[40px] rounded-xl px-3 text-sm font-bold ${accent === a ? 'bg-indigo-500 text-white' : 'text-muted'}`}>{a}</button>
             ))}
-          </div>
+          </div>}
         </div>
         {d ? (
           <Dialogue key={d.id} d={d} accent={accent} onBack={() => setOpen(null)} />

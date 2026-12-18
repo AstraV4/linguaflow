@@ -2,9 +2,7 @@
 // Un badge obtenu reste acquis : la liste des badges déjà vus (badgesSeen) est enregistrée.
 import { streakOf, dayKey } from './days.js'
 import { reviewStats } from './review.js'
-import { COURSE, COURSE_COUNT } from '../data/course.js'
-import { PRON_COUNT } from '../data/pronunciation.js'
-import { DIALOGUE_COUNT } from '../data/dialogues.js'
+import { content, ALL_LANGS } from '../data/index.js'
 
 /* ---------- Niveau de joueur ---------- */
 // XP total pour atteindre le niveau n : 20 × (n−1) × n → niveau 2 à 40 XP, 5 à 400, 10 à 1 800, 20 à 7 600.
@@ -22,7 +20,12 @@ export function playerLevel(xp) {
 }
 
 /* ---------- Badges ---------- */
-const levelComplete = (done) => Object.values(COURSE).some((ls) => ls.length && ls.every((l) => done.includes(l.id)))
+// Toutes langues confondues : un niveau bouclé, et la meilleure progression (en %) d'une langue.
+const levelComplete = (done) => ALL_LANGS.some((lg) => Object.values(content(lg).COURSE).some((ls) => ls.length && ls.every((l) => done.includes(l.id))))
+const bestPct = (done, pick) => Math.max(0, ...ALL_LANGS.map((lg) => {
+  const ids = pick(content(lg))
+  return ids.length ? Math.floor((100 * ids.filter((id) => done.includes(id)).length) / ids.length) : 0
+}))
 const lv = (detected) => ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].indexOf(detected)
 
 // value(s) : progression actuelle ; goal : objectif. Catégorie pour regrouper l'affichage.
@@ -39,11 +42,11 @@ export const BADGES = [
   { id: 'lecon-1', cat: 'Cours', icon: '📘', name: 'Bon élève', desc: 'Valider une leçon', goal: 1, value: (s) => s.lessons },
   { id: 'lecon-10', cat: 'Cours', icon: '📚', name: 'Studieux', desc: 'Valider 10 leçons', goal: 10, value: (s) => s.lessons },
   { id: 'niveau-complet', cat: 'Cours', icon: '🏆', name: 'Niveau bouclé', desc: 'Valider les 8 leçons d’un niveau', goal: 1, value: (s) => (s.levelComplete ? 1 : 0) },
-  { id: 'lecons-toutes', cat: 'Cours', icon: '🎓', name: 'Diplômé', desc: `Valider les ${COURSE_COUNT} leçons`, goal: COURSE_COUNT, value: (s) => s.lessons },
+  { id: 'lecons-toutes', cat: 'Cours', icon: '🎓', name: 'Diplômé', desc: 'Valider toutes les leçons d’une langue', goal: 100, unitPct: true, value: (s) => s.coursePct },
   { id: 'pron-1', cat: 'Prononciation', icon: '🎧', name: 'Oreille fine', desc: 'Valider une leçon de prononciation', goal: 1, value: (s) => s.pron },
-  { id: 'pron-toutes', cat: 'Prononciation', icon: '🎙️', name: 'Accent maîtrisé', desc: `Valider les ${PRON_COUNT} leçons de prononciation`, goal: PRON_COUNT, value: (s) => s.pron },
+  { id: 'pron-toutes', cat: 'Prononciation', icon: '🎙️', name: 'Accent maîtrisé', desc: 'Valider toutes les leçons de prononciation d’une langue', goal: 100, unitPct: true, value: (s) => s.pronPct },
   { id: 'dialogue-1', cat: 'Dialogues', icon: '💬', name: 'Bavard', desc: 'Comprendre un dialogue', goal: 1, value: (s) => s.dialogues },
-  { id: 'dialogue-tous', cat: 'Dialogues', icon: '🗣️', name: 'Globe-trotter', desc: `Comprendre les ${DIALOGUE_COUNT} dialogues`, goal: DIALOGUE_COUNT, value: (s) => s.dialogues },
+  { id: 'dialogue-tous', cat: 'Dialogues', icon: '🗣️', name: 'Globe-trotter', desc: 'Comprendre tous les dialogues d’une langue', goal: 100, unitPct: true, value: (s) => s.dialoguePct },
   { id: 'cartes-8', cat: 'Entraînement', icon: '🃏', name: 'Collectionneur', desc: 'Maîtriser 8 flashcards', goal: 8, value: (s) => s.learned },
   { id: 'cartes-50', cat: 'Entraînement', icon: '🗂️', name: 'Lexicographe', desc: 'Maîtriser 50 flashcards', goal: 50, value: (s) => s.learned },
   { id: 'quiz-serie-3', cat: 'Entraînement', icon: '✨', name: 'En feu', desc: '3 bonnes réponses d’affilée au quiz', goal: 3, value: (s) => s.bestStreak },
@@ -60,6 +63,9 @@ export function statsOf(p) {
     today: days[dayKey()] || 0, streak: streakOf(days),
     lessons: (p.lessonsDone || []).length, levelComplete: levelComplete(p.lessonsDone || []),
     pron: (p.pronDone || []).length, dialogues: (p.dialoguesDone || []).length,
+    coursePct: bestPct(p.lessonsDone || [], (C) => Object.values(C.COURSE).flat().map((l) => l.id)),
+    pronPct: bestPct(p.pronDone || [], (C) => C.PRON_LESSONS.map((l) => l.id)),
+    dialoguePct: bestPct(p.dialoguesDone || [], (C) => C.DIALOGUES.map((d) => d.id)),
     mastered: reviewStats(p.review || {}).mastered,
   }
 }

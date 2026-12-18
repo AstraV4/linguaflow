@@ -5,8 +5,8 @@ import Mascot from './Mascot.jsx'
 import { Button, LiquidBar } from './ui.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
 import { GOALS, PACES } from '../lib/profile.js'
-import { LEVELS } from '../data/content.js'
-import { COURSE } from '../data/course.js'
+import { content } from '../data/index.js'
+import { LANGS } from '../lib/lang.js'
 import { celebrate } from '../lib/fx.js'
 import { floSay } from '../lib/flo.js'
 
@@ -14,7 +14,8 @@ const isApp = () => typeof window !== 'undefined' && !!window.__lfApp
 const later = (f, ms = 120) => setTimeout(f, ms)
 
 /** Ouvre la prochaine leçon conseillée (premier cours non validé du niveau). */
-export function openNextLesson(level, lessonsDone) {
+export function openNextLesson(level, lessonsDone, lang = 'en') {
+  const { COURSE } = content(lang)
   const next = (COURSE[level] || []).find((x) => !lessonsDone.includes(x.id)) || (COURSE[level] || [])[0]
   scrollToId('cours')
   if (isApp()) window.dispatchEvent(new CustomEvent('lf:cours-sub', { detail: 'cours' }))
@@ -35,7 +36,9 @@ function Choice({ on, onClick, children, className = '' }) {
 
 export function Onboarding() {
   const app = useApp()
-  const { account, profile, updateProfile, xp, detected, lessonsDone, setLevel, level, openPlacement, placementOpen, openAccount } = app
+  const { account, profile, updateProfile, xp, detected, lessonsDone, setLevel, level, openPlacement, placementOpen, openAccount, lang, setLang } = app
+  const { LEVELS } = content(lang)
+  const Lg = LANGS[lang]
   const ready = account.status !== 'checking'
   const fresh = xp === 0 && !detected && lessonsDone.length === 0
   const [open, setOpen] = useState(false)
@@ -59,7 +62,7 @@ export function Onboarding() {
   }, [ready, profile.onboarded, fresh]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const f = () => { setStep(0); setOpen(true) }; window.addEventListener('lf:onboarding', f); return () => window.removeEventListener('lf:onboarding', f) }, [])
   // Retour du test de niveau : on reprend sur le plan.
-  useEffect(() => { if (!placementOpen && waitingTest.current) { waitingTest.current = false; setStep(4); setOpen(true) } }, [placementOpen])
+  useEffect(() => { if (!placementOpen && waitingTest.current) { waitingTest.current = false; setStep(5); setOpen(true) } }, [placementOpen])
   useEffect(() => {
     if (!open) return
     const prev = document.body.style.overflow
@@ -74,10 +77,10 @@ export function Onboarding() {
     if (!go) return
     // Dans l'application, la visite des onglets passe d'abord ; la leçon s'ouvre à la fin de la visite.
     if (isApp() && !profile.tourDone) { window.__lfAfterTour = true; return }
-    later(() => { floSay('cheer', 'C’est parti ! Voici ta première leçon 🎉'); openNextLesson(level, lessonsDone) }, 250)
+    later(() => { floSay('cheer', 'C’est parti ! Voici ta première leçon 🎉'); openNextLesson(level, lessonsDone, lang) }, 250)
   }
   const skip = () => { updateProfile({ goal, minutes, onboarded: true }); setOpen(false) }
-  const L = LEVELS.find((l) => l.id === level)
+  const L = LEVELS.find((l) => l.id === level) || LEVELS[0]
   const pace = PACES.find((x) => x.minutes === minutes)
 
   const steps = [
@@ -85,18 +88,32 @@ export function Onboarding() {
     <div key="0" className="text-center">
       <Mascot mood="wave" className="mx-auto h-40 w-36" title="Flo te salue" />
       <h2 id="onb-title" className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">Salut, moi c’est Flo ! 👋</h2>
-      <p className="mx-auto mt-2 max-w-sm text-[15px] text-muted">Je vais t’aider à apprendre l’anglais, quelques minutes par jour. On prépare ton parcours en 4 petites questions ?</p>
+      <p className="mx-auto mt-2 max-w-sm text-[15px] text-muted">Je vais t’aider à apprendre l’anglais ou l’espagnol, quelques minutes par jour. On prépare ton parcours en 5 petites questions ?</p>
       <ul className="mx-auto mt-4 grid max-w-sm gap-2 text-left text-sm">
-        {[['📚', '48 leçons du A1 au C2, expliquées en français'], ['🎧', 'De vraies voix et des exercices de prononciation'], ['🤖', 'Un coach IA pour parler sans stress']].map(([i, t]) => (
+        {[['📚', 'Des leçons claires, expliquées en français'], ['🎧', 'De vraies voix et des exercices de prononciation'], ['🤖', 'Un coach IA pour parler sans stress']].map(([i, t]) => (
           <li key={t} className="flex items-center gap-2.5 rounded-xl bg-line/[0.05] px-3 py-2"><span aria-hidden>{i}</span>{t}</li>
         ))}
       </ul>
       <Button data-autofocus className="mt-5 w-full" onClick={() => setStep(1)}>C’est parti <ArrowRight size={17} /></Button>
       {account.status !== 'unavailable' && <button type="button" onClick={() => { skip(); openAccount() }} className="mt-3 min-h-[44px] text-sm font-semibold text-indigo-600 dark:text-indigo-300">J’ai déjà un compte</button>}
     </div>,
-    // 1. Objectif
+    // 1. Langue
+    <div key="lang">
+      <h2 id="onb-title" className="font-display text-xl font-extrabold sm:text-2xl">Quelle langue veux-tu apprendre ?</h2>
+      <p className="mt-1 text-sm text-muted">Tu pourras changer à tout moment ; chaque langue garde sa progression.</p>
+      <div className="mt-4 grid gap-2">
+        {Object.values(LANGS).map((x, i) => (
+          <Choice key={x.id} on={lang === x.id} onClick={() => setLang(x.id)}>
+            <span className="text-3xl" aria-hidden>{x.flag}</span>
+            <span><span className="block font-semibold" {...(i === 0 ? { 'data-autofocus': true } : {})}>{x.label}</span><span className="block text-xs text-muted">{x.id === 'en' ? 'Du niveau A1 au C2, accent américain ou britannique' : 'Espagnol d’Espagne, du niveau A1 au B1'}</span></span>
+          </Choice>
+        ))}
+      </div>
+      <Button className="mt-4 w-full" onClick={() => setStep(2)}>Continuer <ArrowRight size={17} /></Button>
+    </div>,
+    // 2. Objectif
     <div key="1">
-      <h2 id="onb-title" className="font-display text-xl font-extrabold sm:text-2xl">Pourquoi apprends-tu l’anglais ?</h2>
+      <h2 id="onb-title" className="font-display text-xl font-extrabold sm:text-2xl">Pourquoi apprends-tu {Lg.the} ?</h2>
       <p className="mt-1 text-sm text-muted">Je te proposerai des leçons et des dialogues adaptés.</p>
       <div className="mt-4 grid gap-2">
         {Object.entries(GOALS).map(([id, g], i) => (
@@ -106,9 +123,9 @@ export function Onboarding() {
           </Choice>
         ))}
       </div>
-      <Button className="mt-4 w-full" disabled={!goal} onClick={() => setStep(2)}>Continuer <ArrowRight size={17} /></Button>
+      <Button className="mt-4 w-full" disabled={!goal} onClick={() => setStep(3)}>Continuer <ArrowRight size={17} /></Button>
     </div>,
-    // 2. Rythme
+    // 3. Rythme
     <div key="2">
       <h2 id="onb-title" className="font-display text-xl font-extrabold sm:text-2xl">Combien de temps par jour ?</h2>
       <p className="mt-1 text-sm text-muted">La régularité compte plus que la durée. Tu pourras changer plus tard.</p>
@@ -120,14 +137,14 @@ export function Onboarding() {
           </Choice>
         ))}
       </div>
-      <Button className="mt-4 w-full" onClick={() => setStep(3)}>Continuer <ArrowRight size={17} /></Button>
+      <Button className="mt-4 w-full" onClick={() => setStep(4)}>Continuer <ArrowRight size={17} /></Button>
     </div>,
-    // 3. Niveau
+    // 4. Niveau
     <div key="3">
       <h2 id="onb-title" className="font-display text-xl font-extrabold sm:text-2xl">Quel est ton niveau ?</h2>
       <p className="mt-1 text-sm text-muted">Pas d’inquiétude : on peut toujours changer de niveau ensuite.</p>
       <div className="mt-4 grid gap-2">
-        <Choice on={false} onClick={() => { setLevel('A1'); setStep(4) }}>
+        <Choice on={false} onClick={() => { setLevel('A1'); setStep(5) }}>
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white"><Sprout size={20} /></span>
           <span><span className="block font-semibold" data-autofocus>Je débute</span><span className="block text-xs text-muted">On commence au niveau A1</span></span>
         </Choice>
@@ -139,14 +156,14 @@ export function Onboarding() {
       <p className="mt-4 text-sm font-semibold">Ou choisis directement :</p>
       <div className="mt-2 grid grid-cols-3 gap-2">
         {LEVELS.map((l) => (
-          <button key={l.id} type="button" onClick={() => { setLevel(l.id); setStep(4) }}
+          <button key={l.id} type="button" onClick={() => { setLevel(l.id); setStep(5) }}
             className="flex min-h-[52px] flex-col items-center justify-center rounded-xl border border-line/10 hover:border-indigo-500/50">
             <span className="font-display font-extrabold">{l.id}</span><span className="text-[11px] text-muted">{l.name}</span>
           </button>
         ))}
       </div>
     </div>,
-    // 4. Plan
+    // 5. Plan
     <div key="4" className="text-center">
       <Mascot mood="cheer" className="mx-auto h-32 w-28" title="Flo est ravi" />
       <h2 id="onb-title" className="mt-1 font-display text-2xl font-extrabold">Ton parcours est prêt !</h2>
@@ -178,13 +195,13 @@ export function Onboarding() {
             initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 30 }}
             className="relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-[28px] border border-line/10 bg-bg p-5 pb-[calc(20px+env(safe-area-inset-bottom))] shadow-2xl sm:rounded-[28px] sm:p-6">
             <div className="mb-4 flex items-center gap-3">
-              {step > 0 && step < 4 ? (
+              {step > 0 && step < 5 ? (
                 <button type="button" onClick={() => setStep(step - 1)} aria-label="Étape précédente" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-line/5"><ArrowLeft size={18} /></button>
               ) : <span className="w-10" />}
-              <div className="flex flex-1 gap-1.5" aria-label={`Étape ${step + 1} sur 5`}>
-                {[0, 1, 2, 3, 4].map((i) => <span key={i} className={`h-1.5 flex-1 rounded-full transition-colors ${i <= step ? 'bg-gradient-to-r from-indigo-500 to-cyan-500' : 'bg-line/10'}`} />)}
+              <div className="flex flex-1 gap-1.5" aria-label={`Étape ${step + 1} sur 6`}>
+                {[0, 1, 2, 3, 4, 5].map((i) => <span key={i} className={`h-1.5 flex-1 rounded-full transition-colors ${i <= step ? 'bg-gradient-to-r from-indigo-500 to-cyan-500' : 'bg-line/10'}`} />)}
               </div>
-              {step < 4 ? (
+              {step < 5 ? (
                 <button type="button" onClick={skip} className="min-h-[40px] shrink-0 rounded-xl px-2 text-sm font-semibold text-muted hover:text-fg">Passer</button>
               ) : <span className="w-10" />}
             </div>
@@ -213,7 +230,7 @@ export function useChecklist() {
 }
 
 export function Checklist({ variant = 'card' }) {
-  const { profile, updateProfile, lessonsDone, level, openAccount } = useApp()
+  const { profile, updateProfile, lessonsDone, level, openAccount, lang } = useApp()
   const { items, done, total, complete } = useChecklist()
   const [expanded, setExpanded] = useState(false)
   const celebrated = useRef(complete)
@@ -224,7 +241,7 @@ export function Checklist({ variant = 'card' }) {
   const run = (it) => {
     setExpanded(false)
     if (it.go === 'account') openAccount()
-    else if (it.id === 'lesson') openNextLesson(level, lessonsDone)
+    else if (it.id === 'lesson') openNextLesson(level, lessonsDone, lang)
     else it.go?.()
   }
   const list = (
@@ -287,12 +304,12 @@ export function Checklist({ variant = 'card' }) {
 const TOUR = [
   ['Accueil', 'Ton tableau de bord : objectif du jour, révisions, mot du jour et la leçon à continuer.'],
   ['Cours', 'Les leçons, la prononciation, les dialogues et les faux amis, niveau par niveau.'],
-  ['S’entraîner', 'Flashcards, quiz, prononciation… et moi, ton coach IA, pour parler en anglais.'],
+  ['S’entraîner', 'Flashcards, quiz, prononciation… et moi, ton coach IA, pour parler sans stress.'],
   ['Révision', 'Tes erreurs reviennent ici au bon moment, pour ne plus les refaire.'],
-  ['Profil', 'Ton niveau de joueur, tes badges, ton rappel quotidien et ton compte.'],
+  ['Profil', 'Ton niveau de joueur, tes badges, ton rappel, ton compte et la langue apprise.'],
 ]
 export function AppTour() {
-  const { profile, updateProfile, level, lessonsDone } = useApp()
+  const { profile, updateProfile, level, lessonsDone, lang } = useApp()
   const [i, setI] = useState(0)
   const [rect, setRect] = useState(null)
   const active = profile.onboarded && !profile.tourDone
@@ -312,7 +329,7 @@ export function AppTour() {
     updateProfile({ tourDone: true })
     if (window.__lfAfterTour) {
       window.__lfAfterTour = false
-      later(() => { floSay('cheer', 'C’est parti ! Voici ta première leçon 🎉'); openNextLesson(level, lessonsDone) }, 250)
+      later(() => { floSay('cheer', 'C’est parti ! Voici ta première leçon 🎉'); openNextLesson(level, lessonsDone, lang) }, 250)
     }
   }
   const [title, text] = TOUR[i]

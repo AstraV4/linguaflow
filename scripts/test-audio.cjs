@@ -3,18 +3,19 @@
 // Lancer le site (PORT=8099) puis : node scripts/test-audio.cjs [url]
 const { chromium, devices } = require('playwright')
 const BASE = process.argv[2] || 'http://localhost:8099/'
+const LANG = process.argv[3] === 'es' ? 'es' : 'en' // node scripts/test-audio.cjs [url] es
 ;(async () => {
   const b = await chromium.launch()
   const ctx = await b.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, reducedMotion: 'reduce' })
-  await ctx.addInitScript(() => {
-    if (!localStorage.getItem('linguaflow:v1')) localStorage.setItem('linguaflow:v1', JSON.stringify({ profile: { onboarded: true, tourDone: true, checklistHidden: true } }))
+  await ctx.addInitScript((lang) => {
+    if (!localStorage.getItem('linguaflow:v1')) localStorage.setItem('linguaflow:v1', JSON.stringify({ lang, profile: { onboarded: true, tourDone: true, checklistHidden: true } }))
     window.__spoken = []
     window.addEventListener('lf:spoken', (e) => window.__spoken.push(e.detail))
     HTMLMediaElement.prototype.play = function () { setTimeout(() => this.dispatchEvent(new Event('ended')), 1); return Promise.resolve() }
     const synth = { getVoices: () => [], cancel() {}, speak(u) { setTimeout(() => u.onend && u.onend(), 1) }, onvoiceschanged: null }
     Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true })
     window.SpeechSynthesisUtterance = function (t) { this.text = t }
-  })
+  }, LANG)
   const p = await ctx.newPage()
   const errs = []; p.on('pageerror', (e) => errs.push(e.message))
   await p.goto(BASE + '?app=0', { waitUntil: 'networkidle' }); await p.waitForTimeout(1500)
@@ -84,7 +85,9 @@ const BASE = process.argv[2] || 'http://localhost:8099/'
   console.log(`${total} boutons touchés · ${spoken.length} lectures · ${rec.length} depuis un enregistrement · ${new Set(rec.map((s) => s.text)).size} textes différents`)
   if (missing.length) { console.log(`✗ ${missing.length} texte(s) sans enregistrement :`); missing.slice(0, 25).forEach((m) => console.log('   –', m)) }
   if (errs.length) console.log('✗ erreurs JavaScript :', errs.slice(0, 5))
-  const ok = !missing.length && !errs.length && rec.length > 300
-  console.log(ok ? '✓ Couverture audio complète : chaque son vient d’un enregistrement naturel.' : '✗ Couverture audio incomplète.')
+  const wrongLang = spoken.filter((s) => (LANG === 'es') !== (s.accent === 'ES'))
+  if (wrongLang.length) console.log(`✗ ${wrongLang.length} lecture(s) dans la mauvaise langue, ex. « ${wrongLang[0].text} » (${wrongLang[0].accent})`)
+  const ok = !missing.length && !errs.length && !wrongLang.length && rec.length > (LANG === 'es' ? 150 : 300)
+  console.log(`[${LANG}]`, ok ? '✓ Couverture audio complète : chaque son vient d’un enregistrement naturel.' : '✗ Couverture audio incomplète.')
   process.exit(ok ? 0 : 1)
 })()

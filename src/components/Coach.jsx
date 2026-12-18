@@ -7,6 +7,7 @@ import { burst } from '../lib/fx.js'
 import Mascot from './Mascot.jsx'
 import { useApp } from '../lib/store.jsx'
 import { spring } from './ui.jsx'
+import { LANGS } from '../lib/lang.js'
 
 function Bubble({ m, accent, speaking, onSay }) {
   const [showFr, setShowFr] = useState(false)
@@ -51,7 +52,10 @@ function Bubble({ m, accent, speaking, onSay }) {
 }
 
 export default function Coach({ level, accent }) {
-  const { addXp, setLevel, profile, updateProfile } = useApp()
+  const { addXp, setLevel, profile, updateProfile, lang } = useApp()
+  const L = LANGS[lang]
+  const lname = L.label.toLowerCase() // « anglais » / « espagnol »
+  const scenarios = SCENARIOS.filter((x) => x.lang === lang)
   // Voix de Flo : lecture automatique des réponses (réglable, mémorisée sur l'appareil).
   const [autoVoice, setAutoVoice] = useState(() => { try { return localStorage.getItem('lf:flo-voice') !== 'off' } catch { return true } })
   const [saying, setSaying] = useState(null) // texte en cours de lecture
@@ -61,13 +65,13 @@ export default function Coach({ level, accent }) {
   const say = (text) => {
     if (saying === text) { stopFlo(); setSaying(null); return }
     setSaying(text)
-    speakFlo(text, { onEnd: () => setSaying((t) => (t === text ? null : t)) })
+    speakFlo(text, { lang, onEnd: () => setSaying((t) => (t === text ? null : t)) })
   }
   const toggleVoice = () => setAutoVoice((v) => { const n = !v; try { localStorage.setItem('lf:flo-voice', n ? 'on' : 'off') } catch {} ; if (!n) { stopFlo(); setSaying(null) } return n })
   const [sample, setSample] = useState(undefined) // undefined = chargement, null = indisponible
   const [dict, setDict] = useState(null)
-  const [scenario, setScenario] = useState(SCENARIOS[0])
-  const [msgs, setMsgs] = useState([{ role: 'ai', text: SCENARIOS[0].opener }])
+  const [scenario, setScenario] = useState(scenarios[0])
+  const [msgs, setMsgs] = useState([{ role: 'ai', text: scenarios[0].opener }])
   const [suggestions, setSuggestions] = useState([])
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
@@ -81,7 +85,7 @@ export default function Coach({ level, accent }) {
   useEffect(() => {
     let alive = true
     getCoach().then((c) => alive && setSample(() => c))
-    getDictation().then((d) => {
+    getDictation(lang).then((d) => {
       if (!alive || !d) return
       setDict(() => d)
       d.onPartial(({ text }) => setPartial(text))
@@ -96,7 +100,7 @@ export default function Coach({ level, accent }) {
   // « Rejouer avec Flo » depuis un dialogue : ouvre le scénario correspondant, au niveau du dialogue.
   useEffect(() => {
     const open = (rp) => {
-      const sc = rp && SCENARIOS.find((x) => x.id === rp.id)
+      const sc = rp && scenarios.find((x) => x.id === rp.id)
       if (!sc) return
       window.__lfRoleplay = null
       if (rp.level) setLevel(rp.level)
@@ -169,7 +173,7 @@ export default function Coach({ level, accent }) {
       <div>
         <p className="mb-2 text-sm font-semibold text-muted">Scénario</p>
         <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:grid lg:overflow-visible">
-          {[...SCENARIOS.filter((x) => !x.hidden), ...(scenario.hidden ? [scenario] : [])].map((s) => (
+          {[...scenarios.filter((x) => !x.hidden), ...(scenario.hidden ? [scenario] : [])].map((s) => (
             <button key={s.id} onClick={() => restart(s)} aria-pressed={scenario.id === s.id}
               className={`relative min-w-[170px] rounded-2xl px-4 py-3 text-left transition-colors lg:min-w-0 ${scenario.id === s.id ? 'text-fg' : 'text-muted hover:text-fg'}`}>
               {scenario.id === s.id && <motion.span layoutId="scenario-pill" transition={spring} className="glass absolute inset-0 rounded-2xl !border-emerald-500/40" />}
@@ -179,7 +183,7 @@ export default function Coach({ level, accent }) {
           ))}
         </div>
         <div className="mt-4 hidden rounded-2xl bg-line/5 p-4 text-[13px] text-muted lg:block">
-          Le coach adapte son anglais à votre niveau (<b className="text-fg">{level}</b>), corrige chaque phrase avec une explication en français et vous propose des réponses si vous bloquez. Vous pouvez aussi écrire en français : il vous donnera la version anglaise.
+          Le coach adapte son {lname} à votre niveau (<b className="text-fg">{level}</b>), corrige chaque phrase avec une explication en français et vous propose des réponses si vous bloquez. Vous pouvez aussi écrire en français : il vous donnera la version {L.adj}.
         </div>
       </div>
 
@@ -224,26 +228,26 @@ export default function Coach({ level, accent }) {
 
         <form onSubmit={(e) => { e.preventDefault(); send() }} className="flex items-end gap-2 border-t border-line/10 p-2.5 sm:p-3">
           {dict && (
-            <motion.button type="button" onClick={toggleMic} whileTap={{ scale: .9 }} aria-label={listening ? 'Arrêter la dictée' : 'Parler en anglais'} aria-pressed={listening}
-              className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-colors ${listening ? 'bg-rose-500 text-white' : 'bg-line/5 text-muted hover:text-fg'}`}>
+            <motion.button type="button" onClick={toggleMic} whileTap={{ scale: .9 }} aria-label={listening ? 'Arrêter la dictée' : `Parler en ${lname}`} aria-pressed={listening}
+              className={`relative flex h-12 w-11 shrink-0 items-center justify-center rounded-2xl transition-colors sm:w-12 ${listening ? 'bg-rose-500 text-white' : 'bg-line/5 text-muted hover:text-fg'}`}>
               {listening && <motion.span className="absolute inset-0 rounded-2xl border-2 border-rose-400" animate={{ scale: [1, 1.25], opacity: [.8, 0] }} transition={{ duration: 1, repeat: Infinity }} />}
               {listening ? <MicOff size={19} /> : <Mic size={19} />}
             </motion.button>
           )}
           <div className="relative flex-1">
-            <label htmlFor="coach-input" className="sr-only">Votre message en anglais</label>
+            <label htmlFor="coach-input" className="sr-only">Votre message en {lname}</label>
             <textarea id="coach-input" rows={1} value={listening && partial ? `${input} ${partial}`.trim() : input} onChange={(e) => { setInput(e.target.value); e.target.style.height = 'auto'; e.target.style.height = `${Math.min(e.target.scrollHeight, 128)}px` }}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
-              placeholder={listening ? 'Je vous écoute…' : sample === undefined ? 'Connexion…' : 'Écrivez en anglais…'}
-              className="block max-h-32 min-h-[48px] w-full resize-none rounded-2xl border border-line/10 bg-bg/60 px-4 py-3 text-[16px] leading-6 outline-none placeholder:text-muted focus:border-indigo-400" />
+              placeholder={listening ? 'J’écoute…' : sample === undefined ? 'Connexion…' : `En ${lname}…`}
+              className="block max-h-32 min-h-[48px] w-full resize-none rounded-2xl border border-line/10 bg-bg/60 px-3 py-3 sm:px-4 text-[16px] leading-6 outline-none placeholder:text-muted focus:border-indigo-400" />
           </div>
           <motion.button ref={sendRef} type="submit" disabled={busy || !input.trim() || !sample} whileTap={{ scale: .9 }} whileHover={{ scale: 1.05 }} aria-label="Envoyer"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-lg disabled:opacity-40">
+            className="flex h-12 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 sm:w-12 text-white shadow-lg disabled:opacity-40">
             <Send size={18} />
           </motion.button>
         </form>
       </div>
-      <p className="text-xs text-muted lg:col-start-2">Astuce : vous pouvez aussi écrire en français si vous bloquez, Flo vous donnera la version anglaise. <Sparkles size={12} className="mr-1 inline text-indigo-400" />Réponses générées par Claude (Anthropic) : elles peuvent contenir des erreurs. Vos messages servent uniquement à produire la réponse et ne sont pas conservés par LinguaFlow.</p>
+      <p className="text-xs text-muted lg:col-start-2">Astuce : vous pouvez aussi écrire en français si vous bloquez, Flo vous donnera la version {L.adj}. <Sparkles size={12} className="mr-1 inline text-indigo-400" />Réponses générées par Claude (Anthropic) : elles peuvent contenir des erreurs. Vos messages servent uniquement à produire la réponse et ne sont pas conservés par LinguaFlow.</p>
     </div>
   )
 }

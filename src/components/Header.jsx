@@ -5,10 +5,11 @@ import { reviewStats } from '../lib/review.js'
 import { Logo, Button, Magnetic, spring } from './ui.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
 import { AccountButton } from './Account.jsx'
+import { LangToggle } from './LangSwitch.jsx'
 
 export const NAV = [
   { id: 'accueil', label: 'Accueil' },
-  { id: 'parcours', label: 'Parcours A1–C2' },
+  { id: 'parcours', label: 'Parcours' },
   { id: 'cours', label: 'Cours' },
   { id: 'labo', label: 'Entraînement' },
   { id: 'progression', label: 'Progression' },
@@ -84,6 +85,7 @@ export default function Header() {
 
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <ReviewBadge onGo={() => setOpen(false)} />
+          <LangToggle />
           <ThemeToggle />
           <AccountButton className="hidden sm:flex" />
           <Magnetic className="hidden sm:inline-flex">

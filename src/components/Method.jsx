@@ -4,6 +4,7 @@ import { Headphones, BrainCircuit, MessagesSquare, Timer, ShieldAlert, Volume2, 
 import { SectionHead, Tilt, staggerParent, staggerChild } from './ui.jsx'
 import { speak } from '../lib/speech.js'
 import { scrollToId } from '../lib/store.jsx'
+import { useLang } from '../lib/useContent.js'
 
 function Card({ children, className = '' }) {
   return (
@@ -15,13 +16,14 @@ function Card({ children, className = '' }) {
 
 function AudioCard() {
   const [on, setOn] = useState(false)
-  const line = "Could you tell me how to get to the station, please?"
+  const L = useLang()
+  const line = L.id === 'es' ? '¿Me podría decir cómo llegar a la estación, por favor?' : 'Could you tell me how to get to the station, please?'
   return (
     <div className="relative flex h-full flex-col p-6 sm:p-8">
       <div aria-hidden className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-indigo-500/25 blur-3xl transition-opacity group-hover:opacity-100 opacity-70" />
       <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500 text-white"><Headphones size={22} /></span>
       <h3 className="relative mt-5 text-2xl font-extrabold sm:text-3xl">Immersion audio</h3>
-      <p className="relative mt-2 max-w-md text-[16px] text-muted">Chaque mot, chaque exemple s’écoute en accent américain ou britannique. L’oreille s’habitue au rythme de l’anglais avant même de parler.</p>
+      <p className="relative mt-2 max-w-md text-[16px] text-muted">{L.id === 'es' ? 'Chaque mot, chaque exemple s’écoute avec des voix naturelles d’Espagne. L’oreille s’habitue au rythme de l’espagnol avant même de parler.' : 'Chaque mot, chaque exemple s’écoute en accent américain ou britannique. L’oreille s’habitue au rythme de l’anglais avant même de parler.'}</p>
       <div className="relative mt-auto pt-8">
         <div className="flex h-24 items-end gap-[3px]" aria-hidden>
           {Array.from({ length: 56 }).map((_, k) => {
@@ -129,6 +131,7 @@ function ChatCard() {
 }
 
 export default function Method() {
+  const L = useLang()
   return (
     <section id="methode" className="relative py-24 sm:py-32">
       <div className="wrap">
@@ -148,9 +151,9 @@ export default function Method() {
           <Card className="md:col-span-2">
             <div className="flex h-full flex-col gap-4 p-6 sm:flex-row sm:items-center">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose-500 text-white"><ShieldAlert size={22} /></span>
-              <div className="flex-1"><h3 className="text-xl font-extrabold">Pensé pour les francophones</h3><p className="mt-1 text-[15px] text-muted">Faux amis, th, h expiré, present perfect : on cible les erreurs que font réellement les francophones.</p></div>
+              <div className="flex-1"><h3 className="text-xl font-extrabold">Pensé pour les francophones</h3><p className="mt-1 text-[15px] text-muted">{L.id === 'es' ? 'Faux amis, r roulé, ser ou estar, subjonctif' : 'Faux amis, th, h expiré, present perfect'} : on cible les erreurs que font réellement les francophones.</p></div>
               <div className="flex flex-wrap gap-2 text-sm">
-                {[['actually', 'en fait'], ['eventually', 'finalement'], ['library', 'bibliothèque']].map(([a, b]) => (
+                {(L.id === 'es' ? [['embarazada', 'enceinte'], ['constipado', 'enrhumé'], ['éxito', 'succès']] : [['actually', 'en fait'], ['eventually', 'finalement'], ['library', 'bibliothèque']]).map(([a, b]) => (
                   <span key={a} className="rounded-xl border border-line/10 bg-line/5 px-3 py-1.5"><b>{a}</b> <span className="text-muted">= {b}</span></span>
                 ))}
               </div>

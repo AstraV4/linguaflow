@@ -4,9 +4,8 @@ import { BookOpenCheck, Volume2, X, Check, ArrowRight, Shuffle, ChevronDown, Lis
 import { SectionHead, Button, LiquidBar } from './ui.jsx'
 import Mascot from './Mascot.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
-import { LEVELS } from '../data/content.js'
-import { FALSE_FRIENDS, FAQ } from '../data/lessons.js'
-import { COURSE, COURSE_COUNT, LESSON_TYPES } from '../data/course.js'
+import { LESSON_TYPES } from '../data/course.js'
+import { useContent } from '../lib/useContent.js'
 import { speak } from '../lib/speech.js'
 import { keys as reviewKeys } from '../lib/review.js'
 import { floRight, floWrong, floSay } from '../lib/flo.js'
@@ -140,7 +139,8 @@ export function Lessons() {
   const { level, setLevel, lessonsDone, completeLesson } = useApp()
   const [type, setType] = useState('all')
   const [open, setOpen] = useState(null)
-  const L = LEVELS.find((l) => l.id === level)
+  const { LEVELS, COURSE, COURSE_COUNT } = useContent()
+  const L = LEVELS.find((l) => l.id === level) || LEVELS[0]
   const all = COURSE[level] || []
   const list = type === 'all' ? all : all.filter((x) => x.type === type)
   const doneHere = all.filter((x) => lessonsDone.includes(x.id)).length
@@ -159,7 +159,7 @@ export function Lessons() {
   return (
     <section id="cours" className="relative py-24 sm:py-32">
       <div className="wrap">
-        <SectionHead icon={BookOpenCheck} eyebrow="Cours" title={<>{COURSE_COUNT} leçons, <span className="grad-text">du A1 au C2</span></>}
+        <SectionHead icon={BookOpenCheck} eyebrow="Cours" title={<>{COURSE_COUNT} leçons, <span className="grad-text">du {LEVELS[0].id} au {LEVELS.at(-1).id}</span></>}
           sub="Grammaire, vocabulaire et expressions : la règle expliquée en français, des exemples à écouter, l’erreur typique des francophones et un mini-quiz pour vérifier." />
 
         <div className="no-scrollbar -mx-4 mb-6 overflow-x-auto px-4 pt-2 -mt-2">
@@ -223,7 +223,9 @@ export function Lessons() {
 export function FalseFriends() {
   const [open, setOpen] = useState(() => new Set())
   const [all, setAll] = useState(false)
+  const { FALSE_FRIENDS } = useContent()
   const [order, setOrder] = useState(FALSE_FRIENDS)
+  useEffect(() => { setOrder(FALSE_FRIENDS); setOpen(new Set()); setAll(false) }, [FALSE_FRIENDS])
   const list = all ? order : order.slice(0, 8)
   const toggle = (w) => setOpen((s) => { const n = new Set(s); n.has(w) ? n.delete(w) : n.add(w); return n })
   const shuffle = () => { setOrder((o) => [...o].sort(() => Math.random() - .5)); setOpen(new Set()) }
@@ -272,6 +274,7 @@ export function FalseFriends() {
 
 /* ---------- Questions fréquentes ---------- */
 export function Faq() {
+  const { FAQ } = useContent()
   return (
     <section id="faq" className="relative py-24 sm:py-28">
       <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr]">

@@ -8,6 +8,7 @@
 const { chromium } = require('playwright')
 
 const BASE = process.argv[2] || 'http://localhost:8099/'
+const LANG = process.argv[3] === 'es' ? 'es' : 'en' // node scripts/check-ui.cjs [url] es : contrôle de la version espagnole
 const WIDTHS = [320, 360, 375, 390, 412, 768, 1280]
 const TABS = ['Accueil', 'Cours', 'S’entraîner', 'Révision', 'Profil']
 const LAB_MODES = ['cards', 'quiz', 'voice', 'chat', 'review']
@@ -16,6 +17,7 @@ const SEED = {
   profile: { onboarded: true, tourDone: true, checklistHidden: false, goal: 'travel', minutes: 10 },
   level: 'A1', xp: 1234, learned: 12, bestStreak: 7,
   lessonsDone: ['A1-le-verbe-to-be', 'A1-there-is-there-are', 'A1-la-famille', 'B1-le-travail'],
+  lang: LANG,
   review: { 'F:A1:kitchen': [0, '2000-01-01', 1], 'Q:A1:i-coffee-every-morning': [0, '2000-01-01', 2], 'L:A1-la-famille:1': [1, '2999-01-01', 3] },
 }
 
@@ -176,6 +178,9 @@ function audit() {
     await dlg.first().waitFor({ timeout: 5000 })
     add(`accueil ${w}px · bienvenue`, await q.evaluate(audit))
     await dlg.getByRole('button', { name: /C’est parti/ }).click(); await q.waitForTimeout(300)
+    add(`accueil ${w}px · langue`, await q.evaluate(audit))
+    if (LANG === 'es') await dlg.getByRole('button', { name: /Espagnol/ }).click()
+    await dlg.getByRole('button', { name: 'Continuer', exact: true }).click(); await q.waitForTimeout(300)
     add(`accueil ${w}px · objectif`, await q.evaluate(audit))
     await dlg.getByRole('button', { name: /Voyager/ }).click(); await dlg.getByRole('button', { name: 'Continuer', exact: true }).click(); await q.waitForTimeout(300)
     add(`accueil ${w}px · temps par jour`, await q.evaluate(audit))
@@ -190,6 +195,6 @@ function audit() {
   await b.close()
   const n = Object.values(report).reduce((s, l) => s + l.length, 0)
   for (const [where, list] of Object.entries(report)) { console.log(`\n✗ ${where}`); for (const i of list) console.log(`   – ${i}`) }
-  console.log(n ? `\n${n} problème(s) d’affichage.` : `\n✓ Aucun problème d’affichage (${WIDTHS.length} largeurs, site + ${TABS.length} onglets de l’application).`)
+  console.log(n ? `\n${n} problème(s) d’affichage (${LANG}).` : `\n✓ Aucun problème d’affichage en ${LANG === 'es' ? 'espagnol' : 'anglais'} (${WIDTHS.length} largeurs, site + ${TABS.length} onglets de l’application).`)
   process.exit(n ? 1 : 0)
 })()

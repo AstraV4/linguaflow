@@ -74,8 +74,9 @@ export async function getCoach() {
 }
 
 /** Dictée : celle de Claude si disponible, sinon la reconnaissance vocale du navigateur (Chrome, Edge, Safari). */
-export async function getDictation() {
-  const d = await useCapability('dictation')
+export async function getDictation(lang = 'en') {
+  // Espagnol : reconnaissance du navigateur réglée sur es-ES (la dictée intégrée reste utilisée pour l'anglais).
+  const d = lang === 'en' ? await useCapability('dictation') : null
   if (d) return d
   const SR = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition)
   if (!SR) return null
@@ -87,7 +88,7 @@ export async function getDictation() {
     onState: (f) => { cbs.state = f },
     start: async () => {
       rec = new SR()
-      rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = true
+      rec.lang = lang === 'es' ? 'es-ES' : 'en-US'; rec.interimResults = true; rec.continuous = true
       rec.onstart = () => cbs.state({ state: 'listening' })
       rec.onend = () => cbs.state({ state: 'idle', reason: 'stopped' })
       rec.onerror = (e) => { cbs.state({ state: 'idle', reason: e.error }); if (e.error === 'not-allowed') cbs.denied?.() }

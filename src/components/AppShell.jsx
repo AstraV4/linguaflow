@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Home, BookOpen, Dumbbell, Brain, User, Flame, Volume2, ArrowRight, Layers, ListChecks, Mic2, Bot, Compass, ChevronRight, Moon, Sun, UserCircle2, Target, Headphones, MessagesSquare } from 'lucide-react'
+import { Home, BookOpen, Dumbbell, Brain, User, Flame, Volume2, ArrowRight, Layers, ListChecks, Mic2, Bot, Compass, ChevronRight, Moon, Sun, UserCircle2, Target, Headphones, MessagesSquare, Languages } from 'lucide-react'
 import Mascot from './Mascot.jsx'
 import { Logo, LiquidBar } from './ui.jsx'
 import Lab from './Lab.jsx'
@@ -17,8 +17,9 @@ import { useApp } from '../lib/store.jsx'
 import { reviewStats } from '../lib/review.js'
 import { dayKey, lastWeek, streakOf } from '../lib/days.js'
 import { speak } from '../lib/speech.js'
-import { FLASHCARDS, LEVELS } from '../data/content.js'
-import { COURSE } from '../data/course.js'
+import { useContent, useLang } from '../lib/useContent.js'
+import { LangToggle, useSwitchLang } from './LangSwitch.jsx'
+import { LANGS } from '../lib/lang.js'
 
 const TABS = [
   { id: 'home', label: 'Accueil', icon: Home },
@@ -76,10 +77,11 @@ function TopBar({ tab, onTab }) {
           <Mascot mood={say?.mood || 'happy'} className="h-12 w-11" title="Flo" />
         </button>
         <p className="flex-1 truncate font-display text-lg font-extrabold">{tab === 'home' ? <>Lingua<span className="grad-text">Flow</span></> : title}</p>
+        <LangToggle className="!h-10 !w-10 !px-0" />
         <span className={`chip h-8 !px-2.5 text-[13px] ${streak > 0 || today > 0 ? 'bg-gradient-to-r from-amber-400 to-rose-500 text-white' : 'bg-line/5 text-muted'}`} title="Série de jours">
           <Flame size={14} />{streak}
         </span>
-        <span className="chip h-8 bg-indigo-500/15 !px-2.5 text-[13px] text-indigo-600 dark:text-indigo-300" title="XP aujourd’hui"><Target size={14} />{Math.min(today, 999)}</span>
+        <span className="chip h-8 bg-indigo-500/15 !px-2.5 text-[13px] text-indigo-600 max-[359px]:hidden dark:text-indigo-300" title="XP aujourd’hui"><Target size={14} />{Math.min(today, 999)}</span>
       </div>
       <AnimatePresence>
         {say?.text && (
@@ -120,23 +122,26 @@ function TabBar({ tab, onTab, due }) {
 }
 
 /* ---------- Écran Accueil ---------- */
-function greeting() {
+function greeting(lang) {
   const h = new Date().getHours()
+  if (lang === 'es') return h < 5 ? ['¡Hola, trasnochador!', 'Encore debout ?'] : h < 14 ? ['¡Buenos días!', 'Bonjour !'] : h < 21 ? ['¡Buenas tardes!', 'Bon après-midi !'] : ['¡Buenas noches!', 'Bonsoir !']
   return h < 5 ? ['Hello, night owl!', 'Encore debout ?'] : h < 12 ? ['Good morning!', 'Bonjour !'] : h < 18 ? ['Good afternoon!', 'Bon après-midi !'] : ['Good evening!', 'Bonsoir !']
 }
 function HomeScreen({ go }) {
   const { level, setLevel, detected, openPlacement, dailyGoal: GOAL } = useApp()
   const { today, streak, due, week, lessonsDone, xp } = useStats()
   const player = playerLevel(xp)
-  const L = LEVELS.find((l) => l.id === level)
+  const { LEVELS, COURSE, FLASHCARDS } = useContent()
+  const Lg = useLang()
+  const L = LEVELS.find((l) => l.id === level) || LEVELS[0]
   const next = (COURSE[level] || []).find((x) => !lessonsDone.includes(x.id))
   const doneHere = (COURSE[level] || []).filter((x) => lessonsDone.includes(x.id)).length
   const word = useMemo(() => {
     const cards = FLASHCARDS[level] || []
     const n = Number(dayKey().replace(/-/g, ''))
     return cards[n % cards.length]
-  }, [level])
-  const [en, fr] = greeting()
+  }, [level, FLASHCARDS])
+  const [en, fr] = greeting(Lg.id)
   const status = due ? `${due} révision${due > 1 ? 's' : ''} t’attend${due > 1 ? 'ent' : ''} aujourd’hui.`
     : today >= GOAL ? 'Objectif du jour atteint. Tu assures !'
     : streak ? `Série de ${streak} jour${streak > 1 ? 's' : ''} : on la prolonge ?` : 'Quelques minutes par jour suffisent. On y va ?'
@@ -265,12 +270,15 @@ function CoursScreen() {
     window.addEventListener('lf:cours-sub', f); return () => window.removeEventListener('lf:cours-sub', f)
   }, [])
   useEffect(() => { try { sessionStorage.setItem('lf:cours-sub', sub) } catch {} }, [sub])
+  const { COURSE, PRON_LESSONS, DIALOGUES } = useContent()
   const all = COURSE[level] || []
   const d = all.filter((x) => lessonsDone.includes(x.id)).length
+  const pronHere = PRON_LESSONS.filter((x) => pronDone.includes(x.id)).length
+  const dlgHere = DIALOGUES.filter((x) => dialoguesDone.includes(x.id)).length
   const hello = {
     cours: ['think', `Niveau ${level} : ${d} / ${all.length} leçons`, d === all.length ? 'Bravo, tout est validé ! Choisis un autre niveau.' : 'Ouvre une leçon, écoute les exemples, puis valide-la avec le quiz.'],
-    prononciation: ['listen', `${pronDone.length} / 10 sons maîtrisés`, 'Écoute, reconnais, puis parle : je t’écoute grâce à la reconnaissance vocale.'],
-    dialogues: ['wave', `${dialoguesDone.length} / 12 dialogues compris`, 'Écoute une scène de la vraie vie, puis rejoue-la avec moi.'],
+    prononciation: ['listen', `${pronHere} / ${PRON_LESSONS.length} sons maîtrisés`, 'Écoute, reconnais, puis parle : je t’écoute grâce à la reconnaissance vocale.'],
+    dialogues: ['wave', `${dlgHere} / ${DIALOGUES.length} dialogues compris`, 'Écoute une scène de la vraie vie, puis rejoue-la avec moi.'],
     'faux-amis': ['think', 'Attention aux faux amis !', 'Ces mots ressemblent au français mais ne veulent pas dire la même chose.'],
   }[sub]
   return (
@@ -311,6 +319,7 @@ function ReviewScreen() {
 }
 function ProfileScreen() {
   const { account, openAccount, theme, toggleTheme, openPlacement, detected, xp, bestStreak } = useApp()
+  const { lang, go: switchLang } = useSwitchLang()
   const signed = account.status === 'user'
   const Row = ({ icon: Icon, label, value, onClick }) => (
     <button type="button" onClick={onClick} className="flex min-h-[54px] w-full items-center gap-3 px-4 text-left">
@@ -323,6 +332,7 @@ function ProfileScreen() {
       <FloHello mood="cheer" title={signed ? account.email : 'Ton profil'} text={`${xp} XP au total · meilleure série de bonnes réponses : ${bestStreak}`} />
       <div className="glass mb-4 divide-y divide-line/10 overflow-hidden rounded-3xl">
         {account.status !== 'unavailable' && <Row icon={UserCircle2} label={signed ? 'Mon compte' : 'Créer un compte / se connecter'} value={signed ? (account.sync === 'saved' ? 'Synchronisé' : '') : 'Sauvegarde'} onClick={openAccount} />}
+        <Row icon={Languages} label="Langue apprise" value={`${LANGS[lang].flag} ${LANGS[lang].label}`} onClick={() => switchLang()} />
         <Row icon={theme === 'dark' ? Moon : Sun} label="Thème" value={theme === 'dark' ? 'Sombre' : 'Clair'} onClick={toggleTheme} />
         <Row icon={Compass} label="Test de niveau" value={detected ? `Niveau ${detected}` : 'À faire'} onClick={openPlacement} />
       </div>
@@ -330,7 +340,7 @@ function ProfileScreen() {
       <Reminder />
       <Dashboard app />
       <Faq />
-      <p className="flex items-center justify-center gap-2 pb-4 text-xs text-muted"><Logo className="h-5 w-5" />LinguaFlow · Apprendre l’anglais du A1 au C2</p>
+      <p className="flex items-center justify-center gap-2 pb-4 text-xs text-muted"><Logo className="h-5 w-5" />LinguaFlow · Apprendre l’anglais et l’espagnol</p>
     </>
   )
 }

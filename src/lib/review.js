@@ -12,8 +12,9 @@ export const slug = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
 export const keys = {
   lesson: (lessonId, i) => `L:${lessonId}:${i}`,
-  card: (level, en) => `F:${level}:${slug(en)}`,
-  quiz: (level, q) => `Q:${level}:${slug(q)}`,
+  // Anglais : « F:A1:… » (format historique) ; autres langues : « F:esA1:… ».
+  card: (level, en, lang = 'en') => `F:${lang === 'en' ? '' : lang}${level}:${slug(en)}`,
+  quiz: (level, q, lang = 'en') => `Q:${lang === 'en' ? '' : lang}${level}:${slug(q)}`,
   pron: (lessonId, i) => `P:${lessonId}:${i}`,
   dialogue: (dialogueId, i) => `D:${dialogueId}:${i}`,
 }

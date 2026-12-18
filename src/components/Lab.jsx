@@ -6,7 +6,8 @@ import Coach from './Coach.jsx'
 import Review from './Review.jsx'
 import { keys as reviewKeys, reviewStats } from '../lib/review.js'
 import { floRight, floWrong } from '../lib/flo.js'
-import { FLASHCARDS, QUIZ, PRONUNCIATION, LEVELS } from '../data/content.js'
+import { useContent, useLang } from '../lib/useContent.js'
+import { accentLabel } from '../lib/lang.js'
 import { SectionHead, Button, LiquidBar, spring, shake } from './ui.jsx'
 import { IpaHelp } from './Ipa.jsx'
 import { useApp } from '../lib/store.jsx'
@@ -38,6 +39,8 @@ function SpeakBtn({ text, accent, rate = 1, size = 'h-11 w-11', label, className
 
 /* ---------------- Flashcards ---------------- */
 function Flashcards({ level, accent }) {
+  const { FLASHCARDS } = useContent()
+  const { id: lang } = useLang()
   const { addXp, addLearned, addMistake } = useApp()
   const [queue, setQueue] = useState(() => shuffle(FLASHCARDS[level].map((_, i) => i)))
   const [flipped, setFlipped] = useState(false)
@@ -50,7 +53,7 @@ function Flashcards({ level, accent }) {
   const answer = (ok) => {
     setDir(ok ? 1 : -1); setFlipped(false)
     if (ok) { setKnown((k) => k + 1); addXp(5); addLearned(); floRight() }
-    else if (current) { addMistake(reviewKeys.card(level, current.en)); floWrong('Pas de souci, je te la remontre demain.') }
+    else if (current) { addMistake(reviewKeys.card(level, current.en, lang)); floWrong('Pas de souci, je te la remontre demain.') }
     setQueue((q) => (ok ? q.slice(1) : [...q.slice(1), q[0]]))
   }
   useEffect(() => { if (queue.length === 0 && known > 0) celebrate() }, [queue.length])
@@ -154,6 +157,8 @@ function Flashcards({ level, accent }) {
 
 /* ---------------- Quiz ---------------- */
 function Quiz({ level, accent }) {
+  const { QUIZ } = useContent()
+  const { id: lang } = useLang()
   const { addXp, reportStreak, addMistake } = useApp()
   const [qs, setQs] = useState(() => shuffle(QUIZ[level]).slice(0, QUIZ_SIZE))
   const [i, setI] = useState(0)
@@ -174,7 +179,7 @@ function Quiz({ level, accent }) {
       setScore((s) => s + 1); addXp(10)
       setStreak((s) => { const n = s + 1; reportStreak(n); return n })
       burst(btnRefs.current[k]); floRight()
-    } else { setStreak(0); controls.start(shake); addMistake(reviewKeys.quiz(level, q.q)); floWrong() }
+    } else { setStreak(0); controls.start(shake); addMistake(reviewKeys.quiz(level, q.q, lang)); floWrong() }
   }
   const next = () => {
     if (i + 1 >= qs.length) { setFinished(true); if (score / qs.length >= .75) celebrate(); return }
@@ -276,6 +281,7 @@ function Quiz({ level, accent }) {
 
 /* ---------------- Prononciation ---------------- */
 function Voice({ accent }) {
+  const { PRONUNCIATION } = useContent()
   const [sel, setSel] = useState(0)
   const [slow, setSlow] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -308,7 +314,7 @@ function Voice({ accent }) {
         <motion.div key={sel} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: .3 }}
           className="glass relative overflow-hidden rounded-3xl p-6 sm:p-8">
           <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl" />
-          <p className="relative text-sm font-medium text-muted">{item.focus} · accent {accent === 'UK' ? 'britannique' : 'américain'}</p>
+          <p className="relative text-sm font-medium text-muted">{item.focus} · accent {accentLabel(accent)}</p>
           <p className="relative mt-4 font-display text-3xl font-extrabold leading-tight sm:text-4xl">
             {words.map((x, k) => (
               <motion.span key={k} className={`mr-[0.28em] inline-block rounded-md transition-colors ${k === activeWord ? 'text-cyan-500' : ''}`} animate={{ y: k === activeWord ? -4 : 0, scale: k === activeWord ? 1.06 : 1 }} transition={{ duration: .15 }}>
@@ -345,7 +351,11 @@ export default function Lab({ app = false }) {
   const { level, setLevel, review } = useApp()
   const dueCount = reviewStats(review).due
   const [mode, setMode] = useState(() => (typeof window !== 'undefined' && window.__lfRoleplay ? 'chat' : 'cards'))
-  const [accent, setAccent] = useState('US')
+  const L = useLang()
+  const { LEVELS } = useContent()
+  const [accentChoice, setAccent] = useState('US')
+  // En espagnol, une seule voix (Espagne) : le choix US / UK disparaît.
+  const accent = L.accents.includes(accentChoice) ? accentChoice : L.defaultAccent
   const supported = speechSupported()
   useEffect(() => {
     // Lien du rappel quotidien : ?revision=1 ouvre directement l’onglet Révision.
@@ -363,7 +373,7 @@ export default function Lab({ app = false }) {
       <div aria-hidden className="absolute inset-x-0 top-1/3 -z-0 mx-auto h-[500px] max-w-4xl rounded-full bg-indigo-500/10 blur-[120px]" />
       <div className="wrap relative">
         <SectionHead icon={FlaskConical} eyebrow="Entraînement" title={<>Le labo : <span className="grad-text">testez, ratez, retenez</span></>}
-          sub="Flashcards, quiz, prononciation, coach IA et révision espacée de vos erreurs, au niveau de votre choix. L’audio utilise la synthèse vocale de votre navigateur, en accent américain ou britannique." />
+          sub={`Flashcards, quiz, prononciation, coach IA et révision espacée de vos erreurs, au niveau de votre choix. Toutes les phrases ${L.id === 'en' ? 'en anglais s’écoutent avec des voix naturelles, en accent américain ou britannique' : 'en espagnol s’écoutent avec des voix naturelles d’Espagne'}.`} />
 
         <div className={app ? '' : 'glass rounded-[28px] p-3 sm:p-5'}>
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -389,15 +399,15 @@ export default function Lab({ app = false }) {
                   ))}
                 </div>
               )}
-              <div className="flex gap-1 rounded-2xl bg-line/5 p-1" aria-label="Accent">
-                {['US', 'UK'].map((a) => (
+              {L.accents.length > 1 && <div className="flex gap-1 rounded-2xl bg-line/5 p-1" aria-label="Accent">
+                {L.accents.map((a) => (
                   <button key={a} onClick={() => setAccent(a)} aria-pressed={accent === a}
                     className={`relative min-h-[40px] rounded-xl px-3 text-sm font-bold ${accent === a ? 'text-fg' : 'text-muted'}`}>
                     {accent === a && <motion.span layoutId="accent-pill" transition={spring} className="absolute inset-0 rounded-xl bg-card/80 shadow dark:bg-white/10" />}
                     <span className="relative">{a}</span>
                   </button>
                 ))}
-              </div>
+              </div>}
             </div>
           </div>
 
@@ -406,10 +416,10 @@ export default function Lab({ app = false }) {
           <div className={app ? 'mt-4' : 'mt-6 min-h-[520px] px-1 pb-2 sm:px-2'}>
             <AnimatePresence mode="wait">
               <motion.div key={mode} initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -20, filter: 'blur(6px)' }} transition={{ duration: .35 }}>
-                {mode === 'cards' && <Flashcards key={level} level={level} accent={accent} />}
-                {mode === 'quiz' && <Quiz key={level} level={level} accent={accent} />}
-                {mode === 'voice' && <Voice accent={accent} />}
-                {mode === 'chat' && <Coach level={level} accent={accent} />}
+                {mode === 'cards' && <Flashcards key={`${L.id}-${level}`} level={level} accent={accent} />}
+                {mode === 'quiz' && <Quiz key={`${L.id}-${level}`} level={level} accent={accent} />}
+                {mode === 'voice' && <Voice key={L.id} accent={accent} />}
+                {mode === 'chat' && <Coach key={L.id} level={level} accent={accent} />}
                 {mode === 'review' && <Review accent={accent} />}
               </motion.div>
             </AnimatePresence>

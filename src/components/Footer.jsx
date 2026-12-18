@@ -4,6 +4,7 @@ import { Logo, Button, Magnetic, Reveal } from './ui.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
 import { NAV, ThemeToggle } from './Header.jsx'
 import Mascot from './Mascot.jsx'
+import { useLang } from '../lib/useContent.js'
 
 const IDIOMS = ['Break the ice', 'Piece of cake', 'Hit the books', 'Under the weather', 'Once in a blue moon', 'Spill the beans', 'The ball is in your court', 'Better late than never', 'Bite the bullet', 'Call it a day']
 
@@ -19,6 +20,7 @@ export function Marquee() {
 }
 
 export default function Footer() {
+  const L = useLang()
   const { openPlacement } = useApp()
   return (
     <footer className="relative mt-12 overflow-hidden">
@@ -30,8 +32,8 @@ export default function Footer() {
             <div aria-hidden className="absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-emerald-400/40 blur-3xl" />
             <Mascot mood="wave" className="pointer-events-none absolute -bottom-4 right-4 hidden h-64 w-56 drop-shadow-2xl md:block lg:right-16 lg:h-72 lg:w-64" title="Flo vous salue" />
             <div className="relative max-w-2xl">
-              <h2 className="text-[34px] font-extrabold leading-[1.05] sm:text-5xl">Your English journey starts today.</h2>
-              <p className="mt-3 text-[17px] text-white/80">Votre aventure en anglais commence aujourd’hui. Une minute pour connaître votre niveau, cinq minutes par jour pour progresser.</p>
+              <h2 className="text-[34px] font-extrabold leading-[1.05] sm:text-5xl">{L.id === 'es' ? 'Tu aventura en español empieza hoy.' : 'Your English journey starts today.'}</h2>
+              <p className="mt-3 text-[17px] text-white/80">Votre aventure en {L.label.toLowerCase()} commence aujourd’hui. Une minute pour connaître votre niveau, cinq minutes par jour pour progresser.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Magnetic><motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: .96 }} onClick={openPlacement} className="shine inline-flex min-h-[48px] items-center gap-2 rounded-2xl bg-white px-6 font-semibold text-indigo-600 shadow-xl"><Compass size={18} />Commencer gratuitement</motion.button></Magnetic>
                 <button onClick={() => scrollToId('labo')} className="inline-flex min-h-[48px] items-center gap-2 rounded-2xl border border-white/30 px-6 font-semibold hover:bg-white/10">Voir la démo <ArrowRight size={16} /></button>
@@ -46,7 +48,7 @@ export default function Footer() {
       <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5"><Logo /><span className="font-display text-lg font-extrabold">Lingua<span className="grad-text">Flow</span></span></div>
-          <p className="mt-4 max-w-xs text-[15px] text-muted">L’anglais du A1 au C2, pensé pour les francophones. Court, beau, efficace.</p>
+          <p className="mt-4 max-w-xs text-[15px] text-muted">L’anglais du A1 au C2 et l’espagnol du A1 au B1, pensés pour les francophones. Court, beau, efficace.</p>
           <div className="mt-5"><ThemeToggle /></div>
         </div>
         <div>
@@ -72,8 +74,8 @@ export default function Footer() {
         </div>
       </div>
       <div className="wrap flex flex-col gap-3 border-t border-line/10 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>© {new Date().getFullYear()} LinguaFlow · Apprendre l’anglais, du A1 au C2</p>
-        <p className="inline-flex items-center gap-1.5">Fait avec <Heart size={14} className="text-rose-500" /> pour les francophones qui veulent parler anglais</p>
+        <p>© {new Date().getFullYear()} LinguaFlow · Apprendre l’anglais et l’espagnol</p>
+        <p className="inline-flex items-center gap-1.5">Fait avec <Heart size={14} className="text-rose-500" /> pour les francophones qui veulent parler anglais et espagnol</p>
       </div>
     </footer>
   )

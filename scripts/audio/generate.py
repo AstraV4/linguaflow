@@ -27,7 +27,13 @@ if todo:
     kokoro = Kokoro(sys.argv[1], sys.argv[2])
     t0 = time.time()
     for n, it in enumerate(todo, 1):
-        samples, sr = kokoro.create(it["text"], voice=it["voice"], speed=SPEED, lang=it["lang"])
+        if it["lang"] == "es":
+            # Espagnol d'Espagne : espeak lit « ll » [ʎ] ; on applique le yéisme, majoritaire en Espagne
+            # aujourd'hui (« calle » [ˈkaʝe]), comme l'API affichée sur le site.
+            ph = kokoro.tokenizer.phonemize(it["text"], "es").replace("ʎ", "ʝ")
+            samples, sr = kokoro.create(ph, voice=it["voice"], speed=SPEED, lang="es", is_phonemes=True)
+        else:
+            samples, sr = kokoro.create(it["text"], voice=it["voice"], speed=SPEED, lang=it["lang"])
         samples = np.clip(np.asarray(samples, dtype=np.float32), -1, 1)
         # 80 ms de silence au début : évite que la première syllabe soit coupée au démarrage de la lecture.
         samples = np.concatenate([np.zeros(int(sr * 0.08), dtype=np.float32), samples])

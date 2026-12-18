@@ -31,13 +31,15 @@ async function tts(request: Request, env: Env, ctx: ExecutionContext, headers: R
   const voice = env.FLO_VOICE_ID?.trim();
   if (!key || !voice) return json({ error: "tts_unavailable" }, 503, headers);
   let text = "";
+  let lang = "";
   try {
     const raw = (await request.json()) as Record<string, unknown>;
     text = typeof raw?.text === "string" ? raw.text.replace(/\s+/g, " ").trim() : "";
+    lang = raw?.lang === "es" ? "es" : ""; // espagnol : langue imposée au modèle (sinon détection automatique)
   } catch { /* corps invalide */ }
   if (!text || text.length > TTS_MAX_CHARS) return json({ error: "bad_request" }, 400, headers);
 
-  const id = await sha256(`${env.TTS_MODEL}|${voice}|${JSON.stringify(FLO_VOICE_SETTINGS)}|${text}`);
+  const id = await sha256(`${env.TTS_MODEL}|${voice}|${JSON.stringify(FLO_VOICE_SETTINGS)}|${lang ? `${lang}|` : ""}${text}`);
   const cacheKey = new Request(`https://tts-cache.linguaflow/${id}.mp3`);
   const cache = caches.default;
   const hit = await cache.match(cacheKey);
@@ -52,7 +54,7 @@ async function tts(request: Request, env: Env, ctx: ExecutionContext, headers: R
   const upstream = await fetch(`${env.ELEVENLABS_BASE_URL || "https://api.elevenlabs.io"}/v1/text-to-speech/${encodeURIComponent(voice)}?output_format=mp3_44100_64`, {
     method: "POST",
     headers: { "xi-api-key": key, "Content-Type": "application/json", Accept: "audio/mpeg" },
-    body: JSON.stringify({ text, model_id: env.TTS_MODEL, voice_settings: FLO_VOICE_SETTINGS }),
+    body: JSON.stringify({ text, model_id: env.TTS_MODEL, voice_settings: FLO_VOICE_SETTINGS, ...(lang ? { language_code: lang } : {}) }),
   });
   if (!upstream.ok) {
     console.error(`ElevenLabs ${upstream.status}: ${(await upstream.text()).slice(0, 300)}`);

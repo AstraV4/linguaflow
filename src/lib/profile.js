@@ -2,8 +2,8 @@
 // Partagé par le site et le serveur (synchronisation du compte, rappel quotidien).
 export const GOALS = {
   travel: { label: 'Voyager', icon: '✈️', hint: 'Se débrouiller à l’aéroport, à l’hôtel, au restaurant' },
-  work: { label: 'Travail', icon: '💼', hint: 'Réunions, e-mails, entretiens en anglais' },
-  study: { label: 'Études et examens', icon: '🎓', hint: 'TOEIC, IELTS, Cambridge, cours' },
+  work: { label: 'Travail', icon: '💼', hint: 'Réunions, e-mails, entretiens' },
+  study: { label: 'Études et examens', icon: '🎓', hint: 'TOEIC, IELTS, DELE, cours' },
   culture: { label: 'Séries, films, musique', icon: '🎬', hint: 'Comprendre sans sous-titres' },
   other: { label: 'Pour le plaisir', icon: '💡', hint: 'Progresser à mon rythme' },
 }

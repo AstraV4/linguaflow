@@ -1,13 +1,15 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { Clock, Target, Volume2, Check, Lock, Sparkles, ArrowRight, Map, Trophy, Compass } from 'lucide-react'
-import { LEVELS, LEVEL_IDS } from '../data/content.js'
+import { useContent, useLang } from '../lib/useContent.js'
 import { SectionHead, Button, Tilt, spring, staggerParent, staggerChild } from './ui.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
 import { speak } from '../lib/speech.js'
 
 export default function Levels() {
   const { level, setLevel, detected, openPlacement } = useApp()
-  const L = LEVELS.find((l) => l.id === level)
+  const { LEVELS, LEVEL_IDS } = useContent()
+  const Lg = useLang()
+  const L = LEVELS.find((l) => l.id === level) || LEVELS[0]
   const idx = LEVEL_IDS.indexOf(level)
   const dIdx = detected ? LEVEL_IDS.indexOf(detected) : -1
 
@@ -16,7 +18,7 @@ export default function Levels() {
   return (
     <section id="parcours" className="relative py-24 sm:py-32">
       <div className="wrap">
-        <SectionHead icon={Map} eyebrow="Parcours A1 → C2" title={<>Un chemin clair, <span className="grad-text">du premier mot à la maîtrise</span></>}
+        <SectionHead icon={Map} eyebrow={`Parcours ${LEVEL_IDS[0]} → ${LEVEL_IDS.at(-1)}`} title={<>Un chemin clair, <span className="grad-text">du premier mot à la maîtrise</span></>}
           sub="Chaque niveau suit les descripteurs officiels du Cadre européen commun de référence (CECR, Volume complémentaire 2020). Sélectionnez un niveau pour voir ce que vous saurez faire." />
 
         <AnimatePresence>
@@ -35,6 +37,7 @@ export default function Levels() {
           )}
         </AnimatePresence>
 
+        {Lg.levelsNote && <p className="mb-3 text-center text-sm text-muted">{Lg.flag} {Lg.levelsNote}</p>}
         {/* Onglets avec indicateur coulissant */}
         <div className="no-scrollbar -mx-4 overflow-x-auto px-4 pb-2">
           <div role="tablist" aria-label="Niveaux" className="glass mx-auto flex w-max gap-1 rounded-2xl p-1.5">
@@ -84,10 +87,10 @@ export default function Levels() {
 
                 <p className="relative mt-5 flex gap-3 text-[16px] leading-relaxed"><Target size={20} className="mt-0.5 shrink-0 text-cyan-500" />{L.goal}</p>
 
-                <div className="relative mt-5 flex flex-wrap gap-3 text-sm">
+                {L.hours && <div className="relative mt-5 flex flex-wrap gap-3 text-sm">
                   <span className="inline-flex items-center gap-2 rounded-xl bg-line/5 px-3 py-2"><Clock size={15} className="text-indigo-400" />{L.hours} d’apprentissage guidé cumulé</span>
                   <span className="inline-flex items-center gap-2 rounded-xl bg-line/5 px-3 py-2">{L.weeks}</span>
-                </div>
+                </div>}
 
                 <div className="relative mt-6 rounded-2xl border border-line/10 bg-bg/40 p-5">
                   <p className="text-xs font-semibold text-muted">Phrase clé du niveau</p>

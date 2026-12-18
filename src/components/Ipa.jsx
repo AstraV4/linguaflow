@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, HelpCircle, Volume2 } from 'lucide-react'
-import { IPA_SYMBOLS, decodeIpa } from '../lib/ipa.js'
+import { decodeIpa } from '../lib/ipa.js'
+import { useContent, useLang } from '../lib/useContent.js'
 import { speak } from '../lib/speech.js'
 
 /* Bouton « Comment lire cette prononciation ? » + panneau explicatif (API) */
@@ -33,7 +34,9 @@ export function IpaSheet({ open, onClose, ipa, word, accent = 'UK' }) {
     return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey) }
   }, [open, ipa])
 
-  const symbols = ipa ? decodeIpa(ipa) : []
+  const { IPA_SYMBOLS } = useContent()
+  const L = useLang()
+  const symbols = ipa ? decodeIpa(ipa, IPA_SYMBOLS) : []
   const list = all ? IPA_SYMBOLS.filter((x) => !x.hidden) : symbols
 
   return createPortal(
@@ -54,7 +57,9 @@ export function IpaSheet({ open, onClose, ipa, word, accent = 'UK' }) {
 
             <p className="mt-3 text-[15px] leading-relaxed text-muted">
               Le texte entre barres obliques est la <b className="text-fg">transcription phonétique</b>, écrite avec l’Alphabet phonétique international (API).
-              L’orthographe anglaise ne dit pas comment un mot se prononce : la transcription, si. C’est celle des dictionnaires (Cambridge, Oxford), en anglais britannique.
+              {L.id === 'en'
+                ? ' L’orthographe anglaise ne dit pas comment un mot se prononce : la transcription, si. C’est celle des dictionnaires (Cambridge, Oxford), en anglais britannique.'
+                : ' L’espagnol se lit presque comme il s’écrit, mais certains sons n’existent pas en français : la transcription les montre. Elle suit la prononciation standard d’Espagne.'}
             </p>
             {word && (
               <button onClick={() => speak(word, { accent })} className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-indigo-500 px-4 font-semibold text-white">

@@ -19,6 +19,12 @@ const check = (ok, m) => { console.log(ok ? '  ✓' : '  ✗', m); if (!ok) fail
     check(await dlg.isVisible(), 'l’accueil de Flo s’ouvre à la première visite')
     await p.screenshot({ path: `${out}onb-${mode}-1.png` })
     await p.getByRole('dialog').getByRole('button', { name: /C’est parti/ }).click()
+    // Choix de la langue : l'application passe à l'espagnol, le site reste en anglais.
+    const es = mode === 'app'
+    check(await p.getByRole('dialog').getByRole('heading', { name: /Quelle langue veux-tu apprendre/ }).isVisible(), 'étape du choix de la langue')
+    if (es) await p.getByRole('dialog').getByRole('button', { name: /Espagnol/ }).click()
+    await p.getByRole('dialog').getByRole('button', { name: 'Continuer', exact: true }).click()
+    check(await p.getByRole('dialog').getByRole('heading', { name: es ? /apprends-tu l’espagnol/ : /apprends-tu l’anglais/ }).isVisible(), `question adaptée à la langue (${es ? 'espagnol' : 'anglais'})`)
     check(await p.getByRole('dialog').getByRole('button', { name: 'Continuer', exact: true }).isDisabled(), 'objectif obligatoire avant de continuer')
     await p.getByRole('dialog').getByRole('button', { name: /Voyager/ }).click()
     await p.getByRole('dialog').getByRole('button', { name: 'Continuer', exact: true }).click()
@@ -38,7 +44,8 @@ const check = (ok, m) => { console.log(ok ? '  ✓' : '  ✗', m); if (!ok) fail
     const plan = p.getByRole('dialog', { name: /Ton parcours est prêt/ })
     check(await plan.isVisible().catch(() => false), 'après le test, retour sur « Ton parcours est prêt »')
     const st = await p.evaluate(() => JSON.parse(localStorage.getItem('linguaflow:v1')))
-    check(!!st.detected, `niveau détecté par le test : ${st.detected}`)
+    const det = es ? st.langLevels?.es?.detected : st.detected
+    check(st.lang === (es ? 'es' : 'en') && !!det && (!es || ['A1', 'A2', 'B1'].includes(det)), `langue ${st.lang}, niveau détecté par le test : ${det}`)
     await p.screenshot({ path: `${out}onb-${mode}-plan.png` })
     await p.getByRole('dialog').getByRole('button', { name: /Commencer ma première leçon/ }).click(); await p.waitForTimeout(800)
     let s2 = await p.evaluate(() => JSON.parse(localStorage.getItem('linguaflow:v1')).profile)
@@ -54,6 +61,7 @@ const check = (ok, m) => { console.log(ok ? '  ✓' : '  ✗', m); if (!ok) fail
     await p.waitForTimeout(800)
     const opened = await p.locator('article button[aria-expanded=true]').filter({ visible: true }).count()
     check(opened === 1, 'la première leçon s’ouvre')
+    if (es) check(await p.locator('article button[aria-expanded=true]').filter({ visible: true }).first().evaluate((b) => /[áéíóúñ¿¡]/i.test(b.closest('article').textContent)).catch(() => false), 'la leçon ouverte est une leçon d’espagnol')
     await p.screenshot({ path: `${out}onb-${mode}-lesson.png` })
     // Liste « Premiers pas »
     if (mode === 'app') await p.locator('nav[aria-label=Navigation] button', { hasText: 'Accueil' }).click()

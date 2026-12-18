@@ -8,7 +8,7 @@ import { speak, stopSpeaking, speechSupported } from '../lib/speech.js'
 import { recognize, stopRecognizing, matchScore, canRecognize, canRecord, createRecorder } from '../lib/listen.js'
 import { keys as reviewKeys } from '../lib/review.js'
 import { floRight, floWrong, floSay } from '../lib/flo.js'
-import { PRON_LESSONS, PRON_COUNT } from '../data/pronunciation.js'
+import { useContent, useLang } from '../lib/useContent.js'
 
 const PASS = 0.7 // 70 % de bonnes réponses pour valider une leçon
 const shuffle = (a) => a.map((v, i) => [Math.random(), v, i]).sort((x, y) => x[0] - y[0]).map(([, v, i]) => ({ v, i }))
@@ -108,6 +108,7 @@ function ListenQuiz({ lesson, accent, done, onPassed }) {
 
 /* ---------- À toi de parler ---------- */
 function SpeakPractice({ lesson, accent }) {
+  const { id: lang } = useLang()
   const { addXp } = useApp()
   const targets = useMemo(() => [...lesson.words.slice(0, 4).map((w) => w[0].replace(/\s*\(.*\)$/, '')), lesson.sentence], [lesson])
   const [sel, setSel] = useState(0)
@@ -126,7 +127,7 @@ function SpeakPractice({ lesson, accent }) {
     stopSpeaking(); setErr(''); setResult(null); setState('listening')
     try {
       const alts = await recognize({ accent })
-      const r = matchScore(target, alts)
+      const r = matchScore(target, alts, lang)
       setResult(r); setState('result')
       if (r.score >= .8) {
         floRight(r.score === 1 ? 'Parfait, je t’ai bien compris ! 🎧' : 'Très bien, presque parfait !')
@@ -291,7 +292,12 @@ function PronLesson({ lesson, accent, onBack }) {
 export default function Pronunciation({ app = false }) {
   const { pronDone } = useApp()
   const [open, setOpen] = useState(null)
-  const [accent, setAccent] = useState('UK')
+  const { PRON_LESSONS, PRON_COUNT } = useContent()
+  const L = useLang()
+  const [accentChoice, setAccent] = useState('UK')
+  const accent = L.accents.includes(accentChoice) ? accentChoice : L.pronAccent
+  useEffect(() => { setOpen(null) }, [L.id])
+  const doneHere = PRON_LESSONS.filter((l) => pronDone.includes(l.id)).length
   const lesson = PRON_LESSONS.find((l) => l.id === open)
   useEffect(() => {
     const f = (e) => setOpen(e.detail)
@@ -303,16 +309,16 @@ export default function Pronunciation({ app = false }) {
       <div className="wrap">
         {!app && (
           <SectionHead icon={Headphones} eyebrow="Prononciation" title={<>Les sons qui trahissent <span className="grad-text">un accent français</span></>}
-            sub="Dix leçons courtes sur les sons difficiles : écoute, test d’oreille, puis tu parles et Flo t’écoute grâce à la reconnaissance vocale." />
+            sub={`${PRON_COUNT} leçons courtes sur les sons difficiles ${L.of === 'd’anglais' ? 'de l’anglais' : 'de l’espagnol'} : écoute, test d’oreille, puis tu parles et Flo t’écoute grâce à la reconnaissance vocale.`} />
         )}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-semibold"><span className="tabular-nums">{pronDone.length}</span> / {PRON_COUNT} leçons validées</p>
-          <div className="flex gap-1 rounded-2xl bg-line/5 p-1" role="group" aria-label="Accent">
-            {['UK', 'US'].map((a) => (
+          <p className="text-sm font-semibold"><span className="tabular-nums">{doneHere}</span> / {PRON_COUNT} leçons validées</p>
+          {L.accents.length > 1 && <div className="flex gap-1 rounded-2xl bg-line/5 p-1" role="group" aria-label="Accent">
+            {L.accents.map((a) => (
               <button key={a} type="button" onClick={() => setAccent(a)} aria-pressed={accent === a}
                 className={`min-h-[40px] rounded-xl px-3 text-sm font-bold ${accent === a ? 'bg-indigo-500 text-white' : 'text-muted'}`}>{a}</button>
             ))}
-          </div>
+          </div>}
         </div>
         {!speechSupported() && <p className="mb-4 rounded-xl bg-amber-500/10 p-3 text-sm">La synthèse vocale n’est pas disponible sur ce navigateur : les mots ne pourront pas être lus à voix haute.</p>}
         {lesson ? (

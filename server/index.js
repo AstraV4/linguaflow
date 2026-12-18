@@ -11,6 +11,7 @@ import pg from 'pg'
 import { cleanDays, mergeDays, cleanLessons, mergeLessons, cleanIds, mergeIds } from '../src/lib/days.js'
 import { cleanReview, mergeReview } from '../src/lib/review.js'
 import { cleanProfile, mergeProfile } from '../src/lib/profile.js'
+import { cleanLang, cleanLangLevels, mergeLangLevels } from '../src/lib/lang.js'
 import { initReminders, reminderApi } from './reminders.js'
 
 const scrypt = promisify(scryptCb)
@@ -120,6 +121,8 @@ function cleanProgress(p) {
     dialoguesDone: cleanIds(p.dialoguesDone, 'dialogue'),
     badgesSeen: cleanIds(p.badgesSeen, 'badge'),
     profile: cleanProfile(p.profile),
+    lang: cleanLang(p.lang),
+    langLevels: cleanLangLevels(p.langLevels),
     theme: p.theme === 'light' ? 'light' : 'dark',
   }
 }
@@ -141,6 +144,8 @@ function mergeProgress(stored, incoming) {
     dialoguesDone: mergeIds(stored.dialoguesDone, incoming.dialoguesDone, 'dialogue'),
     badgesSeen: mergeIds(stored.badgesSeen, incoming.badgesSeen, 'badge'),
     profile: mergeProfile(stored.profile, incoming.profile),
+    lang: cleanLang(incoming.lang),
+    langLevels: mergeLangLevels(stored.langLevels, incoming.langLevels),
     theme: incoming.theme,
   }
 }

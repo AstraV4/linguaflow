@@ -9,6 +9,10 @@ const { DIALOGUES } = await import(R + 'data/dialogues.js')
 const { PRON_LESSONS } = await import(R + 'data/pronunciation.js')
 const { cleanIds, mergeIds } = await import(R + 'lib/days.js')
 const { cleanReview, keys } = await import(R + 'lib/review.js')
+const { content, ALL_LANGS } = await import(R + 'data/index.js')
+const { cleanLessons } = await import(R + 'lib/days.js')
+const { LANGS, cleanLang, cleanLangLevels, mergeLangLevels } = await import(R + 'lib/lang.js')
+const { audioKey, voiceFor } = await import(R + 'lib/audioKey.js')
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('✓', name) }
 
 t('niveaux de joueur', () => {
@@ -62,7 +66,7 @@ t('données de prononciation', () => {
 })
 t('scénarios du coach', () => {
   for (const d of DIALOGUES) { const s = SCENARIOS.find((x) => x.id === `dlg-${d.id}`); assert.ok(s && s.hidden && s.opener === d.roleplay.opener) }
-  assert.equal(SCENARIOS.filter((s) => !s.hidden).length, 5)
+  assert.equal(SCENARIOS.filter((s) => !s.hidden && s.lang === 'en').length, 5)
   const p = buildPrompt({ level: 'B1', scenario: SCENARIOS.find((s) => s.id === 'dlg-doctor'), history: [{ role: 'ai', text: 'Hi' }, { role: 'me', text: 'I have a cold' }] })
   assert.ok(p.includes('GP') && p.includes('LEARNER: I have a cold'))
 })
@@ -70,5 +74,74 @@ t('listes synchronisées', () => {
   assert.deepEqual(cleanIds(['b', 'a', 'a', 'BAD ID', 3, 'x'.repeat(50)], 'pron'), [])
   assert.deepEqual(cleanIds(['th-sourd', 'h-aspire', 'th-sourd', 'Bad'], 'pron'), ['h-aspire', 'th-sourd'])
   assert.deepEqual(mergeIds(['a1'], ['b2', 'a1'], 'badge'), ['a1', 'b2'])
+})
+t('espagnol : intégrité du contenu', () => {
+  const C = content('es')
+  assert.deepEqual(C.LEVEL_IDS, ['A1', 'A2', 'B1'])
+  assert.equal(C.COURSE_COUNT, 24)
+  const lessonIds = Object.values(C.COURSE).flat().map((l) => l.id)
+  assert.equal(new Set(lessonIds).size, lessonIds.length)
+  assert.deepEqual(cleanLessons(lessonIds).length, lessonIds.length, 'identifiants de leçons acceptés par la synchronisation')
+  const enIds = new Set(Object.values(content('en').COURSE).flat().map((l) => l.id))
+  assert.ok(lessonIds.every((id) => !enIds.has(id) && /^[AB][12]-es-/.test(id)))
+  for (const L of C.LEVEL_IDS) {
+    assert.ok(C.FLASHCARDS[L].length >= 10 && C.QUIZ[L].length >= 10 && C.PLACEMENT[L].length >= 4, L)
+    for (const q of C.QUIZ[L]) { assert.ok(q.answer >= 0 && q.answer < q.options.length && q.q.includes('___'), q.q); assert.equal(new Set(q.options).size, q.options.length, q.q) }
+    for (const c of C.FLASHCARDS[L]) {
+      assert.ok(c.en && c.fr && c.ex && /^\/.+\/$/.test(c.ipa), c.en)
+      assert.ok(cleanReview({ [keys.card(L, c.en, 'es')]: [0, '2026-01-01', 1] })[keys.card(L, c.en, 'es')], `clé ${c.en}`)
+      assert.notEqual(keys.card(L, c.en, 'es'), keys.card(L, c.en, 'en'))
+      assert.ok(!c.ipa.includes('ʎ'), `yéisme : ${c.en}`)
+    }
+    for (const q of C.QUIZ[L]) assert.ok(cleanReview({ [keys.quiz(L, q.q, 'es')]: [0, '2026-01-01', 1] })[keys.quiz(L, q.q, 'es')])
+  }
+  for (const l of Object.values(C.COURSE).flat()) for (const q of l.quiz) assert.ok(q.a >= 0 && q.a < q.o.length && new Set(q.o).size === q.o.length, l.id)
+  assert.equal(C.DIALOGUES.length, 6)
+  const allDlg = ALL_LANGS.flatMap((lg) => content(lg).DIALOGUES.map((d) => d.id))
+  assert.equal(new Set(allDlg).size, allDlg.length, 'identifiants de dialogues uniques entre langues')
+  for (const d of C.DIALOGUES) {
+    assert.ok(/^[a-z0-9-]{2,40}$/.test(d.id) && d.lines.length >= 8 && d.questions.length === 3)
+    for (const q of d.questions) assert.ok(q.a >= 0 && q.a < q.o.length)
+    for (const [w] of d.lines) assert.ok(['f', 'f2', 'm', 'm2'].includes(d.voices?.[w] || 'f'), d.id)
+  }
+  const allPron = ALL_LANGS.flatMap((lg) => content(lg).PRON_LESSONS.map((x) => x.id))
+  assert.equal(new Set(allPron).size, allPron.length)
+  for (const l of C.PRON_LESSONS) {
+    assert.ok(l.words.length >= 6 && l.words.every(([w, ipa, fr]) => w && /^\/.+\/$/.test(ipa) && fr), l.id)
+    for (const q of l.quiz) assert.ok(q.a >= 0 && q.a < q.o.length)
+    for (const p of l.pairs) assert.ok(p.length === 2 && p[0] !== p[1])
+  }
+})
+t('espagnol : langue, voix et comparaison vocale', () => {
+  assert.equal(cleanLang('es'), 'es'); assert.equal(cleanLang('de'), 'en'); assert.equal(cleanLang(undefined), 'en')
+  assert.deepEqual(cleanLangLevels({ es: { level: 'C2', detected: 'B1' } }), { es: { level: 'A1', detected: 'B1' } })
+  assert.deepEqual(mergeLangLevels({ es: { level: 'A2', detected: 'A2' } }, { es: { level: 'B1', detected: null } }), { es: { level: 'B1', detected: 'A2' } })
+  assert.deepEqual(LANGS.es.accents, ['ES'])
+  assert.equal(voiceFor('ES', 'm'), 'em_alex'); assert.equal(voiceFor('ES'), 'ef_dora')
+  assert.notEqual(audioKey('No', 'ES'), audioKey('No', 'US'))
+  assert.equal(matchScore('¿Cómo estás?', ['como estas'], 'es').score, 1)
+  assert.equal(matchScore('Tengo veinte años.', ['tengo 20 años'], 'es').score, 1)
+  assert.equal(matchScore('perro', ['pero'], 'es').score, 0)
+  assert.equal(matchScore('El niño está en España.', ['el nino esta en espana'], 'es').score, 1)
+})
+t('espagnol : coach', () => {
+  const es = SCENARIOS.filter((s) => s.lang === 'es')
+  assert.equal(es.filter((s) => !s.hidden).length, 4)
+  for (const d of content('es').DIALOGUES) assert.ok(es.some((s) => s.id === `dlg-${d.id}` && s.hidden && s.opener === d.roleplay.opener), d.id)
+  assert.equal(new Set(SCENARIOS.map((s) => s.id)).size, SCENARIOS.length)
+  const p = buildPrompt({ level: 'A2', scenario: es[0], history: [{ role: 'ai', text: '¡Hola!' }, { role: 'me', text: 'Quiero un café' }] })
+  assert.ok(p.includes('Spanish of Spain') && p.includes('vosotros') && p.includes('LEARNER: Quiero un café') && !p.includes('English conversation partner'))
+  const en = buildPrompt({ level: 'B1', scenario: SCENARIOS.find((s) => s.id === 'cafe'), history: [{ role: 'me', text: 'Hi' }] })
+  assert.ok(en.includes('English conversation partner'))
+})
+t('badges multilingues', () => {
+  const C = content('es')
+  const A1 = C.COURSE.A1.map((l) => l.id)
+  const b = badgeList({ lessonsDone: A1 })
+  assert.ok(b.find((x) => x.id === 'niveau-complet').earned, 'un niveau d’espagnol bouclé compte')
+  assert.ok(!b.find((x) => x.id === 'lecons-toutes').earned)
+  assert.equal(b.find((x) => x.id === 'lecons-toutes').v, Math.floor(100 * A1.length / C.COURSE_COUNT))
+  assert.ok(badgeList({ dialoguesDone: C.DIALOGUES.map((d) => d.id) }).find((x) => x.id === 'dialogue-tous').earned)
+  assert.ok(badgeList({ pronDone: C.PRON_LESSONS.map((d) => d.id) }).find((x) => x.id === 'pron-toutes').earned)
 })
 console.log(`\n${n} tests réussis`)

@@ -39,6 +39,10 @@ jobs:
       - name: Accueil des nouveaux visiteurs
         run: npm run test:onboarding
       - name: Couverture audio (voix enregistrées)
-        run: npm run test:audio
+        run: |
+          npm run test:audio
+          node scripts/test-audio.cjs http://localhost:8099/ es
       - name: Contrôler l'affichage
-        run: npm run check:ui
+        run: |
+          npm run check:ui
+          node scripts/check-ui.cjs http://localhost:8099/ es

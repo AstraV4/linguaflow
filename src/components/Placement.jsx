@@ -1,25 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Compass, ArrowRight, Check, Sparkles, RotateCcw, Unlock, FlaskConical, Gauge } from 'lucide-react'
-import { PLACEMENT, LEVELS, LEVEL_IDS } from '../data/content.js'
+import { content } from '../data/index.js'
 import { Button, LiquidBar, spring } from './ui.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
 import { celebrate } from '../lib/fx.js'
 import Mascot from './Mascot.jsx'
 
 const TOTAL = 5
-const START = 2 // B1
 
 // Test adaptatif (méthode en escalier) : bonne réponse → niveau supérieur, erreur → niveau inférieur.
 // Estimation finale : niveau de la dernière question si elle est réussie, sinon le niveau juste en dessous.
-function pickQuestion(levelIdx, used) {
+function pickQuestion(C, levelIdx, used) {
+  const { PLACEMENT, LEVEL_IDS } = C
   const id = LEVEL_IDS[levelIdx]
-  const pool = PLACEMENT[id].map((q, i) => ({ ...q, key: `${id}-${i}`, level: id, levelIdx })).filter((q) => !used.includes(q.key))
+  const all = PLACEMENT[id].map((q, i) => ({ ...q, key: `${id}-${i}`, level: id, levelIdx }))
+  const fresh = all.filter((q) => !used.includes(q.key))
+  const pool = fresh.length ? fresh : all // sécurité : jamais de question manquante
   return pool[Math.floor(Math.random() * pool.length)]
 }
 
 export default function Placement() {
-  const { placementOpen, closePlacement, setDetected, setLevel, addXp } = useApp()
+  const { placementOpen, closePlacement, setDetected, setLevel, addXp, lang } = useApp()
+  const C = content(lang)
+  const { LEVELS, LEVEL_IDS } = C
+  const START = C.placementStart // départ : B1 en anglais, A2 en espagnol
   const [step, setStep] = useState('intro') // intro | quiz | analyzing | result
   const [history, setHistory] = useState([])
   const [q, setQ] = useState(null)
@@ -49,7 +54,7 @@ export default function Placement() {
     return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey) }
   }, [placementOpen, step])
 
-  const start = () => { setHistory([]); setQ(pickQuestion(START, [])); setStep('quiz') }
+  const start = () => { setHistory([]); setQ(pickQuestion(C, START, [])); setStep('quiz') }
 
   const answer = (k) => {
     if (picked != null) return
@@ -64,8 +69,8 @@ export default function Placement() {
         setResult(LEVEL_IDS[idx]); setStep('analyzing')
         setTimeout(() => { setStep('result'); celebrate() }, 1900)
       } else {
-        const nextIdx = ok ? Math.min(5, q.levelIdx + 1) : Math.max(0, q.levelIdx - 1)
-        setQ(pickQuestion(nextIdx, h.map((x) => x.key)))
+        const nextIdx = ok ? Math.min(LEVEL_IDS.length - 1, q.levelIdx + 1) : Math.max(0, q.levelIdx - 1)
+        setQ(pickQuestion(C, nextIdx, h.map((x) => x.key)))
       }
     }, 650)
   }
@@ -104,7 +109,7 @@ export default function Placement() {
                     <h2 id="pt-title" className="text-3xl font-extrabold leading-tight sm:text-4xl">Trouvons votre niveau <span className="grad-text">en 5 questions</span></h2>
                     <p className="mt-3 text-[16px] text-muted">Le test démarre au niveau B1 et s’adapte à chaque réponse : plus difficile si vous réussissez, plus simple si vous vous trompez. Répondez sans dictionnaire, au feeling.</p>
                     <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                      {[[Gauge, '5 questions', 'environ 1 minute'], [Sparkles, 'Adaptatif', 'A1 → C2'], [Unlock, 'Résultat', 'débloque votre parcours']].map(([I, a, b]) => (
+                      {[[Gauge, '5 questions', 'environ 1 minute'], [Sparkles, 'Adaptatif', `${LEVEL_IDS[0]} → ${LEVEL_IDS.at(-1)}`], [Unlock, 'Résultat', 'débloque votre parcours']].map(([I, a, b]) => (
                         <div key={a} className="rounded-2xl border border-line/10 bg-line/[0.03] p-4"><I size={18} className="text-indigo-400" /><p className="mt-2 font-semibold">{a}</p><p className="text-sm text-muted">{b}</p></div>
                       ))}
                     </div>

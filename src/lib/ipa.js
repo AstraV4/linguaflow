@@ -54,15 +54,15 @@ export const IPA_SYMBOLS = [
 const PLAIN = new Set('bdfklmnpstvz'.split(''))
 
 // Symboles présents dans une transcription, dans l'ordre d'apparition, sans doublon.
-export function decodeIpa(ipa) {
+export function decodeIpa(ipa, symbols = IPA_SYMBOLS) {
   const text = String(ipa || '').replace(/[/[\]]/g, '')
   const found = []
   const seen = new Set()
   for (let i = 0; i < text.length;) {
-    const hit = IPA_SYMBOLS.find((x) => text.startsWith(x.s, i))
+    const hit = symbols.find((x) => text.startsWith(x.s, i))
     if (hit) {
       const key = hit.s === 'g' ? 'ɡ' : hit.s
-      if (!seen.has(key)) { seen.add(key); found.push(IPA_SYMBOLS.find((x) => x.s === key)) }
+      if (!seen.has(key)) { seen.add(key); const sym = symbols.find((x) => x.s === key); if (sym) found.push(sym) }
       i += hit.s.length
     } else i += 1
   }

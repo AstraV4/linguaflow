@@ -3,17 +3,41 @@ import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useSc
 import { Sprout, BookOpen, Rocket, Volume2, Flame, Check, ArrowRight, Compass } from 'lucide-react'
 import { Button, Magnetic, Tilt, Counter } from './ui.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
-import { COUNTS } from '../data/content.js'
+import { useContent, useLang } from '../lib/useContent.js'
 import { speak } from '../lib/speech.js'
 import Mascot from './Mascot.jsx'
 import { speakFlo } from '../lib/floVoice.js'
 
-const WORDS = [
-  { en: 'Speak', fr: 'Parlez-le' },
-  { en: 'Think', fr: 'Pensez-le' },
-  { en: 'Dream', fr: 'Rêvez-le' },
-  { en: 'Live', fr: 'Vivez-le' },
-]
+// Textes de l'accueil, selon la langue étudiée.
+const COPY = {
+  en: {
+    title: "Don't just learn English.", suffix: 'it.',
+    words: [{ en: 'Speak', fr: 'Parlez-le' }, { en: 'Think', fr: 'Pensez-le' }, { en: 'Dream', fr: 'Rêvez-le' }, { en: 'Live', fr: 'Vivez-le' }],
+    lines: [
+      ['Hi, I’m Flo! Let’s learn English together.', 'Salut, moi c’est Flo ! Apprenons l’anglais ensemble.'],
+      ['Five minutes a day is all it takes.', 'Cinq minutes par jour suffisent.'],
+      ['Practice makes perfect!', 'C’est en forgeant qu’on devient forgeron !'],
+    ],
+    idiom: { chip: 'Idiom · B2', en: 'Break the ice', fr: 'Briser la glace' },
+    pron: { word: 'think', ipa: '/θɪŋk/', tip: '« th » : langue entre les dents, pas de « s ».' },
+    gap: { chip: 'Phrase à trous · B1', pre: 'I', ans: 'have lived', post: 'here since 2019.', rule: 'Present perfect + since' },
+    picks: [['Je pars de zéro', 'A1'], ['J’ai les bases', 'B1'], ['Je veux devenir bilingue', 'C1']],
+  },
+  es: {
+    title: 'No solo aprendas español.', suffix: '',
+    words: [{ en: '¡Háblalo!', fr: 'Parle-le' }, { en: '¡Piénsalo!', fr: 'Pense-le' }, { en: '¡Suéñalo!', fr: 'Rêve-le' }, { en: '¡Vívelo!', fr: 'Vis-le' }],
+    lines: [
+      ['¡Hola! Soy Flo. ¡Aprendamos español juntos!', 'Salut, moi c’est Flo ! Apprenons l’espagnol ensemble.'],
+      ['Cinco minutos al día son suficientes.', 'Cinq minutes par jour suffisent.'],
+      ['¡La práctica hace al maestro!', 'C’est en forgeant qu’on devient forgeron !'],
+    ],
+    idiom: { chip: 'Expresión · B1', en: 'Ser pan comido', fr: 'Être du gâteau' },
+    pron: { word: 'perro', ipa: '/ˈpero/', tip: '« rr » : r roulé, plusieurs battements de langue.' },
+    gap: { chip: 'Phrase à trous · B1', pre: 'Espero que', ans: 'tengas', post: 'un buen día.', rule: 'Esperar que + subjonctif' },
+    picks: [['Je pars de zéro', 'A1'], ['J’ai quelques bases', 'A2'], ['Je veux être à l’aise', 'B1']],
+  },
+}
+const useCopy = () => COPY[useLang().id] || COPY.en
 
 const PICKS = [
   { label: 'Je pars de zéro', level: 'A1', icon: Sprout, hint: 'Parcours A1', c: 'text-emerald-500' },
@@ -40,6 +64,7 @@ export function Orbs() {
 }
 
 function KineticWord() {
+  const WORDS = useCopy().words
   const [i, setI] = useState(0)
   useEffect(() => { const t = setInterval(() => setI((n) => (n + 1) % WORDS.length), 2400); return () => clearInterval(t) }, [])
   const w = WORDS[i]
@@ -82,7 +107,6 @@ function HeroVisual() {
   const mx = useMotionValue(0), my = useMotionValue(0)
   const smx = useSpring(mx, { stiffness: 60, damping: 18 }), smy = useSpring(my, { stiffness: 60, damping: 18 })
   const [mood, setMood] = useState('wave')
-  const [bubble, setBubble] = useState('Hi, I’m Flo!')
   useEffect(() => {
     const f = (e) => { mx.set(e.clientX / innerWidth - .5); my.set(e.clientY / innerHeight - .5) }
     window.addEventListener('pointermove', f)
@@ -90,16 +114,15 @@ function HeroVisual() {
     return () => { window.removeEventListener('pointermove', f); clearTimeout(t) }
   }, [mx, my])
 
-  const LINES = [
-    ['Hi, I’m Flo! Let’s learn English together.', 'Salut, moi c’est Flo ! Apprenons l’anglais ensemble.'],
-    ['Five minutes a day is all it takes.', 'Cinq minutes par jour suffisent.'],
-    ['Practice makes perfect!', 'C’est en forgeant qu’on devient forgeron !'],
-  ]
+  const T = useCopy()
+  const L = useLang()
+  const LINES = T.lines
+  const [bubble, setBubble] = useState(null)
   const [k, setK] = useState(0)
   const talk = () => {
     const [en, fr] = LINES[k % LINES.length]
     setK((n) => n + 1); setMood('cheer'); setBubble(en)
-    speakFlo(en, { onEnd: () => setMood('happy') })
+    speakFlo(en, { lang: L.id, onEnd: () => setMood('happy') })
     setTimeout(() => setMood((m) => (m === 'cheer' ? 'happy' : m)), 2600)
     setFr(fr)
   }
@@ -125,42 +148,42 @@ function HeroVisual() {
         className="pointer-events-auto flex flex-col items-center">
         <motion.div key={bubble} initial={{ opacity: 0, y: 8, scale: .9 }} animate={{ opacity: 1, y: 0, scale: 1 }}
           className="relative mb-1 max-w-[220px] rounded-2xl border border-line/15 bg-bg/90 px-3.5 py-2 text-center shadow-lg backdrop-blur-md sm:max-w-[260px]">
-          <p className="text-[13px] font-semibold leading-snug sm:text-sm">{bubble}</p>
+          <p className="text-[13px] font-semibold leading-snug sm:text-sm">{bubble ?? (L.id === 'es' ? '¡Hola, soy Flo!' : 'Hi, I’m Flo!')}</p>
           <p className="text-[11px] text-muted sm:text-xs">{fr}</p>
           <span aria-hidden className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-line/15 bg-bg" />
         </motion.div>
-        <button onClick={talk} aria-label="Faire parler Flo, la mascotte (audio en anglais)" className="rounded-full focus-visible:outline-offset-4">
+        <button onClick={talk} aria-label={`Faire parler Flo, la mascotte (audio en ${L.label.toLowerCase()})`} className="rounded-full focus-visible:outline-offset-4">
           <Mascot mood={mood} className="h-[210px] w-[190px] drop-shadow-[0_20px_40px_rgba(99,102,241,.35)] sm:h-[290px] sm:w-[260px]" />
         </button>
-        <span className="chip -mt-1 border border-line/10 bg-bg/70 font-semibold backdrop-blur"><span className="grad-text">A1 → C2</span> · 6 niveaux du CECR</span>
+        <span className="chip -mt-1 border border-line/10 bg-bg/70 font-semibold backdrop-blur"><span className="grad-text">{L.id === 'es' ? 'A1 → B1' : 'A1 → C2'}</span> · {L.id === 'es' ? 3 : 6} niveaux du CECR</span>
       </motion.div>
       </div>
 
       <FloatCard mx={smx} my={smy} depth={-40} delay={.5} className="left-0 top-0 w-[158px] sm:left-[-6%] sm:top-4 sm:w-[210px]">
         <div className="p-3 sm:p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="chip bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">Idiom · B2</span>
-            <button onClick={() => speak('Break the ice')} aria-label="Écouter « break the ice »" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-line/5 transition-colors hover:bg-indigo-500 hover:text-white"><Volume2 size={16} /></button>
+            <span className="chip bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">{T.idiom.chip}</span>
+            <button onClick={() => speak(T.idiom.en)} aria-label={`Écouter « ${T.idiom.en} »`} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-line/5 transition-colors hover:bg-indigo-500 hover:text-white"><Volume2 size={16} /></button>
           </div>
-          <p className="mt-2 font-display text-lg font-bold sm:text-xl">Break the ice</p>
-          <p className="text-xs text-muted sm:text-sm">Briser la glace</p>
+          <p className="mt-2 font-display text-lg font-bold sm:text-xl">{T.idiom.en}</p>
+          <p className="text-xs text-muted sm:text-sm">{T.idiom.fr}</p>
         </div>
       </FloatCard>
 
       <FloatCard mx={smx} my={smy} depth={50} delay={.7} float={14} className="bottom-0 right-0 w-[150px] sm:bottom-auto sm:right-[-6%] sm:top-24 sm:w-[190px]">
         <div className="p-3 sm:p-4">
           <p className="text-[11px] font-medium text-muted">Prononciation (API)</p>
-          <p className="mt-0.5 font-display text-2xl font-bold sm:text-3xl">think</p>
-          <p className="font-mono text-cyan-600 dark:text-cyan-400">/θɪŋk/</p>
-          <p className="mt-1.5 text-[11px] leading-snug text-muted sm:text-xs">« th » : langue entre les dents, pas de « s ».</p>
+          <p className="mt-0.5 font-display text-2xl font-bold sm:text-3xl">{T.pron.word}</p>
+          <p className="font-mono text-cyan-600 dark:text-cyan-400">{T.pron.ipa}</p>
+          <p className="mt-1.5 text-[11px] leading-snug text-muted sm:text-xs">{T.pron.tip}</p>
         </div>
       </FloatCard>
 
       <FloatCard mx={smx} my={smy} depth={30} delay={.9} className="bottom-6 left-[-4%] hidden w-[240px] sm:block">
         <div className="p-4">
-          <p className="text-xs font-medium text-muted">Phrase à trous · B1</p>
-          <p className="mt-2 text-[15px]">I <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-600 dark:text-emerald-400">have lived</span> here since 2019.</p>
-          <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400"><Check size={14} /> Present perfect + since</div>
+          <p className="text-xs font-medium text-muted">{T.gap.chip}</p>
+          <p className="mt-2 text-[15px]">{T.gap.pre} <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-600 dark:text-emerald-400">{T.gap.ans}</span> {T.gap.post}</p>
+          <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400"><Check size={14} /> {T.gap.rule}</div>
         </div>
       </FloatCard>
 
@@ -182,6 +205,9 @@ export default function Hero() {
   const yText = useTransform(scrollY, [0, 600], [0, 120])
   const fade = useTransform(scrollY, [0, 500], [1, 0])
 
+  const T = useCopy()
+  const L = useLang()
+  const { LEVEL_IDS, COUNTS } = useContent()
   const pick = (lvl) => { setLevel(lvl); setTimeout(() => scrollToId('parcours'), 60) }
 
   return (
@@ -191,17 +217,17 @@ export default function Hero() {
         <motion.div style={{ y: yText, opacity: fade }}>
           <motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .2 }} className="eyebrow">
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" /></span>
-            Conçu pour les francophones · CECR A1 → C2
+            Conçu pour les francophones · {L.flag} {L.label} · CECR {LEVEL_IDS[0]} → {LEVEL_IDS.at(-1)}
           </motion.span>
 
           <h1 className="mt-6 text-[44px] font-extrabold leading-[1.02] sm:text-6xl xl:text-[76px]">
-            {"Don't just learn English.".split(' ').map((w, i) => (
+            {T.title.split(' ').map((w, i) => (
               <motion.span key={i} className="mr-[0.25em] inline-block" initial={{ opacity: 0, y: 40, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 transition={{ duration: .9, delay: .25 + i * .08, ease: [.16, 1, .3, 1] }}>{w}</motion.span>
             ))}
             <br />
             <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .7 }} className="inline-flex items-start gap-[0.25em]">
-              <KineticWord /><span>it.</span>
+              <KineticWord />{T.suffix && <span>{T.suffix}</span>}
             </motion.span>
           </h1>
 
@@ -218,7 +244,7 @@ export default function Hero() {
           <motion.div initial="h" animate="s" variants={{ h: {}, s: { transition: { staggerChildren: .08, delayChildren: 1.2 } } }} className="mt-8">
             <p className="mb-3 text-sm font-medium text-muted">Ou choisissez votre point de départ :</p>
             <div className="flex flex-wrap gap-2">
-              {PICKS.map((p) => (
+              {PICKS.map((p, k) => ({ ...p, label: T.picks[k][0], level: T.picks[k][1], hint: `Parcours ${T.picks[k][1]}` })).map((p) => (
                 <motion.button key={p.level} variants={{ h: { opacity: 0, y: 12 }, s: { opacity: 1, y: 0 } }} whileHover={{ y: -3 }} whileTap={{ scale: .96 }}
                   onClick={() => pick(p.level)} className="glass group flex min-h-[44px] items-center gap-2.5 rounded-2xl px-4 py-2.5 text-left">
                   <p.icon size={18} className={p.c} />
@@ -235,7 +261,7 @@ export default function Hero() {
 
       <div className="wrap relative mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { n: 6, s: '', l: 'niveaux CECR, de A1 à C2' },
+          { n: LEVEL_IDS.length, s: '', l: `niveaux CECR, de ${LEVEL_IDS[0]} à ${LEVEL_IDS.at(-1)}` },
           { n: COUNTS.flashcards, s: '', l: 'flashcards avec audio et exemples' },
           { n: COUNTS.quiz, s: '', l: 'questions de grammaire commentées' },
           { n: 5, s: ' min', l: 'par jour suffisent pour démarrer' },

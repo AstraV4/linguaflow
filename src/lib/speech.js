@@ -13,13 +13,19 @@ if (typeof window !== 'undefined' && window.speechSynthesis) {
 }
 export const speechSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window
 
+// Langue étudiée en cours (réglée par le store) : l'espagnol impose les voix espagnoles.
+let speechLang = 'en'
+export const setSpeechLang = (l) => { speechLang = l === 'es' ? 'es' : 'en' }
+export const getSpeechLang = () => speechLang
+const BCP = { UK: 'en-GB', US: 'en-US', ES: 'es-ES' }
+
 export function pickVoice(accent) {
-  const lang = accent === 'UK' ? 'en-GB' : 'en-US'
+  const lang = BCP[accent] || 'en-US'
   const voices = voicesCache.length ? voicesCache : loadVoices()
   const norm = (v) => v.lang.replace('_', '-')
   const exact = voices.filter((v) => norm(v) === lang)
-  const prefer = exact.find((v) => /Google|Natural|Premium|Enhanced|Samantha|Daniel|Serena/i.test(v.name))
-  return prefer || exact[0] || voices.find((v) => norm(v).startsWith('en')) || null
+  const prefer = exact.find((v) => /Google|Natural|Premium|Enhanced|Samantha|Daniel|Serena|Mónica|Monica|Jorge/i.test(v.name))
+  return prefer || exact[0] || voices.find((v) => norm(v).startsWith(lang.slice(0, 2))) || null
 }
 
 // Prévient les autres lecteurs (voix de Flo) qu'une lecture commence.
@@ -40,7 +46,7 @@ function browserSpeak(text, { accent = 'US', rate = 1, pitch = 1, onStart, onEnd
   const s = window.speechSynthesis
   s.cancel()
   const u = new SpeechSynthesisUtterance(text)
-  u.lang = accent === 'UK' ? 'en-GB' : 'en-US'
+  u.lang = BCP[accent] || 'en-US'
   const v = pickVoice(accent)
   if (v) u.voice = v
   u.rate = rate
@@ -57,8 +63,10 @@ function browserSpeak(text, { accent = 'US', rate = 1, pitch = 1, onStart, onEnd
  * Lit un texte en anglais. voice : 'f' (voix principale), 'f2', 'm', 'm2' (personnages des dialogues).
  * Utilise l'enregistrement naturel s'il existe, sinon la synthèse vocale du navigateur.
  */
-export function speak(text, { accent = 'US', rate = 1, pitch = 1, voice = 'f', recorded: useRecording = true, onStart, onEnd, onBoundary } = {}) {
+export function speak(text, { accent: wanted = 'US', lang = speechLang, rate = 1, pitch = 1, voice = 'f', recorded: useRecording = true, onStart, onEnd, onBoundary } = {}) {
   if (typeof window === 'undefined') return false
+  // En espagnol, toujours la voix espagnole ; en anglais, l'accent demandé (US par défaut).
+  const accent = lang === 'es' ? 'ES' : wanted === 'ES' ? 'US' : wanted
   listeners.forEach((f) => f())
   stopAudio()
   if (speechSupported()) window.speechSynthesis.cancel()

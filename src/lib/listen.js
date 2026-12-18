@@ -24,7 +24,7 @@ export function recognize({ accent = 'US', timeout = 7000 } = {}) {
   return new Promise((resolve, reject) => {
     const rec = new Rec()
     current = rec
-    rec.lang = accent === 'UK' ? 'en-GB' : 'en-US'
+    rec.lang = { UK: 'en-GB', US: 'en-US', ES: 'es-ES' }[accent] || 'en-US'
     rec.interimResults = false
     rec.continuous = false
     rec.maxAlternatives = 5
@@ -44,20 +44,32 @@ export function recognize({ accent = 'US', timeout = 7000 } = {}) {
 export const stopRecognizing = () => { try { current?.stop() } catch {} }
 
 // Comparaison souple : minuscules, sans ponctuation, chiffres et contractions courantes tolérés.
-const NUM = { 0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten' }
-export function words(s) {
+// Nombres de 0 à 100 en toutes lettres (la reconnaissance vocale écrit souvent « 20 » pour « veinte »).
+const EN_U = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']
+const EN_T = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
+// Sans accents écrits : la comparaison les retire de toute façon.
+const ES_U = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciseis', 'diecisiete', 'dieciocho', 'diecinueve',
+  'veinte', 'veintiuno', 'veintidos', 'veintitres', 'veinticuatro', 'veinticinco', 'veintiseis', 'veintisiete', 'veintiocho', 'veintinueve']
+const ES_T = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa']
+const NUM = {
+  en: (n) => (n < 20 ? EN_U[n] : n === 100 ? 'one hundred' : EN_T[Math.floor(n / 10)] + (n % 10 ? ` ${EN_U[n % 10]}` : '')),
+  es: (n) => (n < 30 ? ES_U[n] : n === 100 ? 'cien' : ES_T[Math.floor(n / 10)] + (n % 10 ? ` y ${ES_U[n % 10]}` : '')),
+}
+export function words(s, lang = 'en') {
   return String(s).toLowerCase()
-    .replace(/[’`]/g, "'").replace(/\b(\d+)\b/g, (m) => NUM[m] || m)
+    // Accents écrits, ¿ ¡ et tildes ignorés : on compare les mots, pas l'orthographe.
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’`]/g, "'").replace(/\b(\d{1,3})\b/g, (m) => (+m <= 100 && NUM[lang] ? NUM[lang](+m) : m))
     .replace(/\b(don't|dont)\b/g, 'do not').replace(/\bit's\b/g, 'it is').replace(/\bi'm\b/g, 'i am')
     .replace(/[^a-z' ]+/g, ' ').replace(/'/g, '').split(/\s+/).filter(Boolean)
 }
 /** Proportion des mots attendus retrouvés, dans l'ordre (0 à 1), sur la meilleure transcription. */
-export function matchScore(target, alternatives) {
-  const want = words(target)
+export function matchScore(target, alternatives, lang = 'en') {
+  const want = words(target, lang)
   if (!want.length) return { score: 0, heard: '' }
   let best = { score: 0, heard: alternatives[0] || '', missing: want }
   for (const alt of alternatives) {
-    const got = words(alt)
+    const got = words(alt, lang)
     let j = 0
     const found = new Array(want.length).fill(false)
     for (let i = 0; i < want.length; i++) {

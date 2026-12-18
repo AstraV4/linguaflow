@@ -67,7 +67,7 @@ export function BadgeGrid() {
             <span className="text-3xl" aria-hidden>{b.icon}</span>
             <div className="min-w-0">
               <p className="font-display font-extrabold">{b.name} {b.earned && <span className="text-sm text-emerald-600 dark:text-emerald-400">· obtenu</span>}</p>
-              <p className="text-sm text-muted">{b.desc}{!b.earned && ` · ${b.v} / ${b.goal}`}</p>
+              <p className="text-sm text-muted">{b.desc}{!b.earned && (b.unitPct ? ` · ${b.v} %` : ` · ${b.v} / ${b.goal}`)}</p>
             </div>
           </div>
         ) : <p className="text-sm text-muted">Touche un badge pour voir comment l’obtenir.</p>}

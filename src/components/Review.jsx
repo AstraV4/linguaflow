@@ -6,10 +6,7 @@ import Mascot from './Mascot.jsx'
 import { useApp } from '../lib/store.jsx'
 import { speak } from '../lib/speech.js'
 import { celebrate } from '../lib/fx.js'
-import { FLASHCARDS, QUIZ } from '../data/content.js'
-import { COURSE } from '../data/course.js'
-import { PRON_LESSONS } from '../data/pronunciation.js'
-import { DIALOGUES } from '../data/dialogues.js'
+import { content, ALL_LANGS, ALL_PRON_LESSONS, ALL_DIALOGUES } from '../data/index.js'
 import { pronQuestions, prepareQuestion } from './Pronunciation.jsx'
 import { slug, reviewStats, dueKeys, pendingKeys, MASTERED, INTERVALS } from '../lib/review.js'
 import { dayKey } from '../lib/days.js'
@@ -20,34 +17,43 @@ const shuffle = (a) => a.map((v, i) => [Math.random(), v, i]).sort((x, y) => x[0
 const fmtDay = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
 
 // Retrouve l'exercice d'origine à partir de sa clé de révision.
+// Langue et niveau d'une clé « F:A1:… » (anglais) ou « F:esA1:… » (autres langues).
+const splitLevel = (a) => (/^[a-z]{2}[ABC][12]$/.test(a) ? [a.slice(0, 2), a.slice(2)] : ['en', a])
+const FLAG = { en: '🇬🇧', es: '🇪🇸' }
+// Retrouve l'exercice d'origine à partir de sa clé de révision (toutes langues confondues).
 function resolve(key) {
   const [kind, a, ...rest] = key.split(':')
   const b = rest.join(':')
   if (kind === 'L') {
     const lvl = a.slice(0, 2)
-    const lesson = (COURSE[lvl] || []).find((l) => l.id === a)
-    const q = lesson?.quiz[+b]
-    return q && { kind: 'mcq', source: `Leçon ${lvl} · ${lesson.title}`, q: q.q, o: q.o, a: q.a, why: q.why }
+    for (const lang of ALL_LANGS) {
+      const lesson = (content(lang).COURSE[lvl] || []).find((l) => l.id === a)
+      const q = lesson?.quiz[+b]
+      if (q) return { kind: 'mcq', lang, source: `${FLAG[lang]} Leçon ${lvl} · ${lesson.title}`, q: q.q, o: q.o, a: q.a, why: q.why }
+    }
+    return null
   }
   if (kind === 'Q') {
-    const q = (QUIZ[a] || []).find((x) => slug(x.q) === b)
-    return q && { kind: 'mcq', source: `Quiz express ${a}`, q: q.q, o: q.options, a: q.answer, why: q.why, full: q.q.replace('___', q.options[q.answer]) }
+    const [lang, lvl] = splitLevel(a)
+    const q = (content(lang).QUIZ[lvl] || []).find((x) => slug(x.q) === b)
+    return q && { kind: 'mcq', lang, source: `${FLAG[lang]} Quiz express ${lvl}`, q: q.q, o: q.options, a: q.answer, why: q.why, full: q.q.replace('___', q.options[q.answer]) }
   }
   if (kind === 'P') {
-    const lesson = PRON_LESSONS.find((l) => l.id === a)
+    const lesson = ALL_PRON_LESSONS.find((l) => l.id === a)
     const item = lesson && pronQuestions(lesson)[+b]
     if (!item) return null
     const q = prepareQuestion(item)
-    return { kind: 'mcq', source: `Prononciation · ${lesson.title}`, ...q }
+    return { kind: 'mcq', lang: lesson.lang, source: `${FLAG[lesson.lang]} Prononciation · ${lesson.title}`, ...q }
   }
   if (kind === 'D') {
-    const d = DIALOGUES.find((x) => x.id === a)
+    const d = ALL_DIALOGUES.find((x) => x.id === a)
     const q = d?.questions[+b]
-    return q && { kind: 'mcq', source: `Dialogue ${d.level} · ${d.title}`, q: q.q, o: q.o, a: q.a, why: q.why }
+    return q && { kind: 'mcq', lang: d.lang, source: `${FLAG[d.lang]} Dialogue ${d.level} · ${d.title}`, q: q.q, o: q.o, a: q.a, why: q.why }
   }
   if (kind === 'F') {
-    const c = (FLASHCARDS[a] || []).find((x) => slug(x.en) === b)
-    return c && { kind: 'card', source: `Flashcard ${a}`, ...c }
+    const [lang, lvl] = splitLevel(a)
+    const c = (content(lang).FLASHCARDS[lvl] || []).find((x) => slug(x.en) === b)
+    return c && { kind: 'card', lang, source: `${FLAG[lang]} Flashcard ${lvl}`, ...c }
   }
   return null
 }
@@ -66,7 +72,7 @@ function Item({ item, accent, onAnswer }) {
         <>
           <div className="mt-2 flex items-center gap-3">
             {item.say && (
-              <button type="button" onClick={() => speak(item.say, { accent, rate: .85 })} aria-label="Écouter"
+              <button type="button" onClick={() => speak(item.say, { accent, lang: item.lang, rate: .85 })} aria-label="Écouter"
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-indigo-500 text-white shadow-md"><Volume2 size={20} /></button>
             )}
             <p className="font-display text-xl font-bold leading-snug sm:text-2xl">{item.q}</p>
@@ -90,7 +96,7 @@ function Item({ item, accent, onAnswer }) {
               <p className="font-display font-bold">{picked === item.a ? 'Bonne réponse !' : `Réponse : ${item.o[item.a]}`}</p>
               <p className="mt-1 text-[15px]">{item.why}</p>
               {item.full && (
-                <button type="button" onClick={() => speak(item.full, { accent })} className="mt-2 inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
+                <button type="button" onClick={() => speak(item.full, { accent, lang: item.lang })} className="mt-2 inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
                   <Volume2 size={15} />{item.full}
                 </button>
               )}
@@ -101,7 +107,7 @@ function Item({ item, accent, onAnswer }) {
         <>
           <div className="mt-3 flex items-center gap-3">
             <p className="font-display text-4xl font-extrabold">{item.en}</p>
-            <button type="button" onClick={() => speak(item.en, { accent })} aria-label={`Écouter « ${item.en} »`}
+            <button type="button" onClick={() => speak(item.en, { accent, lang: item.lang })} aria-label={`Écouter « ${item.en} »`}
               className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-500 text-white"><Volume2 size={17} /></button>
           </div>
           <p className="mt-1 font-mono text-cyan-600 dark:text-cyan-400">{item.ipa}</p>
@@ -111,7 +117,7 @@ function Item({ item, accent, onAnswer }) {
           ) : (
             <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-2xl border border-line/10 bg-line/[0.04] p-4">
               <p className="font-display text-2xl font-extrabold">{item.fr}</p>
-              <button type="button" onClick={() => speak(item.ex, { accent })} className="mt-2 flex items-start gap-2 text-left">
+              <button type="button" onClick={() => speak(item.ex, { accent, lang: item.lang })} className="mt-2 flex items-start gap-2 text-left">
                 <Volume2 size={15} className="mt-1 shrink-0 text-indigo-500" /><span><span className="font-medium">{item.ex}</span><br /><span className="text-sm text-muted">{item.exFr}</span></span>
               </button>
               {self == null && (
