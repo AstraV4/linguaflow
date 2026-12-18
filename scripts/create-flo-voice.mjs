@@ -25,6 +25,8 @@ async function call(path, init = {}) {
   try { data = JSON.parse(text) } catch { /* réponse non JSON */ }
   if (!r.ok) {
     const detail = typeof data?.detail === 'string' ? data.detail : data?.detail?.message || data?.detail?.status || text.slice(0, 300)
+    const perm = /missing the permission (\w+)/.exec(detail)?.[1]
+    if (perm) fail(`La clé ElevenLabs n’a pas la permission « ${perm} ». Dans ElevenLabs › Développeurs › Clés API, modifiez la clé et donnez l’accès « Voix » (lecture et écriture) et « Text to Speech ».`)
     if (r.status === 401) fail(`Clé ElevenLabs refusée (401). Vérifiez le secret ELEVENLABS_API_KEY. Détail : ${detail}`)
     fail(`ElevenLabs ${r.status} sur ${path} : ${detail}`)
   }
