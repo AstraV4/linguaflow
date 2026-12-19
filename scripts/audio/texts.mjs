@@ -40,8 +40,10 @@ const out = new Map()
 const { allUnits } = await import(R('lib/path.js'))
 const PATH = []
 for (const u of allUnits('en')) { u.words.forEach(([w]) => PATH.push([cleanText(w), 'f'])); u.sentences.forEach(([en]) => PATH.push([cleanText(en), 'f'])) }
+const PATH_ES = []
+for (const u of allUnits('es')) { u.words.forEach(([w]) => PATH_ES.push([cleanText(w), 'f'])); u.sentences.forEach(([es]) => PATH_ES.push([cleanText(es), 'f'])) }
 
-const jobs = [...PATH.map((x) => ['US', ...x]), ...['UK', 'US'].flatMap((a) => EN.map((x) => [a, ...x])), ...ES.map((x) => ['ES', ...x])]
+const jobs = [...PATH.map((x) => ['US', ...x]), ...PATH_ES.map((x) => ['ES', ...x]), ...['UK', 'US'].flatMap((a) => EN.map((x) => [a, ...x])), ...ES.map((x) => ['ES', ...x])]
 for (const [accent, text, role] of jobs) {
   const key = audioKey(text, accent, role)
   out.set(key, { key, voice: voiceFor(accent, role), lang: LANG[accent], text })

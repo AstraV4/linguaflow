@@ -2,13 +2,15 @@
 // cœurs, erreurs reprises en fin de séance, bilan final. Design et textes propres à LinguaFlow.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Heart, Volume2, Snail, Mic, Check, Keyboard, LayoutGrid, Loader2, Trophy, Clock, Target, Zap } from 'lucide-react'
+import { X, Heart, Volume2, Snail, Mic, Check, Keyboard, LayoutGrid, Loader2, Trophy, Clock, Target, Zap, Star } from 'lucide-react'
 import Mascot from './Mascot.jsx'
 import { useApp } from '../lib/store.jsx'
+import { LANGS } from '../lib/lang.js'
 import { speak, stopSpeaking } from '../lib/speech.js'
 import { recognize, canRecognize, matchScore } from '../lib/listen.js'
 import { sameAnswer, tokens, norm, readHearts, writeHearts, MAX_HEARTS, HEART_MINUTES } from '../lib/path.js'
 import { celebrate } from '../lib/fx.js'
+import { starsFor } from '../lib/avatar.js'
 
 // Bouton plein écran de la séance : sans effet de zoom au survol, pour rester parfaitement stable sous le doigt.
 function SButton({ children, className = '', tone = 'primary', ...p }) {
@@ -58,7 +60,7 @@ function WordBank({ bank, value, onChange, disabled }) {
 }
 
 /* ---------- Paires ---------- */
-function Match({ ex, onDone, onMiss }) {
+function Match({ ex, onDone, onMiss, accent }) {
   const left = useMemo(() => [...ex.pairs].sort(() => Math.random() - 0.5), [ex])
   const right = useMemo(() => [...ex.pairs].sort(() => Math.random() - 0.5), [ex])
   const [sel, setSel] = useState(null) // ['L', en] ou ['R', fr]
@@ -66,7 +68,7 @@ function Match({ ex, onDone, onMiss }) {
   const [bad, setBad] = useState(null)
   const choose = (side, val) => {
     if (ok.includes(side === 'L' ? val : ex.pairs.find((p) => p[1] === val)[0])) return
-    if (side === 'L') speak(val)
+    if (side === 'L') speak(val, { accent })
     if (!sel || sel[0] === side) { setSel([side, val]); return }
     const en = side === 'L' ? val : sel[1]
     const fr = side === 'R' ? val : sel[1]
@@ -97,9 +99,9 @@ function Match({ ex, onDone, onMiss }) {
 }
 
 /* ---------- Un exercice ---------- */
-function Exercise({ ex, answer, setAnswer, locked, accent, onMatchDone }) {
+function Exercise({ ex, answer, setAnswer, locked, accent, onMatchDone, target }) {
   const sentenceBox = (children) => <div className="flex items-start gap-3">{children}</div>
-  if (ex.type === 'match') return <Match ex={ex} onDone={onMatchDone} />
+  if (ex.type === 'match') return <Match ex={ex} onDone={onMatchDone} accent={accent} />
   if (ex.type === 'choice') {
     return (
       <div>
@@ -131,7 +133,7 @@ function Exercise({ ex, answer, setAnswer, locked, accent, onMatchDone }) {
   if (ex.type === 'build') {
     return (
       <div>
-        <p className="font-display text-2xl font-extrabold">{ex.lang === 'en' ? 'Traduis en anglais' : 'Traduis en français'}</p>
+        <p className="font-display text-2xl font-extrabold">{ex.lang === 'fr' ? 'Traduis en français' : `Traduis en ${LANGS[target].label.toLowerCase()}`}</p>
         <div className="mt-4 flex items-center gap-3">
           <Mascot mood="listen" className="h-20 w-16 shrink-0" title="Flo" />
           <div className="relative flex flex-1 items-center gap-2 rounded-2xl border border-line/15 px-4 py-3 text-[17px] font-semibold">
@@ -143,12 +145,12 @@ function Exercise({ ex, answer, setAnswer, locked, accent, onMatchDone }) {
       </div>
     )
   }
-  if (ex.type === 'listen') return <Listen ex={ex} answer={answer} setAnswer={setAnswer} locked={locked} accent={accent} />
-  if (ex.type === 'speak') return <Speak ex={ex} answer={answer} setAnswer={setAnswer} locked={locked} accent={accent} />
+  if (ex.type === 'listen') return <Listen ex={ex} answer={answer} setAnswer={setAnswer} locked={locked} accent={accent} target={target} />
+  if (ex.type === 'speak') return <Speak ex={ex} answer={answer} setAnswer={setAnswer} locked={locked} accent={accent} target={target} />
   return null
 }
 
-function Listen({ ex, answer, setAnswer, locked, accent }) {
+function Listen({ ex, answer, setAnswer, locked, accent, target }) {
   const [typed, setTyped] = useState(!!ex.typed)
   useEffect(() => { const t = setTimeout(() => speak(ex.say, { accent }), 350); return () => { clearTimeout(t); stopSpeaking() } }, [ex, accent])
   return (
@@ -158,7 +160,7 @@ function Listen({ ex, answer, setAnswer, locked, accent }) {
       <div className="mt-6">
         {typed ? (
           <textarea value={typeof answer === 'string' ? answer : ''} onChange={(e) => setAnswer(e.target.value)} disabled={locked} rows={3} autoCapitalize="sentences" spellCheck={false}
-            aria-label="Écris la phrase en anglais" placeholder="Écris en anglais…" className="w-full resize-none rounded-2xl border-2 border-line/15 bg-line/[0.03] p-4 text-[17px] outline-none focus:border-indigo-400" />
+            aria-label={`Écris la phrase en ${LANGS[target].label.toLowerCase()}`} placeholder={`Écris en ${LANGS[target].label.toLowerCase()}…`} className="w-full resize-none rounded-2xl border-2 border-line/15 bg-line/[0.03] p-4 text-[17px] outline-none focus:border-indigo-400" />
         ) : <WordBank bank={ex.bank} value={Array.isArray(answer) ? answer : []} onChange={setAnswer} disabled={locked} />}
       </div>
       {!locked && (
@@ -170,14 +172,14 @@ function Listen({ ex, answer, setAnswer, locked, accent }) {
   )
 }
 
-function Speak({ ex, answer, setAnswer, locked, accent }) {
+function Speak({ ex, answer, setAnswer, locked, accent, target }) {
   const [state, setState] = useState('idle') // idle | listening | heard | error
   const [heard, setHeard] = useState('')
   const go = async () => {
     setState('listening')
     try {
       const alts = await recognize({ accent })
-      const { score, heard: h } = matchScore(ex.answer, alts)
+      const { score, heard: h } = matchScore(ex.answer, alts, target)
       setHeard(h); setState('heard'); setAnswer({ score, heard: h })
     } catch (e) { setState('error'); setHeard(e.message || 'Je n’ai rien entendu.') }
   }
@@ -203,11 +205,11 @@ const ready = (ex, a) => {
   if (Array.isArray(a)) return a.length > 0
   return typeof a === 'string' && a.trim().length > 0
 }
-function check(ex, a) {
+function check(ex, a, target) {
   if (ex.type === 'choice' || ex.type === 'blank') return a === ex.answer
   if (ex.type === 'speak') return a?.score >= 0.8
   const text = Array.isArray(a) ? a.map((i) => ex.bank[i]).join(' ') : String(a || '')
-  return sameAnswer(text, ex.answer)
+  return sameAnswer(text, ex.answer, ex.lang === 'fr' ? 'fr' : target)
 }
 
 /* ---------- Le lecteur de séance ---------- */
@@ -216,7 +218,7 @@ function check(ex, a) {
  * onFinish({ correct, total, mistakes, ms, passed }) est appelé à la fin (avant le bilan).
  */
 export default function SessionPlayer({ title, exercises, mode = 'lesson', passMark = 0, onFinish, onClose }) {
-  const { addXp } = useApp()
+  const { addXp, addStars } = useApp()
   const [queue, setQueue] = useState(() => exercises)
   const [i, setI] = useState(0)
   const [answerState, setAnswerState] = useState({ i: 0, v: null })
@@ -229,7 +231,8 @@ export default function SessionPlayer({ title, exercises, mode = 'lesson', passM
   const [hearts, setHearts] = useState(() => readHearts())
   const [end, setEnd] = useState(null)
   const t0 = useRef(Date.now())
-  const accent = 'US'
+  const { lang } = useApp()
+  const accent = lang === 'es' ? 'ES' : 'US'
   const useHearts = mode === 'lesson'
   const total = exercises.length
   const ex = queue[i]
@@ -254,15 +257,19 @@ export default function SessionPlayer({ title, exercises, mode = 'lesson', passM
     addXp(xp)
     if (passed && (mode !== 'exam' || correct === total)) celebrate()
     const r = { correct, total, mistakes: missSet.size, ms, passed, xp }
+    r.stars = starsFor(mode, r)
+    if (r.stars) addStars(r.stars)
     setEnd(r)
     onFinish?.(r)
   }
   const doCheck = () => {
     if (!ex || !ready(ex, answer) || result) return
-    const ok = check(ex, answer)
+    const ok = check(ex, answer, lang)
     setResult({ ok, praise: pick(PRAISE) })
     if (ok) {
-      if (ex.say || ex.answer) speak(ex.type === 'choice' && !ex.sayAnswer ? ex.say || '' : ex.full || ex.answer, { accent })
+      // On relit la phrase dans la langue apprise (jamais la traduction française).
+      const said = ex.type === 'build' && ex.lang === 'fr' ? ex.say : ex.type === 'choice' && !ex.sayAnswer ? ex.say : ex.full || ex.answer
+      if (said) speak(said, { accent })
       if (!missed.has(ex.key)) setFirstTry((s) => new Set(s).add(ex.key))
     } else {
       setMissed((s) => new Set(s).add(ex.key))
@@ -309,7 +316,7 @@ export default function SessionPlayer({ title, exercises, mode = 'lesson', passM
           {!end && ex && (
             <motion.div key={`${ex.key}-${i}`} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.22 }}>
               {missed.has(ex.key) && mode !== 'exam' && <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-amber-600 dark:text-amber-300">Erreur précédente</p>}
-              <Exercise ex={ex} answer={answer} setAnswer={setAnswer} locked={!!result} accent={accent} onMatchDone={matchDone} />
+              <Exercise ex={ex} answer={answer} setAnswer={setAnswer} locked={!!result} accent={accent} onMatchDone={matchDone} target={lang} />
             </motion.div>
           )}
           {end && <EndScreen end={end} mode={mode} passMark={passMark} total={total} onClose={onClose} />}
@@ -374,8 +381,8 @@ function EndScreen({ end, mode, passMark, total, onClose }) {
       <p className="mt-2 font-display text-3xl font-extrabold">{title}</p>
       {mode === 'exam' && <p className="mt-1 text-muted">{end.passed ? 'Le niveau suivant est débloqué.' : `Il faut ${passMark} bonnes réponses sur ${total}. Révise les unités et retente quand tu veux.`}</p>}
       {mode === 'practice' && <p className="mt-1 text-muted">+1 cœur regagné.</p>}
-      <div className="mt-6 grid w-full max-w-sm grid-cols-3 gap-3">
-        {[[Zap, 'XP', `+${end.xp}`, 'text-amber-500'], [Target, mode === 'exam' ? 'Score' : 'Précision', mode === 'exam' ? `${end.correct}/${total}` : `${acc} %`, 'text-emerald-500'], [Clock, 'Temps', time, 'text-cyan-500']].map(([I, l, v, c]) => (
+      <div className="mt-6 grid w-full max-w-sm grid-cols-2 gap-3 sm:grid-cols-4">
+        {[[Zap, 'XP', `+${end.xp}`, 'text-amber-500'], [Star, 'Étoiles', `+${end.stars || 0}`, 'text-yellow-500'], [Target, mode === 'exam' ? 'Score' : 'Précision', mode === 'exam' ? `${end.correct}/${total}` : `${acc} %`, 'text-emerald-500'], [Clock, 'Temps', time, 'text-cyan-500']].map(([I, l, v, c]) => (
           <div key={l} className="rounded-2xl border border-line/15 p-3"><I size={18} className={`mx-auto ${c}`} /><p className="mt-1 font-display text-xl font-extrabold tabular-nums">{v}</p><p className="text-xs text-muted">{l}</p></div>
         ))}
       </div>

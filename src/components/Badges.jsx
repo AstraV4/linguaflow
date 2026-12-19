@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Lock, Trophy, Check, ArrowRight, Lightbulb } from 'lucide-react'
 import Mascot from './Mascot.jsx'
+import Avatar from './Avatar.jsx'
 import { LiquidBar, Sheet, Button } from './ui.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
 import { badgeList, playerLevel, TITLES, BADGE_HELP } from '../lib/badges.js'
@@ -21,7 +22,7 @@ export function PlayerCard() {
     <div className="glass relative overflow-hidden rounded-3xl p-5">
       <div className="relative flex items-center gap-4">
         <div className="relative shrink-0">
-          <Mascot mood="cheer" fur={profile.avatar.fur} acc={profile.avatar.acc} className="h-24 w-20" title="Ton avatar" />
+          <Avatar avatar={profile.avatar} mood="cheer" size="h-24 w-24" title="Ton avatar" />
           <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-2.5 py-0.5 text-xs font-extrabold text-white shadow">Niv. {L.n}</span>
         </div>
         <div className="min-w-0 flex-1">

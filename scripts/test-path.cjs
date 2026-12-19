@@ -49,13 +49,13 @@ async function solve(p, { wrong = false } = {}) {
 
 ;(async () => {
   const b = await chromium.launch()
-  for (const [name, dev, app] of [['application', devices['iPhone 13'], 1], ['site ordinateur', { viewport: { width: 1280, height: 900 } }, 0]]) {
+  for (const [name, dev, app, lang] of [['application', devices['iPhone 13'], 1, 'en'], ['site ordinateur', { viewport: { width: 1280, height: 900 } }, 0, 'en'], ['application en espagnol', devices['iPhone 13'], 1, 'es']]) {
     console.log(`\n=== ${name} ===`)
     const ctx = await b.newContext({ ...dev, deviceScaleFactor: 1, reducedMotion: 'reduce' })
-    await ctx.addInitScript(() => {
-      if (!localStorage.getItem('linguaflow:v1')) localStorage.setItem('linguaflow:v1', JSON.stringify({ profile: { onboarded: true, tourDone: true, checklistHidden: true } }))
+    await ctx.addInitScript((lang) => {
+      if (!localStorage.getItem('linguaflow:v1')) localStorage.setItem('linguaflow:v1', JSON.stringify({ lang, profile: { onboarded: true, tourDone: true, checklistHidden: true, starsEarned: 12 } }))
       HTMLMediaElement.prototype.play = function () { setTimeout(() => this.dispatchEvent(new Event('ended')), 1); return Promise.resolve() }
-    })
+    }, lang)
     const p = await ctx.newPage()
     const errs = []; p.on('pageerror', (e) => errs.push(e.message))
     await p.goto(BASE + `?app=${app}`, { waitUntil: 'networkidle' })
@@ -94,9 +94,24 @@ async function solve(p, { wrong = false } = {}) {
     await p.screenshot({ path: (process.env.SHOTS || '/tmp/') + `path-end-${app}.png` })
     await p.locator('[data-continue]').click(); await p.waitForTimeout(600)
     const st = await p.evaluate(() => JSON.parse(localStorage.getItem('linguaflow:v1')).path)
-    check(st?.done?.['a1-hello'] === 1, `séance enregistrée : ${JSON.stringify(st?.done)}`)
+    const first = lang === 'es' ? 'es-a1-hola' : 'a1-hello'
+    check(st?.done?.[first] === 1, `séance enregistrée : ${JSON.stringify(st?.done)}`)
+    const prof = await p.evaluate(() => JSON.parse(localStorage.getItem('linguaflow:v1')).profile)
+    check(prof.starsEarned >= 13, `étoiles gagnées en fin de séance (${prof.starsEarned})`)
     check(await path.locator('[data-node=done]').count() === 1, 'la première pastille est cochée, la suivante devient « Commencer »')
     await p.screenshot({ path: (process.env.SHOTS || '/tmp/') + `path-${app}.png` })
+    if (app && lang === 'es') {
+      // Boutique de l'avatar : achat d'un objet avec les étoiles gagnées.
+      await p.locator('nav[aria-label=Navigation] button', { hasText: 'Profil' }).click(); await p.waitForTimeout(600)
+      await p.getByRole('button', { name: 'Modifier mon avatar' }).first().click(); await p.waitForTimeout(500)
+      await p.getByRole('tab', { name: 'Chapeaux' }).click()
+      await p.locator('[data-item="acc:beanie"]').click()
+      await p.locator('[data-buy]').click(); await p.waitForTimeout(200)
+      await p.getByRole('button', { name: 'Enregistrer' }).click(); await p.waitForTimeout(400)
+      const pr = await p.evaluate(() => JSON.parse(localStorage.getItem('linguaflow:v1')).profile)
+      check(pr.owned.includes('acc:beanie') && pr.avatar.acc === 'beanie', 'boutique : bonnet acheté et porté')
+      await p.screenshot({ path: (process.env.SHOTS || '/tmp/') + 'avatar-profil.png' })
+    }
     check(!errs.length, `aucune erreur JavaScript ${errs.join(' | ')}`)
     await ctx.close()
   }

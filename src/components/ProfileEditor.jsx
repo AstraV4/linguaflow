@@ -2,13 +2,15 @@
 // e-mail, mot de passe, confidentialité (masquer sa progression, exporter, supprimer).
 import { useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
-import { ChevronRight, Pencil, Languages, Gauge, Target, Clock, Compass, AtSign, Mail, KeyRound, LogOut, Moon, Sun, Bell, EyeOff, Download, Trash2, UserCircle2, Loader2, Check, Flame, Zap, Shield, BarChart3 } from 'lucide-react'
-import Mascot, { FUR_STYLES, ACCESSORY_LABELS } from './Mascot.jsx'
+import { ChevronRight, Pencil, Languages, Gauge, Target, Clock, Compass, AtSign, Mail, KeyRound, LogOut, Moon, Sun, Bell, EyeOff, Download, Trash2, UserCircle2, Loader2, Check, Flame, Zap, Shield, BarChart3, Star, Lock } from 'lucide-react'
+import Avatar from './Avatar.jsx'
+import { SLOTS, ITEMS, itemState, starsLeft, cleanAvatar, findItem } from '../lib/avatar.js'
+import { badgeList } from '../lib/badges.js'
 import { Sheet, Button } from './ui.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
 import * as api from '../lib/account.js'
 import { LANGS } from '../lib/lang.js'
-import { GOALS, PACES, FURS, ACCESSORIES } from '../lib/profile.js'
+import { GOALS, PACES } from '../lib/profile.js'
 import { content } from '../data/index.js'
 import { useSwitchLang } from './LangSwitch.jsx'
 import { floSay } from '../lib/flo.js'
@@ -74,34 +76,79 @@ function useAction() {
 const Err = ({ text }) => (text ? <p role="alert" className="text-sm font-medium text-rose-600 dark:text-rose-400">{text}</p> : null)
 
 /* ---------- Fenêtres d'édition ---------- */
+/* Boutique de l'avatar : onglets (pelage, chapeaux, tenues, fonds, cadres), aperçu, étoiles. */
+function useAvatarCtx() {
+  const app = useApp()
+  const list = badgeList({ ...app, detectedEn: app.detectedEn, langLevels: app.langLevels })
+  const badges = new Set(list.filter((b) => b.earned).map((b) => b.id))
+  const bestStreakDays = Math.max(streakOf(app.days), badges.has('serie-30') ? 30 : badges.has('serie-7') ? 7 : badges.has('serie-3') ? 3 : 0)
+  return { badges, exams: app.path.exams, bestStreakDays }
+}
 function AvatarSheet({ onClose }) {
   const { profile, updateProfile } = useApp()
-  const [fur, setFur] = useState(profile.avatar.fur)
-  const [acc, setAcc] = useState(profile.avatar.acc)
-  const save = () => { updateProfile({ avatar: { fur, acc } }); floSay('cheer', 'Joli look !'); onClose() }
+  const ctx = useAvatarCtx()
+  const [draft, setDraft] = useState(() => cleanAvatar(profile.avatar))
+  const [tab, setTab] = useState('fur')
+  const [buy, setBuy] = useState(null)
+  const stars = starsLeft(profile)
+  const save = () => { updateProfile({ avatar: draft }); floSay('cheer', 'Joli look !'); onClose() }
+  const doBuy = () => {
+    const { slot, item } = buy
+    if (stars < item.price) return
+    updateProfile({ owned: [...profile.owned, `${slot}:${item.id}`] })
+    setDraft((d) => ({ ...d, [slot]: item.id }))
+    setBuy(null)
+    floSay('cheer', `${item.label} : à toi !`)
+  }
   return (
     <Sheet title="Mon avatar" onClose={onClose}>
-      <div className="flex justify-center"><Mascot mood="cheer" fur={fur} acc={acc} className="h-40 w-36" title="Aperçu de ton avatar" /></div>
-      <p className="mt-4 text-sm font-semibold">Pelage</p>
-      <div className="mt-2 grid grid-cols-5 gap-2" role="radiogroup" aria-label="Pelage">
-        {FURS.map((f) => (
-          <button key={f} type="button" role="radio" aria-checked={fur === f} aria-label={FUR_STYLES[f].label} onClick={() => setFur(f)}
-            className={`flex flex-col items-center gap-1 rounded-2xl border p-2 text-[11px] font-semibold ${fur === f ? 'border-indigo-400 bg-indigo-500/10' : 'border-line/10'}`}>
-            <span className="h-8 w-8 rounded-full" style={{ background: `linear-gradient(135deg, ${FUR_STYLES[f].stops[0]}, ${FUR_STYLES[f].stops[2]})` }} />
-            {FUR_STYLES[f].label}
-          </button>
+      <div className="flex items-center justify-between gap-3">
+        <Avatar avatar={draft} mood="cheer" size="h-28 w-28" title="Aperçu de ton avatar" />
+        <div className="text-right">
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-1.5 font-display text-lg font-extrabold text-amber-600 dark:text-amber-300" aria-label={`${stars} étoiles`}><Star size={18} fill="currentColor" />{stars}</p>
+          <p className="mt-1 max-w-[180px] text-xs text-muted">1 étoile par séance, +2 si elle est parfaite, +10 par examen réussi.</p>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Catégories" className="no-scrollbar -mx-1 mt-4 flex gap-1.5 overflow-x-auto px-1 pb-1">
+        {SLOTS.map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
+            className={`min-h-[40px] shrink-0 rounded-xl px-3 text-sm font-bold ${tab === id ? 'bg-indigo-500 text-white' : 'bg-line/5 text-muted hover:text-fg'}`}>{label}</button>
         ))}
       </div>
-      <p className="mt-4 text-sm font-semibold">Accessoire</p>
-      <div className="mt-2 grid grid-cols-5 gap-2" role="radiogroup" aria-label="Accessoire">
-        {ACCESSORIES.map((a) => (
-          <button key={a} type="button" role="radio" aria-checked={acc === a} onClick={() => setAcc(a)}
-            className={`flex flex-col items-center rounded-2xl border p-1.5 text-[11px] font-semibold ${acc === a ? 'border-indigo-400 bg-indigo-500/10' : 'border-line/10'}`}>
-            <Mascot mood="happy" fur={fur} acc={a} animate={false} className="h-12 w-10" title={ACCESSORY_LABELS[a]} />
-            <span className="truncate">{ACCESSORY_LABELS[a]}</span>
-          </button>
-        ))}
+      <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4" role="radiogroup" aria-label={SLOTS.find((x) => x[0] === tab)[1]}>
+        {ITEMS[tab].map((item) => {
+          const state = itemState(tab, item, profile, ctx)
+          const on = draft[tab] === item.id
+          const preview = { ...draft, [tab]: item.id }
+          return (
+            <button key={item.id} type="button" role="radio" aria-checked={on} data-item={`${tab}:${item.id}`}
+              onClick={() => (state === 'owned' ? setDraft(preview) : setBuy({ slot: tab, item, state }))}
+              className={`relative flex flex-col items-center gap-1 rounded-2xl border p-2 text-center text-[11px] font-semibold ${on ? 'border-indigo-400 bg-indigo-500/10' : 'border-line/10 hover:border-indigo-400/50'}`}>
+              <span className={state === 'owned' ? '' : 'opacity-60'}><Avatar avatar={preview} animate={false} size="h-14 w-14" title={item.label} /></span>
+              <span className="leading-tight">{item.label}</span>
+              {state === 'buy' && <span className="absolute right-1 top-1 inline-flex items-center gap-0.5 rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-950"><Star size={10} fill="currentColor" />{item.price}</span>}
+              {state === 'locked' && <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-line/20"><Lock size={11} /></span>}
+            </button>
+          )
+        })}
       </div>
+      {buy && (
+        <div className="mt-4 rounded-2xl border border-line/15 bg-line/[0.03] p-4" role="status">
+          <p className="font-semibold">{buy.item.label}</p>
+          {buy.state === 'buy' ? (
+            <>
+              <p className="text-sm text-muted">Prix : {buy.item.price} étoiles · tu en as {stars}.</p>
+              <div className="mt-3 flex gap-2">
+                <Button onClick={doBuy} disabled={stars < buy.item.price} className="!py-2.5 text-sm" data-buy><Star size={15} fill="currentColor" />Acheter</Button>
+                <Button variant="ghost" onClick={() => setBuy(null)} className="!py-2.5 text-sm">Annuler</Button>
+              </div>
+              {stars < buy.item.price && <p className="mt-2 text-xs text-muted">Encore {buy.item.price - stars} étoiles : fais quelques séances du parcours !</p>}
+            </>
+          ) : (
+            <p className="text-sm text-muted"><Lock size={13} className="mr-1 inline" />À débloquer : {buy.item.how}.</p>
+          )}
+        </div>
+      )}
       <Button onClick={save} className="mt-5 w-full"><Check size={17} />Enregistrer</Button>
     </Sheet>
   )
@@ -229,7 +276,7 @@ export function ProfileHeader() {
       <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-indigo-500/20 blur-3xl" />
       <div className="relative flex items-center gap-4">
         <button type="button" onClick={() => setEdit(true)} aria-label="Modifier mon avatar" className="relative shrink-0 rounded-3xl">
-          <Mascot mood="happy" fur={profile.avatar.fur} acc={profile.avatar.acc} className="h-24 w-20" title="Ton avatar" />
+          <Avatar avatar={profile.avatar} size="h-24 w-24" title="Ton avatar" />
           <span className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-indigo-500 text-white shadow-lg"><Pencil size={14} /></span>
         </button>
         <div className="min-w-0 flex-1">
@@ -283,7 +330,7 @@ export default function ProfileEditor({ showHeader = true }) {
           <p className="px-4 py-3 text-sm text-muted">Les comptes ne sont pas disponibles sur cette version du site.</p>
         ) : signed ? (
           <>
-            <Row icon={UserCircle2} label="Avatar" value={`${FUR_STYLES[profile.avatar.fur].label} · ${ACCESSORY_LABELS[profile.avatar.acc]}`} onClick={() => setSheet('avatar')} />
+            <Row icon={UserCircle2} label="Avatar" value={`${starsLeft(profile)} ★ · ${findItem('outfit', profile.avatar.outfit)?.label}`} onClick={() => setSheet('avatar')} />
             <Row icon={AtSign} label="Pseudo" value={account.username ? `@${account.username}` : 'À choisir'} onClick={() => setSheet('username')} />
             <Row icon={Mail} label="Adresse e-mail" value={account.email} onClick={() => setSheet('email')} />
             <Row icon={KeyRound} label="Mot de passe" value="••••••••" onClick={() => setSheet('password')} />
@@ -291,7 +338,7 @@ export default function ProfileEditor({ showHeader = true }) {
           </>
         ) : (
           <>
-            <Row icon={UserCircle2} label="Avatar" value={`${FUR_STYLES[profile.avatar.fur].label} · ${ACCESSORY_LABELS[profile.avatar.acc]}`} onClick={() => setSheet('avatar')} />
+            <Row icon={UserCircle2} label="Avatar" value={`${starsLeft(profile)} ★ · ${findItem('outfit', profile.avatar.outfit)?.label}`} onClick={() => setSheet('avatar')} />
             <Row icon={UserCircle2} label="Créer un compte / se connecter" value="Sauvegarde" onClick={openAccount} />
           </>
         )}

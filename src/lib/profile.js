@@ -15,10 +15,11 @@ export const PACES = [
   { minutes: 20, xp: 120, label: 'Intensif' },
 ]
 // Avatar : Flo personnalisé (pelage et accessoire). Confidentialité : masquer sa progression aux amis.
-export const FURS = ['orange', 'arctic', 'fennec', 'night', 'rose']
-export const ACCESSORIES = ['none', 'glasses', 'crown', 'bow', 'beret']
-export const DEFAULT_PROFILE = { goal: null, minutes: 10, onboarded: false, coachUsed: false, tourDone: false, checklistHidden: false, avatar: { fur: 'orange', acc: 'none' }, hideStats: false }
-export const cleanAvatar = (a) => ({ fur: FURS.includes(a?.fur) ? a.fur : 'orange', acc: ACCESSORIES.includes(a?.acc) ? a.acc : 'none' })
+// Avatar : voir src/lib/avatar.js (catalogue). Étoiles gagnées et objets achetés : boutique de l'avatar.
+import { cleanAvatar, cleanOwned, DEFAULT_AVATAR } from './avatar.js'
+export { cleanAvatar }
+export const DEFAULT_PROFILE = { goal: null, minutes: 10, onboarded: false, coachUsed: false, tourDone: false, checklistHidden: false, avatar: { ...DEFAULT_AVATAR }, hideStats: false, starsEarned: 0, owned: [] }
+const stars = (v) => (Number.isFinite(+v) ? Math.min(1_000_000, Math.max(0, Math.floor(+v))) : 0)
 
 export function cleanProfile(p) {
   if (!p || typeof p !== 'object') return { ...DEFAULT_PROFILE }
@@ -31,6 +32,8 @@ export function cleanProfile(p) {
     checklistHidden: p.checklistHidden === true,
     avatar: cleanAvatar(p.avatar),
     hideStats: p.hideStats === true,
+    starsEarned: stars(p.starsEarned),
+    owned: cleanOwned(p.owned),
   }
 }
 // Fusion entre appareils : préférences du dernier appareil, étapes franchies jamais perdues.
@@ -46,6 +49,9 @@ export function mergeProfile(stored, incoming) {
     // Choix personnels : ceux de l'appareil le plus récent.
     avatar: b.avatar,
     hideStats: b.hideStats,
+    // Étoiles : jamais perdues ; objets achetés : réunis entre appareils.
+    starsEarned: Math.max(a.starsEarned, b.starsEarned),
+    owned: cleanOwned([...a.owned, ...b.owned]),
   }
 }
 export const goalXp = (profile) => (PACES.find((x) => x.minutes === profile?.minutes) || PACES[1]).xp

@@ -164,6 +164,10 @@ try {
   const merged = (await carol.call('PUT', 'progress', { progress: { path: { done: { 'a1-hello': 1, 'a1-family': 3 }, exams: ['en-A1', 'bad'] } } })).data.progress.path
   check(merged?.done?.['a1-hello'] === 2 && merged.done['a1-family'] === 3 && merged.exams.join() === 'en-A1', `parcours fusionné entre appareils : ${JSON.stringify(merged)}`)
 
+  await carol.call('PUT', 'progress', { progress: { profile: { starsEarned: 40, owned: ['acc:cowboy'], avatar: { fur: 'mint', acc: 'cowboy', outfit: 'jersey', bg: 'beach', frame: 'leaves' } } } })
+  const pr2 = (await carol.call('PUT', 'progress', { progress: { profile: { starsEarned: 5, owned: ['bg:beach'], avatar: { fur: 'mint', acc: 'cowboy', outfit: 'jersey', bg: 'beach', frame: 'leaves' } } } })).data.progress.profile
+  check(pr2.starsEarned === 40 && pr2.owned.join() === 'acc:cowboy,bg:beach' && pr2.avatar.outfit === 'jersey', `avatar et étoiles synchronisés : ${JSON.stringify({ s: pr2.starsEarned, o: pr2.owned, a: pr2.avatar })}`)
+
   console.log('\n=== Mesure d’audience et tableau de bord ===')
   const beacon = (body, ua = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148 Safari/604.1') =>
     fetch(`${BASE}/api/a`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': ua, 'X-Forwarded-For': '203.0.113.7' }, body: JSON.stringify(body) })

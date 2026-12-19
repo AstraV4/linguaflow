@@ -2,9 +2,22 @@
 // vérification des réponses, déblocage des unités et des niveaux, cœurs.
 import { EN_A1 } from '../data/path/en-a1.js'
 import { EN_A2 } from '../data/path/en-a2.js'
+import { EN_B1 } from '../data/path/en-b1.js'
+import { EN_B2 } from '../data/path/en-b2.js'
+import { EN_C1 } from '../data/path/en-c1.js'
+import { EN_C2 } from '../data/path/en-c2.js'
+import { ES_A1 } from '../data/path/es-a1.js'
+import { ES_A2 } from '../data/path/es-a2.js'
+import { ES_B1 } from '../data/path/es-b1.js'
+import { ES_B2 } from '../data/path/es-b2.js'
+import { ES_C1 } from '../data/path/es-c1.js'
+import { ES_C2 } from '../data/path/es-c2.js'
 
 export const PATH_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
-export const UNITS = { en: { A1: EN_A1, A2: EN_A2, B1: [], B2: [], C1: [], C2: [] } }
+export const UNITS = {
+  en: { A1: EN_A1, A2: EN_A2, B1: EN_B1, B2: EN_B2, C1: EN_C1, C2: EN_C2 },
+  es: { A1: ES_A1, A2: ES_A2, B1: ES_B1, B2: ES_B2, C1: ES_C1, C2: ES_C2 },
+}
 export const SESSIONS_PER_UNIT = 5
 export const EXAM_SIZE = 20
 export const EXAM_PASS = 16 // 80 %
@@ -17,13 +30,15 @@ export const allUnits = (lang) => PATH_LEVELS.flatMap((l) => unitsOf(lang, l).ma
 /* ---------- Comparaison des réponses ---------- */
 export const norm = (s) => String(s).toLowerCase().normalize('NFC')
   .replace(/[’‘`]/g, "'").replace(/[“”«»]/g, '"')
-  .replace(/[.,!?;:"]/g, ' ').replace(/\s+/g, ' ').trim()
+  .replace(/[.,!?;:"¿¡…]/g, ' ').replace(/\s+/g, ' ').trim()
 // Contractions acceptées dans les deux formes (I'm / I am…).
 const CONTRACTIONS = [[/\bi'm\b/g, 'i am'], [/\byou're\b/g, 'you are'], [/\bwe're\b/g, 'we are'], [/\bthey're\b/g, 'they are'], [/\bhe's\b/g, 'he is'], [/\bshe's\b/g, 'she is'], [/\bit's\b/g, 'it is'], [/\bthat's\b/g, 'that is'], [/\bwhat's\b/g, 'what is'], [/\bdon't\b/g, 'do not'], [/\bdoesn't\b/g, 'does not'], [/\bdidn't\b/g, 'did not'], [/\bcan't\b/g, 'cannot'], [/\bcan not\b/g, 'cannot'], [/\bwon't\b/g, 'will not'], [/\bisn't\b/g, 'is not'], [/\baren't\b/g, 'are not'], [/\bwasn't\b/g, 'was not'], [/\bi've\b/g, 'i have'], [/\bi'll\b/g, 'i will'], [/\blet's\b/g, 'let us'], [/\bi'd\b/g, 'i would']]
 export const canon = (s) => CONTRACTIONS.reduce((t, [re, v]) => t.replace(re, v), norm(s))
-export const sameAnswer = (a, b) => canon(a) === canon(b)
+const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+/** Réponse juste ? En espagnol, un accent oublié est toléré (la correction l'affiche). */
+export const sameAnswer = (a, b, lang = 'en') => canon(a) === canon(b) || (lang === 'es' && plain(norm(a)) === plain(norm(b)))
 /** Découpe une phrase en mots pour la banque de mots (la ponctuation finale disparaît). */
-export const tokens = (s) => String(s).replace(/[.!?]+$/, '').replace(/,/g, '').split(/\s+/).filter(Boolean)
+export const tokens = (s) => String(s).replace(/^[¿¡]+/, '').replace(/[.!?…]+$/, '').replace(/[,¿¡]/g, '').replace(/[!?]/g, '').split(/\s+/).filter(Boolean)
 
 /* ---------- Hasard reproductible (même séance = mêmes exercices) ---------- */
 function rng(seed) {
@@ -67,10 +82,11 @@ function blank(s, r, unit) {
   const vocab = unit.words.map((w) => w[0].toLowerCase())
   let idx = words.findIndex((w) => vocab.includes(norm(w)))
   if (idx < 0) idx = words.reduce((best, w, i) => (norm(w).length > norm(words[best]).length ? i : best), 0)
-  const missing = words[idx].replace(/[^A-Za-z'’-]/g, '')
-  const pool = [...new Set(unit.words.map((w) => w[0]).concat(unit.sentences.flatMap((x) => tokens(x[0]))).map((w) => w.replace(/[^A-Za-z'’-]/g, '')))]
+  const missing = words[idx].replace(/[^\p{L}'’-]/gu, '')
+  const pool = [...new Set(unit.words.map((w) => w[0]).concat(unit.sentences.flatMap((x) => tokens(x[0]))).map((w) => w.replace(/[^\p{L}'’-]/gu, '')))]
     .filter((w) => w.length > 2 && norm(w) !== norm(missing))
-  const shown = words.map((w, i) => (i === idx ? w.replace(missing, '___') : w)).join(' ') + (/[?!]$/.test(en) ? en.slice(-1) : '.')
+  const lead = /^[¿¡]/.test(en) ? en[0] : ''
+  const shown = lead + words.map((w, i) => (i === idx ? w.replace(missing, '___') : w)).join(' ') + (/[?!]$/.test(en) ? en.slice(-1) : '.')
   return { type: 'blank', prompt: shown, translation: fr, options: shuffle([missing, ...shuffle(pool, r).slice(0, 3)], r), answer: missing, full: en }
 }
 function match(unit, r, offset = 0) {

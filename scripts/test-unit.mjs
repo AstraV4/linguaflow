@@ -153,8 +153,8 @@ t('badges multilingues', () => {
 })
 const P = await import(R + 'lib/path.js')
 t('parcours : séances, examen, déblocage', () => {
-  for (const lvl of ['A1', 'A2']) {
-    const units = P.unitsOf('en', lvl)
+  for (const [lang, lvl] of ['en', 'es'].flatMap((lg) => P.PATH_LEVELS.map((l) => [lg, l]))) {
+    const units = P.unitsOf(lang, lvl)
     assert.equal(units.length, 8, lvl)
     assert.equal(new Set(units.map((u) => u.id)).size, 8)
     for (const u of units) {
@@ -168,7 +168,7 @@ t('parcours : séances, examen, déblocage', () => {
         }
       }
     }
-    assert.equal(P.buildExam('en', lvl).length, P.EXAM_SIZE)
+    assert.equal(P.buildExam(lang, lvl).length, P.EXAM_SIZE)
   }
   assert.ok(P.sameAnswer("I'm fine, thank you", 'I am fine, thank you.') && P.sameAnswer('dont forget', "Don't forget") === false)
   assert.ok(P.sameAnswer("Don't forget your passport", 'Do not forget your passport.'))
@@ -185,5 +185,28 @@ t('parcours : séances, examen, déblocage', () => {
   assert.deepEqual(P.nextSession('en', { done: all, exams: [] }, null), { level: 'A1', exam: true })
   assert.deepEqual(P.mergePath({ done: { 'a1-hello': 2 }, exams: [] }, { done: { 'a1-hello': 4, 'a1-food': 1 }, exams: ['en-A1'] }), { done: { 'a1-food': 1, 'a1-hello': 4 }, exams: ['en-A1'] })
   assert.deepEqual(P.cleanPath({ done: { 'a1-hello': 99, 'BAD ID': 2 }, exams: ['en-A1', 'x'] }), { done: { 'a1-hello': 5 }, exams: ['en-A1'] })
+  const allIds = ['en', 'es'].flatMap((lg) => P.allUnits(lg).map((u) => u.id))
+  assert.equal(new Set(allIds).size, allIds.length, 'identifiants d’unités uniques entre langues')
+  assert.equal(P.unlockedLevel('es', { done: {}, exams: ['en-A1'] }, null), 'A1', 'un examen d’anglais n’ouvre pas l’espagnol')
+  assert.ok(P.sameAnswer('Como estas', '¿Cómo estás?', 'es') && !P.sameAnswer('Como estas', '¿Cómo estás?', 'en'))
+  assert.deepEqual(P.tokens('¿De dónde eres?'), ['De', 'dónde', 'eres'])
+})
+const AV = await import(R + 'lib/avatar.js')
+const PR = await import(R + 'lib/profile.js')
+t('avatar : catalogue, boutique, étoiles', () => {
+  assert.deepEqual(AV.cleanAvatar({ fur: 'night', acc: 'zzz', outfit: 'tuxedo', bg: 'space', frame: 'gold' }), { fur: 'night', acc: 'none', outfit: 'tuxedo', bg: 'space', frame: 'gold' })
+  assert.deepEqual(AV.cleanOwned(['acc:tophat', 'acc:tophat', 'x:y']), ['acc:tophat'])
+  const prof = PR.cleanProfile({ starsEarned: 80, owned: ['acc:tophat', 'bg:space'] })
+  assert.equal(AV.starsLeft(prof), 80 - 50 - 40 < 0 ? 0 : 80 - 50 - 40)
+  assert.equal(AV.starsLeft(PR.cleanProfile({ starsEarned: 100, owned: ['acc:tophat'] })), 50)
+  const ctx = { badges: new Set(['serie-7']), exams: ['en-A1'], bestStreakDays: 7 }
+  const st = (slot, id, p = prof) => AV.itemState(slot, AV.findItem(slot, id), p, ctx)
+  assert.equal(st('acc', 'glasses'), 'owned'); assert.equal(st('acc', 'tophat'), 'owned'); assert.equal(st('acc', 'cowboy'), 'buy')
+  assert.equal(st('frame', 'fire'), 'owned'); assert.equal(st('acc', 'crown'), 'locked'); assert.equal(st('bg', 'uk'), 'owned'); assert.equal(st('bg', 'es'), 'locked')
+  assert.equal(st('acc', 'party'), 'owned'); assert.equal(st('frame', 'gold'), 'locked'); assert.equal(st('outfit', 'graduate'), 'owned')
+  assert.equal(AV.starsFor('lesson', { mistakes: 0 }), 3); assert.equal(AV.starsFor('lesson', { mistakes: 2 }), 1); assert.equal(AV.starsFor('exam', { passed: true }), 10); assert.equal(AV.starsFor('exam', { passed: false }), 0)
+  const m = PR.mergeProfile({ starsEarned: 30, owned: ['acc:beret'] }, { starsEarned: 12, owned: ['bg:beach'] })
+  assert.equal(m.starsEarned, 30, 'étoiles jamais perdues'); assert.deepEqual(m.owned, ['acc:beret', 'bg:beach'])
+  for (const [slot] of AV.SLOTS) for (const it of AV.ITEMS[slot]) assert.ok(!it.badge && !it.exam && !it.streak || it.how, `${slot}:${it.id} explique comment le débloquer`)
 })
 console.log(`\n${n} tests réussis`)

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Users, UserPlus, Share2, Check, X, Loader2, Swords, Trophy, Flame, Medal, AtSign, Clock, ChevronRight, UserMinus, Sparkles, Copy } from 'lucide-react'
 import { Button, SectionHead, Sheet } from './ui.jsx'
+import Avatar from './Avatar.jsx'
 import { useApp } from '../lib/store.jsx'
 import * as api from '../lib/account.js'
 import { LANGS } from '../lib/lang.js'
@@ -134,6 +135,7 @@ function League({ data, onDuel, onRemove }) {
           <li key={r.username || 'me'} className={`rounded-2xl border px-3 py-2.5 ${r.isMe ? 'border-indigo-400/40 bg-indigo-500/10' : 'border-line/10 bg-line/[0.03]'}`}>
             <div className="flex items-center gap-3">
               <span className="w-7 shrink-0 text-center font-display text-lg font-extrabold tabular-nums">{i < 3 && r.weekXp > 0 ? medal[i] : i + 1}</span>
+              <span className="max-[359px]:hidden"><Avatar avatar={r.avatar} animate={false} size="h-10 w-10" title={r.isMe ? 'Ton avatar' : `Avatar de @${r.username}`} /></span>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{r.isMe ? 'Toi' : `@${r.username}`}</p>
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted">
