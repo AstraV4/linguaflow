@@ -17,8 +17,9 @@ export const PACES = [
 // Avatar : Flo personnalisé (pelage et accessoire). Confidentialité : masquer sa progression aux amis.
 // Avatar : voir src/lib/avatar.js (catalogue). Étoiles gagnées et objets achetés : boutique de l'avatar.
 import { cleanAvatar, cleanOwned, DEFAULT_AVATAR } from './avatar.js'
+import { cleanQuests, mergeQuests } from './quests.js'
 export { cleanAvatar }
-export const DEFAULT_PROFILE = { goal: null, minutes: 10, onboarded: false, coachUsed: false, tourDone: false, checklistHidden: false, avatar: { ...DEFAULT_AVATAR }, hideStats: false, starsEarned: 0, owned: [] }
+export const DEFAULT_PROFILE = { goal: null, minutes: 10, onboarded: false, coachUsed: false, tourDone: false, checklistHidden: false, avatar: { ...DEFAULT_AVATAR }, hideStats: false, starsEarned: 0, owned: [], sfx: true, quests: cleanQuests(null) }
 const stars = (v) => (Number.isFinite(+v) ? Math.min(1_000_000, Math.max(0, Math.floor(+v))) : 0)
 
 export function cleanProfile(p) {
@@ -34,6 +35,8 @@ export function cleanProfile(p) {
     hideStats: p.hideStats === true,
     starsEarned: stars(p.starsEarned),
     owned: cleanOwned(p.owned),
+    sfx: p.sfx !== false,
+    quests: cleanQuests(p.quests),
   }
 }
 // Fusion entre appareils : préférences du dernier appareil, étapes franchies jamais perdues.
@@ -52,6 +55,8 @@ export function mergeProfile(stored, incoming) {
     // Étoiles : jamais perdues ; objets achetés : réunis entre appareils.
     starsEarned: Math.max(a.starsEarned, b.starsEarned),
     owned: cleanOwned([...a.owned, ...b.owned]),
+    sfx: b.sfx,
+    quests: mergeQuests(a.quests, b.quests),
   }
 }
 export const goalXp = (profile) => (PACES.find((x) => x.minutes === profile?.minutes) || PACES[1]).xp

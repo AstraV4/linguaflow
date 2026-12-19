@@ -6,6 +6,7 @@ import Mascot from './Mascot.jsx'
 import { useApp, scrollToId } from '../lib/store.jsx'
 import { LESSON_TYPES } from '../data/course.js'
 import Path from './Path.jsx'
+import Quests from './Quests.jsx'
 import { hasPath } from '../lib/path.js'
 import { useContent } from '../lib/useContent.js'
 import { speak } from '../lib/speech.js'
@@ -179,7 +180,7 @@ export function Lessons({ app = false }) {
             ))}
           </div>
         )}
-        {withPath && view === 'path' ? <div className="mx-auto max-w-xl"><Path app={app} /></div> : (<>
+        {withPath && view === 'path' ? <div className="mx-auto max-w-xl">{!app && <Quests className="mb-6" />}<Path app={app} /></div> : (<>
 
         <div className="no-scrollbar -mx-4 mb-6 overflow-x-auto px-4 pt-2 -mt-2">
           <div role="tablist" aria-label="Niveau des leçons" className="mx-auto flex w-max gap-1.5">

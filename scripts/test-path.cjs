@@ -55,6 +55,7 @@ async function solve(p, { wrong = false } = {}) {
     await ctx.addInitScript((lang) => {
       if (!localStorage.getItem('linguaflow:v1')) localStorage.setItem('linguaflow:v1', JSON.stringify({ lang, profile: { onboarded: true, tourDone: true, checklistHidden: true, starsEarned: 12 } }))
       HTMLMediaElement.prototype.play = function () { setTimeout(() => this.dispatchEvent(new Event('ended')), 1); return Promise.resolve() }
+      window.__vib = []; navigator.vibrate = (p) => { window.__vib.push(p); return true }
     }, lang)
     const p = await ctx.newPage()
     const errs = []; p.on('pageerror', (e) => errs.push(e.message))
@@ -98,6 +99,8 @@ async function solve(p, { wrong = false } = {}) {
     check(st?.done?.[first] === 1, `séance enregistrée : ${JSON.stringify(st?.done)}`)
     const prof = await p.evaluate(() => JSON.parse(localStorage.getItem('linguaflow:v1')).profile)
     check(prof.starsEarned >= 13, `étoiles gagnées en fin de séance (${prof.starsEarned})`)
+    check(prof.quests?.counts?.sessions === 1 && prof.quests.counts.combo >= 3, `quêtes : séance et série comptées (${JSON.stringify(prof.quests?.counts)})`)
+    check((await p.evaluate(() => window.__vib.length)) >= 10, 'vibrations à chaque réponse et en fin de séance')
     check(await path.locator('[data-node=done]').count() === 1, 'la première pastille est cochée, la suivante devient « Commencer »')
     await p.screenshot({ path: (process.env.SHOTS || '/tmp/') + `path-${app}.png` })
     if (app && lang === 'es') {

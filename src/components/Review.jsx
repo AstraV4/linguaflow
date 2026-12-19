@@ -12,6 +12,7 @@ import { slug, reviewStats, dueKeys, pendingKeys, MASTERED, INTERVALS } from '..
 import { dayKey } from '../lib/days.js'
 import { floRight, floWrong } from '../lib/flo.js'
 import { track } from '../lib/analytics.js'
+import { sfx } from '../lib/sfx.js'
 
 const SESSION = 15
 const shuffle = (a) => a.map((v, i) => [Math.random(), v, i]).sort((x, y) => x[0] - y[0]).map(([, v, i]) => ({ v, i }))
@@ -139,7 +140,7 @@ function Item({ item, accent, onAnswer }) {
 }
 
 export default function Review({ accent }) {
-  const { review, gradeReview, addXp } = useApp()
+  const { review, gradeReview, addXp, bumpQuest } = useApp()
   const today = dayKey()
   const stats = reviewStats(review, today)
   const [session, setSession] = useState(null) // { keys, i, ok, practice }
@@ -150,7 +151,8 @@ export default function Review({ accent }) {
   }
   const answer = (correct) => {
     const key = session.keys[session.i]
-    if (!session.practice) { gradeReview(key, correct); track('review'); if (correct) addXp(5) }
+    if (!session.practice) { gradeReview(key, correct); track('review'); bumpQuest('review'); if (correct) addXp(5) }
+    sfx(correct ? 'right' : 'wrong')
     if (correct) floRight(); else floWrong('On la reverra demain, promis.')
     const next = { ...session, i: session.i + 1, ok: session.ok + (correct ? 1 : 0) }
     if (next.i >= next.keys.length && next.ok === next.keys.length) celebrate()

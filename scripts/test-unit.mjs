@@ -209,4 +209,26 @@ t('avatar : catalogue, boutique, étoiles', () => {
   assert.equal(m.starsEarned, 30, 'étoiles jamais perdues'); assert.deepEqual(m.owned, ['acc:beret', 'bg:beach'])
   for (const [slot] of AV.SLOTS) for (const it of AV.ITEMS[slot]) assert.ok(!it.badge && !it.exam && !it.streak || it.how, `${slot}:${it.id} explique comment le débloquer`)
 })
+const Q = await import(R + 'lib/quests.js')
+t('quêtes du jour', () => {
+  for (const d of ['2026-01-01', '2026-06-15', '2026-12-19', '2027-03-02']) {
+    const qs = Q.questsFor(d)
+    assert.equal(qs.length, 3, d); assert.equal(qs[0].id, 'xp')
+    assert.equal(new Set(qs.map((q) => q.metric)).size, 3, 'un seul objectif par type')
+    assert.deepEqual(Q.questsFor(d).map((q) => q.id), qs.map((q) => q.id), 'même tirage pour la même date')
+  }
+  let q = Q.bump(null, 'sessions', 1, '2026-12-19'); q = Q.bump(q, 'sessions', 1, '2026-12-19')
+  q = Q.bump(q, 'combo', 7, '2026-12-19'); q = Q.bump(q, 'combo', 4, '2026-12-19')
+  assert.deepEqual(q.counts, { combo: 7, sessions: 2 }, 'les séances s’additionnent, la série garde son meilleur score')
+  assert.deepEqual(Q.bump(q, 'sessions', 1, '2026-12-20').counts, { sessions: 1 }, 'nouveau jour : compteurs remis à zéro')
+  const merged = Q.mergeQuests({ day: '2026-12-19', counts: { sessions: 3 }, claimed: ['xp'] }, { day: '2026-12-19', counts: { sessions: 1, review: 2 }, claimed: ['perfect'] })
+  assert.deepEqual(merged, { day: '2026-12-19', counts: { review: 2, sessions: 3 }, claimed: ['perfect', 'xp'] })
+  assert.equal(Q.mergeQuests({ day: '2026-12-18', counts: { sessions: 9 } }, { day: '2026-12-19', counts: {} }).day, '2026-12-19')
+  const st = Q.questState({ day: '2026-12-19', counts: { sessions: 5, perfect: 1, combo: 20, listen: 9, speak: 9, review: 9 }, claimed: [] }, { todayXp: 60, dailyGoal: 50 }, '2026-12-19')
+  assert.ok(st.list.every((x) => x.done && !x.claimed) && !st.chest.ready)
+  let c = { day: '2026-12-19', counts: {}, claimed: [] }
+  for (const x of st.list) c = Q.claim(c, x.id, '2026-12-19')
+  assert.ok(Q.questState(c, { todayXp: 60, dailyGoal: 50 }, '2026-12-19').chest.ready, 'coffre prêt quand les 3 quêtes sont récupérées')
+  assert.deepEqual(Q.cleanQuests({ day: 'x' }).claimed, [])
+})
 console.log(`\n${n} tests réussis`)

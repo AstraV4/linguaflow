@@ -20,6 +20,7 @@ import { speak } from '../lib/speech.js'
 import { useContent, useLang } from '../lib/useContent.js'
 import { LangToggle, useSwitchLang } from './LangSwitch.jsx'
 import { FriendsAppSection } from './Friends.jsx'
+import Quests from './Quests.jsx'
 import ProfileEditor, { ProfileHeader } from './ProfileEditor.jsx'
 import { openFriends } from '../lib/links.js'
 import { trackSection } from '../lib/analytics.js'
@@ -223,6 +224,7 @@ function HomeScreen({ go }) {
       )}
 
       {/* Continuer le cours : parcours en séances (anglais) ou leçons */}
+      {pathOn && <Quests />}
       {pathOn ? <PathCard go={go} /> : (
       <div className="glass rounded-3xl p-4">
         <div className="flex items-center justify-between">

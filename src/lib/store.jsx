@@ -7,6 +7,8 @@ import { cleanLang, cleanLangLevels, mergeLangLevels } from './lang.js'
 import { resetToken } from './links.js'
 import { track } from './analytics.js'
 import { cleanPath, mergePath, SESSIONS_PER_UNIT } from './path.js'
+import { bump as bumpQ, claim as claimQ } from './quests.js'
+import { setSfxEnabled } from './sfx.js'
 import { setSpeechLang } from './speech.js'
 
 const KEY = 'linguaflow:v1'
@@ -47,6 +49,7 @@ export function AppProvider({ children }) {
     root.style.colorScheme = theme
   }, [theme])
   useEffect(() => { write({ theme, level, detected, xp, learned, bestStreak, days, lessonsDone, review, pronDone, dialoguesDone, badgesSeen, profile, lang, langLevels, path }) }, [theme, level, detected, xp, learned, bestStreak, days, lessonsDone, review, pronDone, dialoguesDone, badgesSeen, profile, lang, langLevels, path])
+  useEffect(() => { setSfxEnabled(profile.sfx) }, [profile.sfx])
   useEffect(() => { setSpeechLang(lang); document.documentElement.lang = 'fr'; document.documentElement.dataset.learn = lang }, [lang])
 
   /* ---------- Synchronisation de la progression avec le compte ---------- */
@@ -180,7 +183,14 @@ export function AppProvider({ children }) {
     pronDone, completePron: (id) => { track('pron'); setPronDone((l) => mergeIds(l, [id], 'pron')) },
     dialoguesDone, completeDialogue: (id) => { track('dialogue'); setDialoguesDone((l) => mergeIds(l, [id], 'dialogue')) },
     profile, updateProfile: (patch) => setProfile((p) => cleanProfile({ ...p, ...patch })),
-    addStars: (n) => n > 0 && setProfile((p) => cleanProfile({ ...p, starsEarned: p.starsEarned + n })), dailyGoal: goalXp(profile),
+    addStars: (n) => n > 0 && setProfile((p) => cleanProfile({ ...p, starsEarned: p.starsEarned + n })),
+    // Quêtes du jour : compteurs (séances, combo…) et récompenses récupérées.
+    bumpQuest: (metric, n = 1) => setProfile((p) => cleanProfile({ ...p, quests: bumpQ(p.quests, metric, n) })),
+    claimQuest: (id, stars) => setProfile((p) => {
+      const q = cleanProfile(p).quests
+      if (q.claimed.includes(id) && q.day === dayKey()) return p
+      return cleanProfile({ ...p, quests: claimQ(p.quests, id), starsEarned: p.starsEarned + stars })
+    }), dailyGoal: goalXp(profile),
     badgesSeen, markBadges: (ids) => setBadgesSeen((l) => mergeIds(l, ids, 'badge')),
     learned, addLearned: () => { track('flashcard'); setLearned((n) => n + 1) },
     bestStreak, reportStreak: (s) => setBestStreak((b) => Math.max(b, s)),

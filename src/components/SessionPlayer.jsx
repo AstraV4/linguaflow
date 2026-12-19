@@ -11,6 +11,7 @@ import { recognize, canRecognize, matchScore } from '../lib/listen.js'
 import { sameAnswer, tokens, norm, readHearts, writeHearts, MAX_HEARTS, HEART_MINUTES } from '../lib/path.js'
 import { celebrate } from '../lib/fx.js'
 import { starsFor } from '../lib/avatar.js'
+import { sfx } from '../lib/sfx.js'
 
 // Bouton plein écran de la séance : sans effet de zoom au survol, pour rester parfaitement stable sous le doigt.
 function SButton({ children, className = '', tone = 'primary', ...p }) {
@@ -74,9 +75,10 @@ function Match({ ex, onDone, onMiss, accent }) {
     const fr = side === 'R' ? val : sel[1]
     if (ex.pairs.some((p) => p[0] === en && p[1] === fr)) {
       const next = [...ok, en]; setOk(next); setSel(null)
+      if (next.length < ex.pairs.length) sfx('match')
       if (next.length === ex.pairs.length) setTimeout(onDone, 350)
     } else {
-      setBad([en, fr]); setSel(null); onMiss?.()
+      setBad([en, fr]); setSel(null); onMiss?.(); sfx('wrong')
       setTimeout(() => setBad(null), 600)
     }
   }
@@ -218,7 +220,9 @@ function check(ex, a, target) {
  * onFinish({ correct, total, mistakes, ms, passed }) est appelé à la fin (avant le bilan).
  */
 export default function SessionPlayer({ title, exercises, mode = 'lesson', passMark = 0, onFinish, onClose }) {
-  const { addXp, addStars } = useApp()
+  const { addXp, addStars, bumpQuest } = useApp()
+  // Série de bonnes réponses dans la séance (quête « combo »).
+  const combo = useRef(0)
   const [queue, setQueue] = useState(() => exercises)
   const [i, setI] = useState(0)
   const [answerState, setAnswerState] = useState({ i: 0, v: null })
@@ -259,6 +263,8 @@ export default function SessionPlayer({ title, exercises, mode = 'lesson', passM
     const r = { correct, total, mistakes: missSet.size, ms, passed, xp }
     r.stars = starsFor(mode, r)
     if (r.stars) addStars(r.stars)
+    sfx(passed ? 'done' : 'wrong')
+    if (mode === 'lesson') { bumpQuest('sessions'); if (r.mistakes === 0) bumpQuest('perfect') }
     setEnd(r)
     onFinish?.(r)
   }
@@ -266,12 +272,18 @@ export default function SessionPlayer({ title, exercises, mode = 'lesson', passM
     if (!ex || !ready(ex, answer) || result) return
     const ok = check(ex, answer, lang)
     setResult({ ok, praise: pick(PRAISE) })
+    sfx(ok ? 'right' : 'wrong')
     if (ok) {
+      combo.current += 1
+      bumpQuest('combo', combo.current)
+      if (ex.type === 'listen') bumpQuest('listen')
+      if (ex.type === 'speak') bumpQuest('speak')
       // On relit la phrase dans la langue apprise (jamais la traduction française).
       const said = ex.type === 'build' && ex.lang === 'fr' ? ex.say : ex.type === 'choice' && !ex.sayAnswer ? ex.say : ex.full || ex.answer
       if (said) speak(said, { accent })
       if (!missed.has(ex.key)) setFirstTry((s) => new Set(s).add(ex.key))
     } else {
+      combo.current = 0
       setMissed((s) => new Set(s).add(ex.key))
       if (useHearts) setHearts(writeHearts(readHearts().n - 1))
       // Les erreurs reviennent à la fin de la séance (pas en examen).
@@ -289,7 +301,7 @@ export default function SessionPlayer({ title, exercises, mode = 'lesson', passM
     }
     setI(i + 1)
   }
-  const matchDone = () => { setFirstTry((s) => new Set(s).add(ex.key)); setResult({ ok: true, praise: pick(PRAISE) }) }
+  const matchDone = () => { sfx('right'); combo.current += 1; bumpQuest('combo', combo.current); setFirstTry((s) => new Set(s).add(ex.key)); setResult({ ok: true, praise: pick(PRAISE) }) }
 
   // Entrée : vérifier puis continuer.
   useEffect(() => {
