@@ -17,9 +17,9 @@ async function solve(p, { wrong = false } = {}) {
       await dlg.getByRole('button', { name: fr, exact: true }).click()
     }
     await p.waitForTimeout(500)
-  } else if (ex.type === 'choice' || ex.type === 'blank') {
+  } else if (ex.type === 'choice' || ex.type === 'blank' || ex.type === 'read') {
     const opt = wrong ? ex.options.find((o) => o !== ex.answer) : ex.answer
-    await dlg.locator(ex.type === 'choice' ? '[role=radio]' : '.grid button').filter({ hasText: new RegExp(`^${opt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) }).first().click()
+    await dlg.locator(ex.type === 'blank' ? '.grid button' : '[role=radio]').filter({ hasText: new RegExp(`^${opt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) }).first().click()
   } else if (ex.type === 'build' || ex.type === 'listen') {
     if (ex.type === 'listen' && ex.typed) {
       await dlg.locator('textarea').fill(wrong ? 'nothing at all' : ex.answer)
@@ -103,6 +103,44 @@ async function solve(p, { wrong = false } = {}) {
     check((await p.evaluate(() => window.__vib.length)) >= 10, 'vibrations à chaque réponse et en fin de séance')
     check(await path.locator('[data-node=done]').count() === 1, 'la première pastille est cochée, la suivante devient « Commencer »')
     await p.screenshot({ path: (process.env.SHOTS || '/tmp/') + `path-${app}.png` })
+    if (app && lang === 'en') {
+      // Proposition d'installation (forcée ici) : au-dessus de la barre d'onglets, mode d'emploi sur iPhone.
+      await p.evaluate(() => sessionStorage.setItem('lf:install-force', '1'))
+      await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(1200)
+      const banner = p.locator('[data-install-banner]')
+      check(await banner.isVisible(), 'bandeau « Installe LinguaFlow » affiché')
+      const [bb, nb] = await Promise.all([banner.boundingBox(), p.locator('nav[aria-label=Navigation]').boundingBox()])
+      check(bb.y + bb.height <= nb.y + 1, 'le bandeau ne cache pas la barre d’onglets')
+      await banner.getByRole('button', { name: 'Installer' }).click(); await p.waitForTimeout(500)
+      check(await p.getByRole('dialog', { name: 'Installer LinguaFlow' }).getByText('Sur l’écran d’accueil').isVisible(), 'iPhone : mode d’emploi « Partager » puis « Sur l’écran d’accueil »')
+      await p.screenshot({ path: (process.env.SHOTS || '/tmp/') + 'install-ios.png' })
+      await p.getByRole('button', { name: 'J’ai compris' }).click(); await p.waitForTimeout(400)
+      await p.evaluate(() => sessionStorage.removeItem('lf:install-force'))
+    }
+    if (!app && lang === 'en') {
+      // Histoire : on ouvre la 1re histoire (unités 1 à 4 marquées faites), on la lit puis on répond.
+      await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('linguaflow:v1')); s.path = { done: { 'a1-hello': 5, 'a1-family': 5, 'a1-food': 5, 'a1-home': 5 }, exams: [], mocks: {} }; localStorage.setItem('linguaflow:v1', JSON.stringify(s)) })
+      await p.reload({ waitUntil: 'networkidle' }); await p.evaluate(() => document.getElementById('cours').scrollIntoView()); await p.waitForTimeout(700)
+      await p.locator('[data-story-card="st-en-a1-cat"]').click(); await p.waitForTimeout(400)
+      check(await p.locator('[data-story]').isVisible(), 'histoire ouverte en plein écran')
+      for (let k = 0; k < 8; k++) { await p.locator('[data-story-next]').click(); await p.waitForTimeout(120) }
+      let q = 0
+      while (await p.locator('[data-session]').isVisible() && !(await p.locator('[data-session-end]').isVisible()) && q < 10) { await solve(p); q++ }
+      check(q === 3 && await p.locator('[data-session-end]').isVisible(), 'histoire lue puis 3 questions de compréhension')
+      await p.locator('[data-continue]').click(); await p.waitForTimeout(500)
+      const st2 = await p.evaluate(() => JSON.parse(localStorage.getItem('linguaflow:v1')).path)
+      check(st2.done['st-en-a1-cat'] === 1, 'histoire enregistrée comme lue')
+      // Examen blanc : chronomètre, 20 exercices, score par partie.
+      await p.locator('[data-mock-start]').click(); await p.waitForTimeout(500)
+      check(await p.locator('[data-timer]').isVisible(), 'examen blanc : chronomètre affiché')
+      let m = 0
+      while (await p.locator('[data-session]').isVisible() && !(await p.locator('[data-session-end]').isVisible()) && m < 25) { await solve(p); m++ }
+      check(m === 20 && await p.locator('[data-mock-result]').isVisible(), `examen blanc terminé (${m} exercices), score par partie`)
+      await p.screenshot({ path: (process.env.SHOTS || '/tmp/') + 'mock-end.png' })
+      await p.locator('[data-continue]').click(); await p.waitForTimeout(500)
+      const st3 = await p.evaluate(() => JSON.parse(localStorage.getItem('linguaflow:v1')).path)
+      check(st3.mocks['en-A1'] === 100, `meilleur score enregistré (${st3.mocks['en-A1']}/100)`)
+    }
     if (app && lang === 'es') {
       // Boutique de l'avatar : achat d'un objet avec les étoiles gagnées.
       await p.locator('nav[aria-label=Navigation] button', { hasText: 'Profil' }).click(); await p.waitForTimeout(600)

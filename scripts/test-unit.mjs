@@ -183,8 +183,8 @@ t('parcours : séances, examen, déblocage', () => {
   assert.ok(!P.levelState('en', 'A2', empty, null).open, 'A2 fermé tant que l’examen A1 n’est pas réussi')
   const all = Object.fromEntries(P.unitsOf('en', 'A1').map((u) => [u.id, 5]))
   assert.deepEqual(P.nextSession('en', { done: all, exams: [] }, null), { level: 'A1', exam: true })
-  assert.deepEqual(P.mergePath({ done: { 'a1-hello': 2 }, exams: [] }, { done: { 'a1-hello': 4, 'a1-food': 1 }, exams: ['en-A1'] }), { done: { 'a1-food': 1, 'a1-hello': 4 }, exams: ['en-A1'] })
-  assert.deepEqual(P.cleanPath({ done: { 'a1-hello': 99, 'BAD ID': 2 }, exams: ['en-A1', 'x'] }), { done: { 'a1-hello': 5 }, exams: ['en-A1'] })
+  assert.deepEqual(P.mergePath({ done: { 'a1-hello': 2 }, exams: [] }, { done: { 'a1-hello': 4, 'a1-food': 1 }, exams: ['en-A1'] }), { done: { 'a1-food': 1, 'a1-hello': 4 }, exams: ['en-A1'], mocks: {} })
+  assert.deepEqual(P.cleanPath({ done: { 'a1-hello': 99, 'BAD ID': 2 }, exams: ['en-A1', 'x'] }), { done: { 'a1-hello': 5 }, exams: ['en-A1'], mocks: {} })
   const allIds = ['en', 'es'].flatMap((lg) => P.allUnits(lg).map((u) => u.id))
   assert.equal(new Set(allIds).size, allIds.length, 'identifiants d’unités uniques entre langues')
   assert.equal(P.unlockedLevel('es', { done: {}, exams: ['en-A1'] }, null), 'A1', 'un examen d’anglais n’ouvre pas l’espagnol')
@@ -230,5 +230,28 @@ t('quêtes du jour', () => {
   for (const x of st.list) c = Q.claim(c, x.id, '2026-12-19')
   assert.ok(Q.questState(c, { todayXp: 60, dailyGoal: 50 }, '2026-12-19').chest.ready, 'coffre prêt quand les 3 quêtes sont récupérées')
   assert.deepEqual(Q.cleanQuests({ day: 'x' }).claimed, [])
+})
+t('histoires et examens blancs', () => {
+  const ids = []
+  for (const lang of ['en', 'es']) for (const lvl of P.PATH_LEVELS) {
+    const st = P.storiesOf(lang, lvl)
+    assert.equal(st.length, 2, `${lang} ${lvl}`)
+    for (const x of st) {
+      ids.push(x.id)
+      assert.ok(/^[a-z0-9-]{3,40}$/.test(x.id), x.id)
+      assert.ok(x.lines.length >= 8 && x.lines.every(([t, f]) => t && f), x.id)
+      assert.equal(x.questions.length, 3, x.id)
+      for (const q of x.questions) { assert.ok(q.a >= 0 && q.a < q.o.length, x.id); assert.equal(new Set(q.o).size, q.o.length, x.id) }
+    }
+    const m = P.buildMock(lang, lvl, 42)
+    assert.equal(m.length, 20, `examen blanc ${lang} ${lvl}`)
+    assert.deepEqual([...new Set(m.map((e) => e.section))], ['listening', 'reading', 'grammar'])
+    for (const e of m) if (e.options) assert.ok(e.options.includes(e.answer), e.key)
+  }
+  assert.equal(new Set(ids).size, ids.length, 'identifiants d’histoires uniques')
+  const merged = P.mergePath({ done: {}, exams: [], mocks: { 'en-A1': 60 } }, { done: { 'st-en-a1-cat': 1 }, exams: [], mocks: { 'en-A1': 45, 'es-B2': 90 } })
+  assert.deepEqual(merged.mocks, { 'en-A1': 60, 'es-B2': 90 }, 'meilleur score d’examen blanc conservé')
+  assert.equal(merged.done['st-en-a1-cat'], 1)
+  assert.equal(P.mockVerdict(85), 'Niveau acquis'); assert.equal(P.mockVerdict(65), 'Presque acquis'); assert.equal(P.mockVerdict(30), 'À consolider')
 })
 console.log(`\n${n} tests réussis`)

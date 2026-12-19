@@ -1,6 +1,8 @@
 // Service worker LinguaFlow : affiche le rappel quotidien et ouvre le site au bon endroit.
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()))
+// Le réseau reste la source (pas de cache) : ce gestionnaire permet d’installer le site comme une application.
+self.addEventListener('fetch', () => {})
 
 self.addEventListener('push', (e) => {
   let d = {}

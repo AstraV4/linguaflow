@@ -12,6 +12,7 @@ import AppShell from './components/AppShell.jsx'
 import Pronunciation from './components/Pronunciation.jsx'
 import Dialogues from './components/Dialogues.jsx'
 import Friends from './components/Friends.jsx'
+import InstallPrompt from './components/InstallPrompt.jsx'
 import { openFriends } from './lib/links.js'
 import { useEffect, lazy, Suspense } from 'react'
 const AdminDashboard = lazy(() => import('./components/AdminDashboard.jsx'))
@@ -29,7 +30,7 @@ export default function App() {
     setTimeout(() => (APP ? window.dispatchEvent(new CustomEvent('lf:goto', { detail: 'amis' })) : document.getElementById('amis')?.scrollIntoView({ behavior: 'smooth' })), 900)
   }, [])
   if (ADMIN) return <Suspense fallback={null}><AdminDashboard /><AccountModal /></Suspense>
-  if (APP) return <><AppShell /><Placement /><AccountModal /><Onboarding /><Celebrations /></>
+  if (APP) return <><AppShell /><Placement /><AccountModal /><Onboarding /><Celebrations /><InstallPrompt /></>
   return (
     <div className="noise relative">
       <Header />
@@ -52,6 +53,7 @@ export default function App() {
       <Onboarding />
       <Checklist variant="float" />
       <Celebrations />
+      <InstallPrompt />
     </div>
   )
 }

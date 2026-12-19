@@ -176,6 +176,8 @@ export function AppProvider({ children }) {
     path,
     completeSession: (unitId, n) => { track('lesson'); setPath((p) => cleanPath({ ...p, done: { ...p.done, [unitId]: Math.min(SESSIONS_PER_UNIT, Math.max(p.done[unitId] || 0, n + 1)) } })) },
     passExam: (lg, lvl) => setPath((p) => cleanPath({ ...p, exams: [...p.exams, `${lg}-${lvl}`] })),
+    completeStory: (id) => setPath((p) => cleanPath({ ...p, done: { ...p.done, [id]: 1 } })),
+    saveMock: (lg, lvl, score) => setPath((p) => cleanPath({ ...p, mocks: { ...p.mocks, [`${lg}-${lvl}`]: Math.max(p.mocks[`${lg}-${lvl}`] || 0, score) } })),
     theme, toggleTheme: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
     level: cur.level, setLevel: setCurLevel, detected: cur.detected, setDetected: setCurDetected, xp, addXp, days,
     lessonsDone, completeLesson: (id) => { track('lesson'); setLessonsDone((l) => mergeLessons(l, [id])) },

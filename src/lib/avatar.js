@@ -94,6 +94,8 @@ export function itemState(slot, item, profile, ctx) {
 /** Étoiles gagnées en fin de séance. */
 export function starsFor(mode, r) {
   if (mode === 'exam') return r.passed ? 10 : 0
+  if (mode === 'mock') return r.score >= 80 ? 5 : r.score >= 50 ? 2 : 1
+  if (mode === 'story') return 2
   if (mode === 'practice') return 1
   return 1 + (r.mistakes === 0 ? 2 : 0)
 }

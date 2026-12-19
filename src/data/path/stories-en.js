@@ -1,0 +1,231 @@
+// Histoires courtes d'anglais (originales LinguaFlow) : 2 par niveau. lines : [anglais, français] ; questions : QCM en français.
+export const STORIES_EN = {
+  A1: [
+    {
+      id: 'st-en-a1-cat', title: 'Le chat de Mia', icon: '🐱',
+      lines: [
+        ['Mia has a small black cat.', 'Mia a un petit chat noir.'],
+        ['His name is Pepper.', 'Il s’appelle Pepper.'],
+        ['Every morning, Pepper sleeps on the sofa.', 'Tous les matins, Pepper dort sur le canapé.'],
+        ['One day, Pepper is not on the sofa.', 'Un jour, Pepper n’est pas sur le canapé.'],
+        ['Mia looks in the kitchen and in the garden.', 'Mia regarde dans la cuisine et dans le jardin.'],
+        ['She is very sad.', 'Elle est très triste.'],
+        ['Then she opens her bag.', 'Puis elle ouvre son sac.'],
+        ['Pepper is in the bag, and he is happy!', 'Pepper est dans le sac, et il est content !'],
+      ],
+      questions: [
+        { q: 'De quelle couleur est le chat ?', o: ['Blanc', 'Noir', 'Roux'], a: 1 },
+        { q: 'Où dort Pepper le matin ?', o: ['Sur le canapé', 'Dans le jardin', 'Sur le lit'], a: 0 },
+        { q: 'Où Mia trouve-t-elle Pepper ?', o: ['Dans la cuisine', 'Dans son sac', 'Dans le jardin'], a: 1 },
+      ],
+    },
+    {
+      id: 'st-en-a1-cafe', title: 'Un café à Londres', icon: '☕',
+      lines: [
+        ['Tom is in London for a week.', 'Tom est à Londres pour une semaine.'],
+        ['It is cold and it is raining.', 'Il fait froid et il pleut.'],
+        ['He goes into a small café near the station.', 'Il entre dans un petit café près de la gare.'],
+        ['“A hot chocolate, please,” he says.', '« Un chocolat chaud, s’il vous plaît », dit-il.'],
+        ['The waitress smiles and says, “That’s three pounds.”', 'La serveuse sourit et dit : « Ça fait trois livres. »'],
+        ['Tom sits next to the window.', 'Tom s’assoit à côté de la fenêtre.'],
+        ['He watches the red buses in the street.', 'Il regarde les bus rouges dans la rue.'],
+        ['He is very happy in London.', 'Il est très heureux à Londres.'],
+      ],
+      questions: [
+        { q: 'Quel temps fait-il ?', o: ['Il fait beau', 'Il fait froid et il pleut', 'Il neige'], a: 1 },
+        { q: 'Que commande Tom ?', o: ['Un thé', 'Un café', 'Un chocolat chaud'], a: 2 },
+        { q: 'Que regarde Tom ?', o: ['Les bus rouges', 'Les taxis noirs', 'Le parc'], a: 0 },
+      ],
+    },
+  ],
+  A2: [
+    {
+      id: 'st-en-a2-train', title: 'Le dernier train', icon: '🚆',
+      lines: [
+        ['Last Friday, Sara went to a concert in Manchester.', 'Vendredi dernier, Sara est allée à un concert à Manchester.'],
+        ['The concert finished late, at eleven o’clock.', 'Le concert s’est terminé tard, à onze heures.'],
+        ['She ran to the station, but she missed the last train.', 'Elle a couru à la gare, mais elle a raté le dernier train.'],
+        ['She didn’t have much money for a hotel.', 'Elle n’avait pas beaucoup d’argent pour un hôtel.'],
+        ['Then she saw a girl from the concert.', 'Puis elle a vu une fille du concert.'],
+        ['The girl lived near the station and invited her home.', 'La fille habitait près de la gare et l’a invitée chez elle.'],
+        ['They talked about music until two in the morning.', 'Elles ont parlé de musique jusqu’à deux heures du matin.'],
+        ['Today, they are best friends.', 'Aujourd’hui, elles sont meilleures amies.'],
+      ],
+      questions: [
+        { q: 'Où était le concert ?', o: ['À Londres', 'À Manchester', 'À Liverpool'], a: 1 },
+        { q: 'Pourquoi Sara a-t-elle un problème ?', o: ['Elle a perdu son billet', 'Elle a raté le dernier train', 'Elle était malade'], a: 1 },
+        { q: 'Qu’est-ce qui se passe à la fin ?', o: ['Elle dort à l’hôtel', 'Elle rentre en taxi', 'Elle devient amie avec une fille du concert'], a: 2 },
+      ],
+    },
+    {
+      id: 'st-en-a2-cake', title: 'Le gâteau raté', icon: '🎂',
+      lines: [
+        ['It was my mum’s birthday on Sunday.', 'C’était l’anniversaire de ma mère dimanche.'],
+        ['I wanted to make a chocolate cake for her.', 'Je voulais lui faire un gâteau au chocolat.'],
+        ['I followed a recipe on the internet.', 'J’ai suivi une recette sur Internet.'],
+        ['But I forgot to add the sugar!', 'Mais j’ai oublié d’ajouter le sucre !'],
+        ['The cake looked beautiful, but it tasted terrible.', 'Le gâteau était magnifique, mais il avait un goût horrible.'],
+        ['My mum laughed a lot when she tried it.', 'Ma mère a beaucoup ri en le goûtant.'],
+        ['In the end, we went to a bakery together.', 'Finalement, nous sommes allés ensemble à la boulangerie.'],
+        ['She said it was her best birthday ever.', 'Elle a dit que c’était son plus bel anniversaire.'],
+      ],
+      questions: [
+        { q: 'Quel gâteau prépare le narrateur ?', o: ['Un gâteau aux fraises', 'Un gâteau au chocolat', 'Un gâteau au citron'], a: 1 },
+        { q: 'Qu’est-ce qu’il a oublié ?', o: ['Le sucre', 'Les œufs', 'Le chocolat'], a: 0 },
+        { q: 'Comment réagit sa mère ?', o: ['Elle est en colère', 'Elle rit beaucoup', 'Elle pleure'], a: 1 },
+      ],
+    },
+  ],
+  B1: [
+    {
+      id: 'st-en-b1-interview', title: 'L’entretien', icon: '💼',
+      lines: [
+        ['Daniel had been looking for a job for months.', 'Daniel cherchait du travail depuis des mois.'],
+        ['Finally, a small design company invited him for an interview.', 'Enfin, une petite entreprise de design l’a invité à un entretien.'],
+        ['On the morning of the interview, his alarm didn’t go off.', 'Le matin de l’entretien, son réveil n’a pas sonné.'],
+        ['He woke up twenty minutes before the meeting.', 'Il s’est réveillé vingt minutes avant le rendez-vous.'],
+        ['He jumped on his bike and rode as fast as he could.', 'Il a sauté sur son vélo et a pédalé aussi vite que possible.'],
+        ['He arrived on time, but his shirt was wet with rain.', 'Il est arrivé à l’heure, mais sa chemise était trempée de pluie.'],
+        ['The manager laughed and said she cycled to work too.', 'La responsable a ri et a dit qu’elle allait aussi au travail à vélo.'],
+        ['Two days later, Daniel got the job.', 'Deux jours plus tard, Daniel a obtenu le poste.'],
+      ],
+      questions: [
+        { q: 'Que s’est-il passé le matin de l’entretien ?', o: ['Il a raté le bus', 'Son réveil n’a pas sonné', 'Il était malade'], a: 1 },
+        { q: 'Comment est-il allé à l’entretien ?', o: ['À vélo', 'En voiture', 'En métro'], a: 0 },
+        { q: 'Pourquoi la responsable a-t-elle ri ?', o: ['Il était en retard', 'Elle va aussi au travail à vélo', 'Il a dit une blague'], a: 1 },
+      ],
+    },
+    {
+      id: 'st-en-b1-phone', title: 'Une semaine sans téléphone', icon: '📵',
+      lines: [
+        ['Last month, I decided to live without my phone for a week.', 'Le mois dernier, j’ai décidé de vivre sans mon téléphone pendant une semaine.'],
+        ['The first day was really difficult.', 'Le premier jour a été vraiment difficile.'],
+        ['I kept reaching into my pocket for it.', 'Je n’arrêtais pas de chercher mon téléphone dans ma poche.'],
+        ['I had to buy a paper map to find my way around.', 'J’ai dû acheter une carte en papier pour me repérer.'],
+        ['But after three days, I started to feel calmer.', 'Mais au bout de trois jours, j’ai commencé à me sentir plus calme.'],
+        ['I read two books and called my grandparents from a landline.', 'J’ai lu deux livres et j’ai appelé mes grands-parents depuis un téléphone fixe.'],
+        ['I also slept much better than usual.', 'J’ai aussi beaucoup mieux dormi que d’habitude.'],
+        ['Now I leave my phone in another room every evening.', 'Maintenant, je laisse mon téléphone dans une autre pièce tous les soirs.'],
+      ],
+      questions: [
+        { q: 'Combien de temps dure l’expérience ?', o: ['Un jour', 'Une semaine', 'Un mois'], a: 1 },
+        { q: 'Qu’a-t-il acheté ?', o: ['Un nouveau téléphone', 'Une carte en papier', 'Un réveil'], a: 1 },
+        { q: 'Que fait-il maintenant le soir ?', o: ['Il laisse son téléphone dans une autre pièce', 'Il éteint Internet', 'Il lit sur son téléphone'], a: 0 },
+      ],
+    },
+  ],
+  B2: [
+    {
+      id: 'st-en-b2-garden', title: 'Le jardin partagé', icon: '🌱',
+      lines: [
+        ['When Priya moved into her flat, she didn’t know any of her neighbours.', 'Quand Priya a emménagé dans son appartement, elle ne connaissait aucun de ses voisins.'],
+        ['Behind the building, there was an abandoned piece of land full of rubbish.', 'Derrière l’immeuble, il y avait un terrain abandonné plein de déchets.'],
+        ['She suggested turning it into a shared garden.', 'Elle a proposé de le transformer en jardin partagé.'],
+        ['At first, only two people turned up to help.', 'Au début, seules deux personnes sont venues aider.'],
+        ['But as soon as the first tomatoes appeared, others became curious.', 'Mais dès que les premières tomates sont apparues, d’autres sont devenus curieux.'],
+        ['By the end of the summer, more than twenty families were involved.', 'À la fin de l’été, plus de vingt familles y participaient.'],
+        ['The garden has since become a place where people of all ages meet.', 'Le jardin est depuis devenu un lieu où se retrouvent des gens de tous âges.'],
+        ['If she hadn’t taken that first step, none of this would have happened.', 'Si elle n’avait pas fait ce premier pas, rien de tout cela ne serait arrivé.'],
+      ],
+      questions: [
+        { q: 'Qu’y avait-il derrière l’immeuble ?', o: ['Un parking', 'Un terrain abandonné', 'Un parc'], a: 1 },
+        { q: 'Qu’est-ce qui a rendu les voisins curieux ?', o: ['Les premières tomates', 'Une fête', 'Un article de journal'], a: 0 },
+        { q: 'Combien de familles participaient à la fin de l’été ?', o: ['Deux', 'Une dizaine', 'Plus de vingt'], a: 2 },
+      ],
+    },
+    {
+      id: 'st-en-b2-language', title: 'Apprendre à 70 ans', icon: '👵',
+      lines: [
+        ['My grandfather started learning Spanish when he retired.', 'Mon grand-père a commencé à apprendre l’espagnol quand il a pris sa retraite.'],
+        ['Everyone told him he was too old to learn a new language.', 'Tout le monde lui disait qu’il était trop vieux pour apprendre une nouvelle langue.'],
+        ['He ignored them and practised for twenty minutes every single day.', 'Il ne les a pas écoutés et s’est entraîné vingt minutes chaque jour.'],
+        ['He watched cartoons in Spanish, which made us laugh.', 'Il regardait des dessins animés en espagnol, ce qui nous faisait rire.'],
+        ['After two years, he travelled alone to Seville.', 'Au bout de deux ans, il est parti seul à Séville.'],
+        ['He managed to order food, ask for directions and even make friends.', 'Il a réussi à commander à manger, à demander son chemin et même à se faire des amis.'],
+        ['He says that the secret is not talent, but regular practice.', 'Il dit que le secret, ce n’est pas le talent, mais la pratique régulière.'],
+        ['Nobody tells him he is too old any more.', 'Plus personne ne lui dit qu’il est trop vieux.'],
+      ],
+      questions: [
+        { q: 'Quand a-t-il commencé l’espagnol ?', o: ['À l’école', 'À sa retraite', 'Pendant un voyage'], a: 1 },
+        { q: 'Combien de temps pratiquait-il par jour ?', o: ['Vingt minutes', 'Une heure', 'Deux heures'], a: 0 },
+        { q: 'Selon lui, quel est le secret ?', o: ['Le talent', 'Les voyages', 'La pratique régulière'], a: 2 },
+      ],
+    },
+  ],
+  C1: [
+    {
+      id: 'st-en-c1-letter', title: 'La lettre oubliée', icon: '✉️',
+      lines: [
+        ['While renovating an old house, a builder found a letter hidden behind a wall.', 'En rénovant une vieille maison, un ouvrier a trouvé une lettre cachée derrière un mur.'],
+        ['It had been written in 1952 by a young woman to her sister.', 'Elle avait été écrite en 1952 par une jeune femme à sa sœur.'],
+        ['In it, she described her decision to emigrate to Canada.', 'Elle y décrivait sa décision d’émigrer au Canada.'],
+        ['Intrigued, the owners of the house decided to trace the family.', 'Intrigués, les propriétaires de la maison ont décidé de retrouver la famille.'],
+        ['After months of research, they found the sister’s granddaughter.', 'Après des mois de recherches, ils ont retrouvé la petite-fille de la sœur.'],
+        ['She had always wondered why her great-aunt had never been mentioned.', 'Elle s’était toujours demandé pourquoi on n’avait jamais parlé de sa grand-tante.'],
+        ['The letter, it turned out, had never been sent.', 'Il s’est avéré que la lettre n’avait jamais été envoyée.'],
+        ['Seventy years later, it finally reached the family it was meant for.', 'Soixante-dix ans plus tard, elle est enfin parvenue à la famille à qui elle était destinée.'],
+      ],
+      questions: [
+        { q: 'Où la lettre a-t-elle été trouvée ?', o: ['Dans un grenier', 'Derrière un mur', 'Dans un livre'], a: 1 },
+        { q: 'Que racontait la lettre ?', o: ['Un mariage', 'Une décision d’émigrer au Canada', 'Une maladie'], a: 1 },
+        { q: 'Que découvre-t-on à la fin ?', o: ['La lettre n’avait jamais été envoyée', 'La lettre était un faux', 'La sœur vivait encore'], a: 0 },
+      ],
+    },
+    {
+      id: 'st-en-c1-startup', title: 'L’échec utile', icon: '🚀',
+      lines: [
+        ['Three years ago, Leo launched an app that was supposed to change the way people shop.', 'Il y a trois ans, Leo a lancé une application censée changer notre façon de faire les courses.'],
+        ['Despite enthusiastic early feedback, hardly anyone paid for it.', 'Malgré des premiers retours enthousiastes, presque personne ne l’a payée.'],
+        ['Within a year, the company had run out of money.', 'En moins d’un an, l’entreprise n’avait plus d’argent.'],
+        ['Leo admits that he had underestimated how hard it is to change people’s habits.', 'Leo admet avoir sous-estimé à quel point il est difficile de changer les habitudes des gens.'],
+        ['Looking back, he regards the failure as the most valuable lesson of his career.', 'Avec le recul, il considère cet échec comme la leçon la plus précieuse de sa carrière.'],
+        ['He learnt to listen to customers rather than to his own assumptions.', 'Il a appris à écouter les clients plutôt que ses propres suppositions.'],
+        ['His second company, built on that lesson, is now thriving.', 'Sa deuxième entreprise, bâtie sur cette leçon, est aujourd’hui florissante.'],
+        ['Had his first project succeeded, he might never have learnt so much.', 'Si son premier projet avait réussi, il n’aurait peut-être jamais autant appris.'],
+      ],
+      questions: [
+        { q: 'Quel était le problème de l’application ?', o: ['Elle avait des bugs', 'Presque personne ne la payait', 'Elle était trop lente'], a: 1 },
+        { q: 'Qu’est-ce que Leo avait sous-estimé ?', o: ['La difficulté de changer les habitudes', 'Le coût des serveurs', 'La concurrence'], a: 0 },
+        { q: 'Qu’a-t-il appris ?', o: ['À travailler seul', 'À écouter les clients', 'À dépenser moins'], a: 1 },
+      ],
+    },
+  ],
+  C2: [
+    {
+      id: 'st-en-c2-lighthouse', title: 'Le gardien du phare', icon: '🗼',
+      lines: [
+        ['For forty years, Angus kept the lighthouse on a remote Scottish island.', 'Pendant quarante ans, Angus a gardé le phare d’une île écossaise isolée.'],
+        ['When the light was automated, his job was rendered obsolete overnight.', 'Quand la lumière a été automatisée, son métier est devenu obsolète du jour au lendemain.'],
+        ['Rather than leave the island, he chose to stay on as its only resident.', 'Plutôt que de quitter l’île, il a choisi d’y rester, seul habitant.'],
+        ['Visitors who expected a bitter old man were taken aback by his good humour.', 'Les visiteurs qui s’attendaient à un vieil homme aigri étaient surpris par sa bonne humeur.'],
+        ['“The machine does the work,” he would say, “but someone has to keep it company.”', '« La machine fait le travail, disait-il, mais il faut bien que quelqu’un lui tienne compagnie. »'],
+        ['He spent his days recording the birds and the shifting moods of the sea.', 'Il passait ses journées à noter les oiseaux et les humeurs changeantes de la mer.'],
+        ['His notebooks, published after his death, became an unexpected bestseller.', 'Ses carnets, publiés après sa mort, sont devenus un best-seller inattendu.'],
+        ['Few have written so tenderly about solitude without ever sounding lonely.', 'Rares sont ceux qui ont écrit avec autant de tendresse sur la solitude sans jamais paraître seuls.'],
+      ],
+      questions: [
+        { q: 'Pourquoi le métier d’Angus a-t-il disparu ?', o: ['Le phare a fermé', 'La lumière a été automatisée', 'Il est tombé malade'], a: 1 },
+        { q: 'Qu’est-ce qui surprenait les visiteurs ?', o: ['Sa bonne humeur', 'Sa richesse', 'Son silence'], a: 0 },
+        { q: 'Que sont devenus ses carnets ?', o: ['Ils ont été perdus', 'Un best-seller', 'Un film'], a: 1 },
+      ],
+    },
+    {
+      id: 'st-en-c2-translator', title: 'La traductrice', icon: '📖',
+      lines: [
+        ['Elena had spent a decade translating novels, yet she rarely saw her name on a cover.', 'Elena traduisait des romans depuis dix ans, mais voyait rarement son nom sur une couverture.'],
+        ['Her work, she liked to say, was successful precisely when nobody noticed it.', 'Son travail, aimait-elle dire, réussissait justement quand personne ne le remarquait.'],
+        ['One book, however, tested her patience like no other.', 'Un livre, pourtant, a mis sa patience à l’épreuve comme aucun autre.'],
+        ['Its author relied heavily on puns that simply had no equivalent.', 'Son auteur s’appuyait énormément sur des jeux de mots qui n’avaient tout simplement pas d’équivalent.'],
+        ['Instead of translating them word for word, she invented new jokes in the same spirit.', 'Au lieu de les traduire mot à mot, elle a inventé de nouvelles blagues dans le même esprit.'],
+        ['Some critics accused her of taking liberties with the original.', 'Certains critiques l’ont accusée de prendre des libertés avec l’original.'],
+        ['The author, on the other hand, declared that her version was funnier than his own.', 'L’auteur, en revanche, a déclaré que sa version était plus drôle que la sienne.'],
+        ['Since then, her name has appeared on the front cover.', 'Depuis, son nom figure sur la couverture.'],
+      ],
+      questions: [
+        { q: 'Selon Elena, quand une traduction est-elle réussie ?', o: ['Quand elle est littérale', 'Quand personne ne la remarque', 'Quand elle est plus longue'], a: 1 },
+        { q: 'Quelle difficulté posait ce livre ?', o: ['Des jeux de mots sans équivalent', 'Un vocabulaire technique', 'Un style très long'], a: 0 },
+        { q: 'Comment a réagi l’auteur ?', o: ['Il était furieux', 'Il trouvait sa version plus drôle', 'Il a refusé la traduction'], a: 1 },
+      ],
+    },
+  ],
+}

@@ -6,6 +6,12 @@
   "text": "red"
  },
  {
+  "key": "00067577c04a98",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "En ella le contaba su decisión de emigrar a Argentina."
+ },
+ {
   "key": "000922af815926",
   "voice": "ef_dora",
   "lang": "es",
@@ -190,6 +196,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "No sooner had I sat down than the phone rang."
+ },
+ {
+  "key": "0043f3a8320d29",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He is very happy in London."
  },
  {
   "key": "0045201c983dda",
@@ -678,10 +690,22 @@
   "text": "Puedes descargar la aplicación gratis."
  },
  {
+  "key": "00ca9e38f1c3b8",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "La llamé por teléfono y me explicó la receta."
+ },
+ {
   "key": "00cb3dedb0eca2",
   "voice": "ef_dora",
   "lang": "es",
   "text": "Se lo explico mañana."
+ },
+ {
+  "key": "00cc78612c721e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The garden has since become a place where people of all ages meet."
  },
  {
   "key": "00ce3e5655cea2",
@@ -1368,6 +1392,12 @@
   "text": "Tampoco hay que exagerar."
  },
  {
+  "key": "01c96473577e8f",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Mis amigos se rieron mucho."
+ },
+ {
   "key": "01c9e8658b470d",
   "voice": "ef_dora",
   "lang": "es",
@@ -1390,6 +1420,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I’m from Lyon, in France."
+ },
+ {
+  "key": "01d15d8af52f6f",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "—Un café con leche y una tostada, por favor."
  },
  {
   "key": "01d2860c6276dd",
@@ -2028,6 +2064,12 @@
   "text": "He has worked here since March."
  },
  {
+  "key": "02a7bad6d61387",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My mum laughed a lot when she tried it."
+ },
+ {
   "key": "02aad0e2dd89d7",
   "voice": "af_heart",
   "lang": "en-us",
@@ -2268,6 +2310,12 @@
   "text": "Me parece lógico que estén cansados después del viaje."
  },
  {
+  "key": "03026fbcb57651",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He learnt to listen to customers rather than to his own assumptions."
+ },
+ {
   "key": "0304221d3c8cc1",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -2298,10 +2346,22 @@
   "text": "Mañana (yo) voy a visitar a mi abuela."
  },
  {
+  "key": "030d76b7a2cc3b",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Su trabajo, decía, estaba bien hecho precisamente cuando nadie lo notaba."
+ },
+ {
   "key": "030d9f81b00659",
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "If it lasts more than a week, come back and see me."
+ },
+ {
+  "key": "030eb452e6dc1c",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Lucía busca en la calle y en el parque."
  },
  {
   "key": "030ef39a8a5b0a",
@@ -2376,6 +2436,12 @@
   "text": "I have lived in Paris since 2019."
  },
  {
+  "key": "0320b9116d7ae1",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Cuando automatizaron la luz, su oficio quedó obsoleto de la noche a la mañana."
+ },
+ {
   "key": "0321ac8e913f55",
   "voice": "af_heart",
   "lang": "en-us",
@@ -2410,6 +2476,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I love the city, whereas my partner prefers the countryside."
+ },
+ {
+  "key": "032e00b1ddcaee",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "“The machine does the work,” he would say, “but someone has to keep it company.”"
  },
  {
   "key": "032fe313b47a33",
@@ -2452,6 +2524,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "The black cat ran under the bus."
+ },
+ {
+  "key": "033b6f749432b8",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "En menos de un año, la empresa se quedó sin dinero."
  },
  {
   "key": "03402bcd0bc14d",
@@ -2772,6 +2850,12 @@
   "text": "la salida"
  },
  {
+  "key": "03a1399f851653",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Al principio, solo dos personas se apuntaron."
+ },
+ {
   "key": "03a3f3318dc2b7",
   "voice": "ef_dora",
   "lang": "es",
@@ -2934,6 +3018,12 @@
   "text": "cold"
  },
  {
+  "key": "03d37bf872b0a7",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The author, on the other hand, declared that her version was funnier than his own."
+ },
+ {
   "key": "03d4a426a64a4c",
   "voice": "ef_dora",
   "lang": "es",
@@ -3030,6 +3120,12 @@
   "text": "sheep"
  },
  {
+  "key": "03e757ece9bcc0",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "If she hadn’t taken that first step, none of this would have happened."
+ },
+ {
   "key": "03e91e34900512",
   "voice": "ef_dora",
   "lang": "es",
@@ -3112,6 +3208,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Last weekend we went to the seaside, but it was raining all day."
+ },
+ {
+  "key": "03fd38d560197e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I wanted to make a chocolate cake for her."
  },
  {
   "key": "03fdfd122921b9",
@@ -3504,6 +3606,12 @@
   "text": "I would like to apply for this position."
  },
  {
+  "key": "04764428fe73e3",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The concert finished late, at eleven o’clock."
+ },
+ {
   "key": "0479475a36a7bc",
   "voice": "af_heart",
   "lang": "en-us",
@@ -3558,6 +3666,12 @@
   "text": "I’m sorry to hear that. I thought the engineer had fixed it last month."
  },
  {
+  "key": "0480c17d45fefb",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The waitress smiles and says, “That’s three pounds.”"
+ },
+ {
   "key": "0486be01786e16",
   "voice": "af_heart",
   "lang": "en-us",
@@ -3598,6 +3712,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "el ruido"
+ },
+ {
+  "key": "0494202b83e6f0",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Now I leave my phone in another room every evening."
  },
  {
   "key": "0494a39eae2e83",
@@ -3664,6 +3784,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "My mother and father like the weather there."
+ },
+ {
+  "key": "04abcca0a18808",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "For forty years, Angus kept the lighthouse on a remote Scottish island."
  },
  {
   "key": "04ae06567d3d59",
@@ -3810,6 +3936,12 @@
   "text": "run out of"
  },
  {
+  "key": "04ec535db24a1e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "His name is Pepper."
+ },
+ {
   "key": "04efa6d3cfe785",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -3874,6 +4006,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "No sooner had we arrived than it started to rain."
+ },
+ {
+  "key": "0505a8de110406",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "When the light was automated, his job was rendered obsolete overnight."
  },
  {
   "key": "05069a635b99cb",
@@ -4018,6 +4156,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "There is a bakery near my flat."
+ },
+ {
+  "key": "053af694b417fb",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Tom sits next to the window."
  },
  {
   "key": "053c85993e51b3",
@@ -4356,6 +4500,12 @@
   "text": "If it rains tomorrow, we will stay at home."
  },
  {
+  "key": "05ad68b8c812b3",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He says that the secret is not talent, but regular practice."
+ },
+ {
   "key": "05add45dcbfb4a",
   "voice": "af_heart",
   "lang": "en-us",
@@ -4590,6 +4740,12 @@
   "text": "recycle"
  },
  {
+  "key": "0608ddb9709b10",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Ahora el huerto es un lugar donde se reúnen jóvenes y mayores."
+ },
+ {
   "key": "060da5f21046bc",
   "voice": "af_heart",
   "lang": "en-us",
@@ -4710,6 +4866,12 @@
   "text": "replace"
  },
  {
+  "key": "062bade6f5bfba",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Siempre se había preguntado por qué nadie hablaba de su tía abuela."
+ },
+ {
   "key": "062d79dd9d2ca5",
   "voice": "ef_dora",
   "lang": "es",
@@ -4728,10 +4890,22 @@
   "text": "bird"
  },
  {
+  "key": "062f9aa83d8c09",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Una semana después, Javier empezó a trabajar allí."
+ },
+ {
   "key": "062fe6496d7ee8",
   "voice": "ef_dora",
   "lang": "es",
   "text": "Buenos días. ¿En qué puedo ayudarle?"
+ },
+ {
+  "key": "0630b4ca174c96",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "La había escrito en 1955 una joven a su hermana."
  },
  {
   "key": "063255df7b1f82",
@@ -4764,10 +4938,28 @@
   "text": "¿Tú qué opinas?"
  },
  {
+  "key": "063d8e042d1471",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He arrived on time, but his shirt was wet with rain."
+ },
+ {
   "key": "063f9095f35fcb",
   "voice": "ef_dora",
   "lang": "es",
   "text": "Este examen es pan comido."
+ },
+ {
+  "key": "063fc487adf1d6",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "After two years, he travelled alone to Seville."
+ },
+ {
+  "key": "06447aefd7165f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "In the end, we went to a bakery together."
  },
  {
   "key": "064b9b1126eded",
@@ -5152,6 +5344,12 @@
   "voice": "bm_george",
   "lang": "en-gb",
   "text": "That’s three pounds fifty."
+ },
+ {
+  "key": "06ac5d78a1c09d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The cake looked beautiful, but it tasted terrible."
  },
  {
   "key": "06ac8d8c7d2e93",
@@ -5658,6 +5856,12 @@
   "text": "We rented a car in Scotland."
  },
  {
+  "key": "0752f9f0529c60",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Visitors who expected a bitter old man were taken aback by his good humour."
+ },
+ {
   "key": "0753522a783be4",
   "voice": "af_heart",
   "lang": "en-us",
@@ -5712,10 +5916,22 @@
   "text": "He olvidado las llaves."
  },
  {
+  "key": "0769faf1e5e08f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Few have written so tenderly about solitude without ever sounding lonely."
+ },
+ {
   "key": "076b43f7c610f3",
   "voice": "ef_dora",
   "lang": "es",
   "text": "huelga"
+ },
+ {
+  "key": "076d37f594a1aa",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Consiguió pedir en los restaurantes, preguntar por las calles e incluso hacer amigos."
  },
  {
   "key": "076fd5eaf91675",
@@ -5794,6 +6010,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "The minister equivocated when asked about the budget."
+ },
+ {
+  "key": "0786e40510117e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Then she saw a girl from the concert."
  },
  {
   "key": "0787881fac04df",
@@ -6006,6 +6228,12 @@
   "text": "el fin de semana"
  },
  {
+  "key": "07d74dd9ebdebc",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She ran to the station, but she missed the last train."
+ },
+ {
   "key": "07d8f19621025c",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -6166,6 +6394,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "went"
+ },
+ {
+  "key": "0808f7b861cfdd",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Jugaba en la plaza con los otros niños hasta muy tarde."
  },
  {
   "key": "080b951380674e",
@@ -6450,6 +6684,12 @@
   "text": "The shop is open from Monday to Friday."
  },
  {
+  "key": "08547c7f59be28",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Compraron los billetes por internet."
+ },
+ {
   "key": "08558c3a64d328",
   "voice": "ef_dora",
   "lang": "es",
@@ -6636,6 +6876,12 @@
   "text": "No por mucho madrugar amanece más temprano."
  },
  {
+  "key": "0892655d628d19",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Pero en la plaza encontró a su amiga de la infancia."
+ },
+ {
   "key": "0894880737cf7f",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -6724,6 +6970,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Quítate los zapatos, por favor."
+ },
+ {
+  "key": "08b50bbe3597cf",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Tom is in London for a week."
  },
  {
   "key": "08b68d72ffd14a",
@@ -6876,6 +7128,12 @@
   "text": "Mañana no curro, ¡qué guay!"
  },
  {
+  "key": "08d1ed2239c4c3",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Seventy years later, it finally reached the family it was meant for."
+ },
+ {
   "key": "08d7d6d9ee8538",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -6886,6 +7144,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Es mi cumpleaños y voy a hacer una cena en casa con unos amigos."
+ },
+ {
+  "key": "08d9df9612ab61",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "But as soon as the first tomatoes appeared, others became curious."
  },
  {
   "key": "08e1f61a21a681",
@@ -7012,6 +7276,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "children"
+ },
+ {
+  "key": "0901cc3278786c",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Aprendió a escuchar a los clientes en lugar de a sus propias suposiciones."
  },
  {
   "key": "09024ed7f4ec2e",
@@ -7146,6 +7416,12 @@
   "text": "No, antibiotics don’t work against viruses. Rest, drink plenty of water and take paracetamol if you need it."
  },
  {
+  "key": "09358bcc503025",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I had to buy a paper map to find my way around."
+ },
+ {
   "key": "0937157adb910a",
   "voice": "af_heart",
   "lang": "en-us",
@@ -7170,6 +7446,12 @@
   "text": "tired"
  },
  {
+  "key": "093fb6fbb977af",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The manager laughed and said she cycled to work too."
+ },
+ {
   "key": "094221a4ae12d2",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -7186,6 +7468,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "together"
+ },
+ {
+  "key": "094fa3246775ae",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Le dijo que valoraba mucho que hubiera venido a pesar de todo."
  },
  {
   "key": "0954f2c4d69fe8",
@@ -7216,6 +7504,12 @@
   "voice": "am_michael",
   "lang": "en-us",
   "text": "It’s a legitimate concern, but I’d argue it says more about how we assess students than about the technology itself."
+ },
+ {
+  "key": "095a6cb406b444",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "El domingo invité a mis amigos a comer."
  },
  {
   "key": "095b2cb52c5710",
@@ -7332,6 +7626,12 @@
   "text": "Every cloud has a silver lining."
  },
  {
+  "key": "09875946cabbc8",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Todas las mañanas, Toby y Lucía van al parque."
+ },
+ {
   "key": "0987b6593bf40b",
   "voice": "af_heart",
   "lang": "en-us",
@@ -7414,6 +7714,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Just do your best."
+ },
+ {
+  "key": "09aa9bf927c1f9",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "But I forgot to add the sugar!"
  },
  {
   "key": "09adb84e250879",
@@ -7608,6 +7914,12 @@
   "text": "It hasn’t been working properly for over a week."
  },
  {
+  "key": "0a0f5180bc7c64",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Algunos críticos la acusaron de tomarse demasiadas libertades."
+ },
+ {
   "key": "0a11ba38606d0a",
   "voice": "af_heart",
   "lang": "en-us",
@@ -7746,6 +8058,12 @@
   "text": "Thanks a lot. Have a good evening!"
  },
  {
+  "key": "0a444e39a5f6fa",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Raúl reconoce que había subestimado lo difícil que es cambiar las costumbres de la gente."
+ },
+ {
   "key": "0a4527dd2446c3",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -7818,6 +8136,12 @@
   "text": "Tío, ¿dónde estabas?"
  },
  {
+  "key": "0a5893578eb708",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Al final, pedimos unas pizzas."
+ },
+ {
   "key": "0a5a6b95681e66",
   "voice": "ef_dora",
   "lang": "es",
@@ -7858,6 +8182,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "España"
+ },
+ {
+  "key": "0a623f950ad98e",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Durante la reforma de una casa antigua en Salamanca, un albañil encontró una carta escondida en la pared."
  },
  {
   "key": "0a62857c8e5ac5",
@@ -7906,6 +8236,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "healthy"
+ },
+ {
+  "key": "0a6ff2f6ce43dd",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He goes into a small café near the station."
  },
  {
   "key": "0a70001959d0f9",
@@ -7972,6 +8308,12 @@
   "voice": "bm_george",
   "lang": "en-gb",
   "text": "Sure, the more the merrier!"
+ },
+ {
+  "key": "0a8746533df9ef",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Pero hablé demasiado con mis amigos y se me quemó el arroz."
  },
  {
   "key": "0a88475b3f3a10",
@@ -8208,6 +8550,12 @@
   "text": "Yes. These paracetamol tablets are good. Are you taking any other medicine?"
  },
  {
+  "key": "0ad602e7b47b5d",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Cuando Irene se mudó a Valencia, no conocía a ninguno de sus vecinos."
+ },
+ {
   "key": "0ad7b7c8963b38",
   "voice": "ef_dora",
   "lang": "es",
@@ -8290,6 +8638,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "deadline"
+ },
+ {
+  "key": "0af1f94ae2c118",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "At first, only two people turned up to help."
  },
  {
   "key": "0af2d40bc1b1b2",
@@ -8580,6 +8934,12 @@
   "text": "compelling"
  },
  {
+  "key": "0b5072edff26ea",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "De haber triunfado a la primera, quizá nunca habría aprendido tanto."
+ },
+ {
   "key": "0b513d88e75df2",
   "voice": "ef_dora",
   "lang": "es",
@@ -8614,6 +8974,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Bear in mind that the shop closes early on Sundays."
+ },
+ {
+  "key": "0b5c1667f6d60d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Her work, she liked to say, was successful precisely when nobody noticed it."
  },
  {
   "key": "0b5deb3d97e876",
@@ -8734,6 +9100,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I'm tired, I need to sleep."
+ },
+ {
+  "key": "0b930898f892d7",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He watches the red buses in the street."
  },
  {
   "key": "0b974b3c69e0a3",
@@ -8872,6 +9244,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Gracias. Me temo que hay una abolladura en la puerta trasera; tendremos que cobrarle doscientos euros."
+ },
+ {
+  "key": "0bc56565088209",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Pierre mira a la gente en la calle."
  },
  {
   "key": "0bc63674700a13",
@@ -9138,6 +9516,12 @@
   "text": "Si hablara mejor inglés, buscaría trabajo en Londres."
  },
  {
+  "key": "0c31da45f91fd1",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "On the morning of the interview, his alarm didn’t go off."
+ },
+ {
   "key": "0c31f11ffac64e",
   "voice": "bm_george",
   "lang": "en-gb",
@@ -9186,6 +9570,12 @@
   "text": "We’d be delighted to offer you the position, Mathieu, with a starting salary of fifty-two thousand."
  },
  {
+  "key": "0c416f70f37ff0",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "El autor recurría constantemente a juegos de palabras sin equivalente posible."
+ },
+ {
   "key": "0c41cc51fb87c7",
   "voice": "ef_dora",
   "lang": "es",
@@ -9202,6 +9592,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Busco un trabajo para el verano."
+ },
+ {
+  "key": "0c44ad17b18366",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Hacía meses que Javier buscaba trabajo."
  },
  {
   "key": "0c46124ce3235a",
@@ -9570,6 +9966,12 @@
   "text": "den"
  },
  {
+  "key": "0cb0201b7c948f",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "A pesar de las buenas críticas, apenas nadie la utilizaba."
+ },
+ {
   "key": "0cb4d82bfe0909",
   "voice": "ef_dora",
   "lang": "es",
@@ -9598,6 +10000,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "We often take clean water for granted."
+ },
+ {
+  "key": "0cca7a70917f46",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Se llama Toby y es marrón."
  },
  {
   "key": "0ccc3a6b048810",
@@ -9670,6 +10078,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I’d like the fish as a main course."
+ },
+ {
+  "key": "0cd9d188704e73",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "After months of research, they found the sister’s granddaughter."
  },
  {
   "key": "0cdac6d363bf16",
@@ -9840,6 +10254,12 @@
   "text": "essential"
  },
  {
+  "key": "0d1200a6612f35",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I kept reaching into my pocket for it."
+ },
+ {
   "key": "0d1327e30d2238",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -9856,6 +10276,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "¿Qué tienen de postre?"
+ },
+ {
+  "key": "0d1984c91daaef",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "El hotel estaba cerrado y no sabían qué hacer."
  },
  {
   "key": "0d1b5d2a5d4120",
@@ -10038,6 +10464,12 @@
   "text": "Ese coche cuesta un ojo de la cara."
  },
  {
+  "key": "0d5f5b790d44b4",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "“A hot chocolate, please,” he says."
+ },
+ {
   "key": "0d64848166b716",
   "voice": "ef_dora",
   "lang": "es",
@@ -10074,6 +10506,12 @@
   "text": "manifestación"
  },
  {
+  "key": "0d66a318388b26",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "His second company, built on that lesson, is now thriving."
+ },
+ {
   "key": "0d6d6646665cb2",
   "voice": "af_heart",
   "lang": "en-us",
@@ -10096,6 +10534,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Under no circumstances should you open this door."
+ },
+ {
+  "key": "0d72343bb5f4af",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Si Irene no hubiera dado el primer paso, nada de esto habría ocurrido."
  },
  {
   "key": "0d73a853e57e77",
@@ -10620,6 +11064,12 @@
   "text": "Could I have a refund, please?"
  },
  {
+  "key": "0e180bd637f78c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "It is cold and it is raining."
+ },
+ {
   "key": "0e1968bd354c19",
   "voice": "af_heart",
   "lang": "en-us",
@@ -10702,6 +11152,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "The government is grappling with inflation."
+ },
+ {
+  "key": "0e2f11908bdb06",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "While renovating an old house, a builder found a letter hidden behind a wall."
  },
  {
   "key": "0e31fb6bdf1ba8",
@@ -10798,6 +11254,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "in the long run"
+ },
+ {
+  "key": "0e5ff601f15e5d",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Los domingos organizan comidas con lo que han cosechado."
  },
  {
   "key": "0e69213aaeefbf",
@@ -10908,6 +11370,12 @@
   "text": "They play the guitar."
  },
  {
+  "key": "0e8a918eee16fd",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Some critics accused her of taking liberties with the original."
+ },
+ {
   "key": "0e8b80d370c371",
   "voice": "af_heart",
   "lang": "en-us",
@@ -10954,6 +11422,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Pues mira, mi vecina adora los gatos y trabaja desde casa. ¿Quieres que os ponga en contacto?"
+ },
+ {
+  "key": "0e9883c55f055f",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Él no hizo caso y practicaba veinte minutos al día."
  },
  {
   "key": "0e9c1ba2d3f5f5",
@@ -11106,6 +11580,12 @@
   "text": "What if we kept most of the budget but shifted it towards the channels that actually perform, like social media?"
  },
  {
+  "key": "0ec9f6b62f0d75",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Pero en cuanto salieron los primeros tomates, todos quisieron participar."
+ },
+ {
   "key": "0ecd5e795ed10c",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -11206,6 +11686,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Mejor no digas nada: en boca cerrada no entran moscas."
+ },
+ {
+  "key": "0ee6e11834d7cd",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Pero el día del viaje, el tren salió con dos horas de retraso."
  },
  {
   "key": "0ee77639284c6f",
@@ -11346,6 +11832,12 @@
   "text": "This evening at seven. We can deliver it to your hotel tonight."
  },
  {
+  "key": "0f1f4e094c815a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He woke up twenty minutes before the meeting."
+ },
+ {
   "key": "0f1fa3b905799c",
   "voice": "ef_dora",
   "lang": "es",
@@ -11434,6 +11926,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "quieras o no"
+ },
+ {
+  "key": "0f3c15225a2434",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Lejos de marcharse, decidió quedarse como único habitante de la isla."
  },
  {
   "key": "0f3cbffd35340b",
@@ -11550,6 +12048,12 @@
   "text": "That would be a lifesaver. Thanks for being so straight with me."
  },
  {
+  "key": "0f57707f7efa2b",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Quería hacer una paella como la de mi abuela."
+ },
+ {
   "key": "0f57e53d453b13",
   "voice": "af_heart",
   "lang": "en-us",
@@ -11578,6 +12082,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Te lo presto con tal de que me lo devuelvas."
+ },
+ {
+  "key": "0f5e20e3139aae",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Looking back, he regards the failure as the most valuable lesson of his career."
  },
  {
   "key": "0f60f7c5c1f4fa",
@@ -11814,6 +12324,12 @@
   "text": "La batería está casi vacía."
  },
  {
+  "key": "0fa36e93e3ee11",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Elena llevaba diez años traduciendo novelas y rara vez veía su nombre en la portada."
+ },
+ {
   "key": "0fa3bd638b6c69",
   "voice": "af_heart",
   "lang": "en-us",
@@ -11890,6 +12406,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "iː"
+ },
+ {
+  "key": "0fb9aeebbbe162",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She said it was her best birthday ever."
  },
  {
   "key": "0fbaa29850fc27",
@@ -11994,10 +12516,22 @@
   "text": "That sounds great!"
  },
  {
+  "key": "0fd0c4d997bc3e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Today, they are best friends."
+ },
+ {
   "key": "0fd0e6574d840e",
   "voice": "ef_dora",
   "lang": "es",
   "text": "está claro"
+ },
+ {
+  "key": "0fd2504a7f8e22",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Llegaron a Granada a las tres de la mañana."
  },
  {
   "key": "0fd2886f265e1f",
@@ -12028,6 +12562,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I try to reduce my waste."
+ },
+ {
+  "key": "0fde3cd2e77ad3",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Está muy triste."
  },
  {
   "key": "0fde550f4fc99f",
@@ -12456,6 +12996,12 @@
   "text": "breakthrough"
  },
  {
+  "key": "105dafa6e32659",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "It had been written in 1952 by a young woman to her sister."
+ },
+ {
   "key": "105e6f108004e8",
   "voice": "em_alex",
   "lang": "es",
@@ -12666,6 +13212,12 @@
   "text": "Me habría gustado que vinieras a la fiesta."
  },
  {
+  "key": "10a2a3a34704ed",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He watched cartoons in Spanish, which made us laugh."
+ },
+ {
   "key": "10a595f936de78",
   "voice": "ef_dora",
   "lang": "es",
@@ -12744,6 +13296,12 @@
   "text": "carro"
  },
  {
+  "key": "10b9e430e71596",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Entra en un bar cerca de la Puerta del Sol."
+ },
+ {
   "key": "10bc067d4cf658",
   "voice": "ef_dora",
   "lang": "es",
@@ -12778,6 +13336,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "He shouldn't have told her; now she’s upset."
+ },
+ {
+  "key": "10ca4e95fc9c7b",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Hace sol y hace calor."
  },
  {
   "key": "10cac53e63aa17",
@@ -12820,6 +13384,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "aprovechar"
+ },
+ {
+  "key": "10ddd2a1c237d0",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Three years ago, Leo launched an app that was supposed to change the way people shop."
  },
  {
   "key": "10e1e9bb3fd698",
@@ -12882,6 +13452,12 @@
   "text": "la playa"
  },
  {
+  "key": "10f7b492734efd",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Mi abuelo empezó a estudiar inglés cuando se jubiló."
+ },
+ {
   "key": "10fa7825ce7793",
   "voice": "af_heart",
   "lang": "en-us",
@@ -12928,6 +13504,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "He eventually found a job."
+ },
+ {
+  "key": "1109c63a6a2931",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Desde entonces, su nombre aparece en la portada."
  },
  {
   "key": "110dca3796fdd0",
@@ -13080,6 +13662,12 @@
   "text": "bear in mind"
  },
  {
+  "key": "112ba5e79660f3",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Tras meses de investigación, dieron con la nieta de la hermana."
+ },
+ {
   "key": "112ce272dd72d9",
   "voice": "af_heart",
   "lang": "en-us",
@@ -13170,6 +13758,12 @@
   "text": "Si no da guerra, te lo prometo. Se pasa el día durmiendo."
  },
  {
+  "key": "114100eb01fba0",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Un libro, sin embargo, la puso a prueba como ningún otro."
+ },
+ {
   "key": "11419dffed8e1e",
   "voice": "ef_dora",
   "lang": "es",
@@ -13254,6 +13848,18 @@
   "text": "The locals were incredibly welcoming."
  },
  {
+  "key": "115e50525684be",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Intrigued, the owners of the house decided to trace the family."
+ },
+ {
+  "key": "115fdb48cbf4ee",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Every morning, Pepper sleeps on the sofa."
+ },
+ {
   "key": "1163184a3d1669",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -13282,6 +13888,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Me han enviado la talla equivocada."
+ },
+ {
+  "key": "1174489098786b",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He managed to order food, ask for directions and even make friends."
  },
  {
   "key": "1174c6deaf61f6",
@@ -13524,6 +14136,12 @@
   "text": "Me he quedado de piedra."
  },
  {
+  "key": "11c66152f27946",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "En lugar de traducirlos al pie de la letra, inventó chistes nuevos con el mismo espíritu."
+ },
+ {
   "key": "11c83ee3fcc210",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -13644,10 +14262,22 @@
   "text": "Yo prefiero el tren; mi hermano, en cambio, prefiere el coche."
  },
  {
+  "key": "11f8bec08a5809",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "El camarero es muy simpático."
+ },
+ {
   "key": "11f922cbd235ca",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "She buys fruit at the market."
+ },
+ {
+  "key": "11fe400e3b7f94",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Detrás del edificio había un solar lleno de basura."
  },
  {
   "key": "1201eea03cf3cb",
@@ -13932,6 +14562,12 @@
   "text": "Should you have any problems, please contact us."
  },
  {
+  "key": "1267246cd75116",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I read two books and called my grandparents from a landline."
+ },
+ {
   "key": "12689dc111d033",
   "voice": "af_heart",
   "lang": "en-us",
@@ -14172,6 +14808,12 @@
   "text": "consejo"
  },
  {
+  "key": "12ba285f177476",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Veía series en inglés con subtítulos, lo cual nos hacía mucha gracia."
+ },
+ {
   "key": "12c27442983fda",
   "voice": "ef_dora",
   "lang": "es",
@@ -14244,10 +14886,22 @@
   "text": "They cut costs, thereby saving jobs."
  },
  {
+  "key": "12ed8e7bd99c24",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Then she opens her bag."
+ },
+ {
   "key": "12ee0bec4e0b07",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I am having a party next Friday."
+ },
+ {
+  "key": "12eef63a8ce379",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "By the end of the summer, more than twenty families were involved."
  },
  {
   "key": "12f2cb4f30ae19",
@@ -14538,6 +15192,12 @@
   "text": "En invierno hace mucho frío."
  },
  {
+  "key": "135f5c3c6edaba",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Finally, a small design company invited him for an interview."
+ },
+ {
   "key": "1360ed6ecd513e",
   "voice": "af_heart",
   "lang": "en-us",
@@ -14604,6 +15264,12 @@
   "text": "Yes, here it is. Could I exchange it for a larger size?"
  },
  {
+  "key": "137586c846e6f4",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Pepper is in the bag, and he is happy!"
+ },
+ {
   "key": "137cc6a4dba36b",
   "voice": "af_heart",
   "lang": "en-us",
@@ -14656,6 +15322,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Rents have risen sharply in recent years."
+ },
+ {
+  "key": "138cb7ae014ee7",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Propuso convertirlo en un huerto compartido."
  },
  {
   "key": "138e911b846b86",
@@ -14776,6 +15448,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "cana"
+ },
+ {
+  "key": "13a5aaac4243c0",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Esa mañana llovía muchísimo y el metro no funcionaba."
  },
  {
   "key": "13a67f035e4e16",
@@ -15006,6 +15684,18 @@
   "text": "early"
  },
  {
+  "key": "13f0d2fc2dd45f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The first day was really difficult."
+ },
+ {
+  "key": "13f6a559491dcc",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "One day, Pepper is not on the sofa."
+ },
+ {
   "key": "13f7409c1434eb",
   "voice": "ef_dora",
   "lang": "es",
@@ -15132,6 +15822,12 @@
   "text": "I would like to make a complaint."
  },
  {
+  "key": "141924f92bee2e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She didn’t have much money for a hotel."
+ },
+ {
   "key": "1420097c3d3bd9",
   "voice": "ef_dora",
   "lang": "es",
@@ -15142,6 +15838,12 @@
   "voice": "am_michael",
   "lang": "en-us",
   "text": "Of course. I apologise for the confusion. I’ll update the form now."
+ },
+ {
+  "key": "1421e90491f996",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Hace tres años, Raúl lanzó una aplicación que iba a revolucionar la manera de reservar restaurantes."
  },
  {
   "key": "14238fb0a1e165",
@@ -15222,6 +15924,12 @@
   "text": "road"
  },
  {
+  "key": "143bfe9196f108",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "«La máquina hace el trabajo», solía decir, «pero alguien tiene que hacerle compañía»."
+ },
+ {
   "key": "143fd8e7e36fd4",
   "voice": "af_heart",
   "lang": "en-us",
@@ -15256,6 +15964,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "We explored a cave by the sea."
+ },
+ {
+  "key": "14543e49e541be",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "My grandfather started learning Spanish when he retired."
  },
  {
   "key": "145707bd33e50d",
@@ -15366,10 +16080,22 @@
   "text": "The deadline is next Friday."
  },
  {
+  "key": "1479b3c7d99080",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Un día, Toby no está en casa."
+ },
+ {
   "key": "147bebb029691a",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "She could have warned us."
+ },
+ {
+  "key": "147bfcecb554f3",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Hablaron durante horas, como si el tiempo no hubiera pasado."
  },
  {
   "key": "147db66c67a390",
@@ -15502,6 +16228,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "No estoy del todo de acuerdo contigo."
+ },
+ {
+  "key": "14abb50514ba2e",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Intrigados, los dueños decidieron buscar a la familia."
  },
  {
   "key": "14ad4b6d779d02",
@@ -15798,6 +16530,12 @@
   "text": "El ayuntamiento está en la plaza."
  },
  {
+  "key": "14fcf747f94f7d",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Pasaba los días anotando el vuelo de las gaviotas y los caprichos del mar."
+ },
+ {
   "key": "14fd034b6a312c",
   "voice": "af_heart",
   "lang": "en-us",
@@ -15832,6 +16570,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "No creo que sea una buena idea."
+ },
+ {
+  "key": "150666c0f59ca5",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She is very sad."
  },
  {
   "key": "15091988ec5b1b",
@@ -15960,6 +16704,12 @@
   "text": "The exam was a piece of cake."
  },
  {
+  "key": "152f145dc9642e",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Elena had spent a decade translating novels, yet she rarely saw her name on a cover."
+ },
+ {
   "key": "15301370987420",
   "voice": "af_heart",
   "lang": "en-us",
@@ -15976,6 +16726,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "I’m still on the fence about the offer."
+ },
+ {
+  "key": "153cbe78ea18df",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Last Friday, Sara went to a concert in Manchester."
  },
  {
   "key": "153e0ea9e51f82",
@@ -16056,6 +16812,12 @@
   "text": "arrepentirse"
  },
  {
+  "key": "1557deeb743702",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Estaba seguro de que no le darían el puesto."
+ },
+ {
   "key": "1558c1ff9d474d",
   "voice": "af_heart",
   "lang": "en-us",
@@ -16072,6 +16834,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "Actually, I prefer tea."
+ },
+ {
+  "key": "1559e44d0e1704",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Daniel had been looking for a job for months."
  },
  {
   "key": "155a2fd886778a",
@@ -16174,6 +16942,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "cut"
+ },
+ {
+  "key": "15756ed3692091",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "His notebooks, published after his death, became an unexpected bestseller."
  },
  {
   "key": "157bf03bec0d1b",
@@ -16386,6 +17160,12 @@
   "text": "I am too ill to go to work."
  },
  {
+  "key": "15caa2f14710c6",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Pierre está en Madrid de vacaciones."
+ },
+ {
   "key": "15cab825c24597",
   "voice": "ef_dora",
   "lang": "es",
@@ -16450,6 +17230,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "Could you tell me how to get to the station, please?"
+ },
+ {
+  "key": "15de4acdacc066",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Pocos han escrito sobre la soledad con tanta ternura sin sonar nunca solos."
  },
  {
   "key": "15dfbdff9015e0",
@@ -16624,6 +17410,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Hay un matiz importante entre las dos posturas."
+ },
+ {
+  "key": "16094d2ca3e53b",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She had always wondered why her great-aunt had never been mentioned."
  },
  {
   "key": "160a31bbe7b3c8",
@@ -16842,6 +17634,12 @@
   "text": "I’m sorry to hear that. I thought the engineer had fixed it last month."
  },
  {
+  "key": "1642a7dad57eb8",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "One book, however, tested her patience like no other."
+ },
+ {
   "key": "164a2b42d470d3",
   "voice": "ef_dora",
   "lang": "es",
@@ -16992,6 +17790,12 @@
   "text": "Gracias por invitarme."
  },
  {
+  "key": "16847832849641",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Instead of translating them word for word, she invented new jokes in the same spirit."
+ },
+ {
   "key": "16884bea844f51",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -17002,6 +17806,12 @@
   "voice": "af_bella",
   "lang": "en-us",
   "text": "No more than eight in twenty-four hours."
+ },
+ {
+  "key": "168c0a7494ab13",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I followed a recipe on the internet."
  },
  {
   "key": "168d4040fbbcd2",
@@ -17106,6 +17916,12 @@
   "text": "pudiera"
  },
  {
+  "key": "16b31060c6fb57",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Since then, her name has appeared on the front cover."
+ },
+ {
   "key": "16b5dd6983b21b",
   "voice": "ef_dora",
   "lang": "es",
@@ -17166,6 +17982,12 @@
   "text": "platform"
  },
  {
+  "key": "16d1fc4e6f32d3",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "In it, she described her decision to emigrate to Canada."
+ },
+ {
   "key": "16d298a3984838",
   "voice": "af_heart",
   "lang": "en-us",
@@ -17206,6 +18028,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I was watching TV when the phone rang."
+ },
+ {
+  "key": "16efcbe06fa557",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He spent his days recording the birds and the shifting moods of the sea."
  },
  {
   "key": "16f086f0653a38",
@@ -17250,10 +18078,22 @@
   "text": "So I trust the charge will be dropped?"
  },
  {
+  "key": "170138ce35054a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "I also slept much better than usual."
+ },
+ {
   "key": "1702fe590e6664",
   "voice": "ef_dora",
   "lang": "es",
   "text": "Mi nuevo trabajo es mejor que el anterior."
+ },
+ {
+  "key": "1703016f2e3754",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Quienes esperaban encontrar a un anciano amargado se quedaban de piedra ante su buen humor."
  },
  {
   "key": "1703ee3af73ab7",
@@ -17700,6 +18540,12 @@
   "text": "Don’t stare at people, it’s rude."
  },
  {
+  "key": "178f8eff6e5faa",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "But after three days, I started to feel calmer."
+ },
+ {
   "key": "17904528849328",
   "voice": "ef_dora",
   "lang": "es",
@@ -17772,6 +18618,12 @@
   "text": "near"
  },
  {
+  "key": "17a56ecdd2690a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "She suggested turning it into a shared garden."
+ },
+ {
   "key": "17a9083f0ff5b2",
   "voice": "ef_dora",
   "lang": "es",
@@ -17830,6 +18682,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "With all due respect, I see it differently."
+ },
+ {
+  "key": "17c0a68e9b86fd",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Sin embargo, la directora le ofreció una toalla y un café."
  },
  {
   "key": "17c1f0de2341bb",
@@ -17938,6 +18796,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "She has a very dry sense of humour."
+ },
+ {
+  "key": "17e3ea59fd49a4",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Sus cuadernos, publicados tras su muerte, se convirtieron en un éxito inesperado."
  },
  {
   "key": "17e76583e57154",
@@ -18198,6 +19062,12 @@
   "text": "Quería pedir una cita."
  },
  {
+  "key": "184e6be67edb52",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Had his first project succeeded, he might never have learnt so much."
+ },
+ {
   "key": "18536ff0f98ad5",
   "voice": "af_heart",
   "lang": "en-us",
@@ -18324,6 +19194,12 @@
   "text": "Somos una familia grande."
  },
  {
+  "key": "187a53e29eddc8",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Está muy contento en Madrid."
+ },
+ {
   "key": "187b6ad7ff5e2a",
   "voice": "ef_dora",
   "lang": "es",
@@ -18448,6 +19324,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "Have you ever been to Canada?"
+ },
+ {
+  "key": "18a8380ccc6248",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Lucía tiene un perro pequeño."
  },
  {
   "key": "18a923f41ea989",
@@ -18666,6 +19548,12 @@
   "text": "We met ten years ago."
  },
  {
+  "key": "18ee465ac55cb8",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Last month, I decided to live without my phone for a week."
+ },
+ {
   "key": "18eeccfdcb0cc3",
   "voice": "af_heart",
   "lang": "en-us",
@@ -18682,6 +19570,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "acta"
+ },
+ {
+  "key": "18efd8e30b48fb",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "¡Toby está debajo de la mesa con un bocadillo!"
  },
  {
   "key": "18f03490fb9e51",
@@ -18738,10 +19632,22 @@
   "text": "¿Qué haces el sábado?"
  },
  {
+  "key": "190447cf2dea3a",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He ignored them and practised for twenty minutes every single day."
+ },
+ {
   "key": "190615e8230f3e",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I’m sorry to hear that. Could I see your boarding pass and baggage tag?"
+ },
+ {
+  "key": "190981cde3ce0e",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Setenta años después, por fin llegó a su destino."
  },
  {
   "key": "190c26b52c7ea2",
@@ -18900,6 +19806,12 @@
   "text": "London is bigger than Paris."
  },
  {
+  "key": "19472cedd870b2",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "He jumped on his bike and rode as fast as he could."
+ },
+ {
   "key": "194acb97f001dd",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -19012,6 +19924,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I’m calling about"
+ },
+ {
+  "key": "197a6c84cce4c5",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Fue andando y llegó completamente empapado."
  },
  {
   "key": "197b94775e8a67",
@@ -19248,6 +20166,12 @@
   "text": "Teaching students to question and verify what these tools produce. That, arguably, is the critical thinking of the future."
  },
  {
+  "key": "19bc554ccd6fea",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Rather than leave the island, he chose to stay on as its only resident."
+ },
+ {
   "key": "19bf2c199c4672",
   "voice": "af_heart",
   "lang": "en-us",
@@ -19398,6 +20322,12 @@
   "text": "This poses a serious threat to wildlife."
  },
  {
+  "key": "19efe680949db0",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "—Son tres euros con cincuenta —dice."
+ },
+ {
   "key": "19f0d32e2b7005",
   "voice": "ef_dora",
   "lang": "es",
@@ -19506,10 +20436,22 @@
   "text": "to push it back to Tuesday"
  },
  {
+  "key": "1a15fbec72720b",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Resultó que la carta nunca llegó a enviarse."
+ },
+ {
   "key": "1a191ccc332d45",
   "voice": "af_heart",
   "lang": "en-us",
   "text": "bug"
+ },
+ {
+  "key": "1a19ba247ef5d7",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The girl lived near the station and invited her home."
  },
  {
   "key": "1a1bd2486d5ea6",
@@ -19522,6 +20464,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "Can you pick me up at the station?"
+ },
+ {
+  "key": "1a1f85a264c7a7",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Fue el mejor recuerdo del viaje."
  },
  {
   "key": "1a1fd6278b0d19",
@@ -19668,6 +20616,12 @@
   "text": "if not"
  },
  {
+  "key": "1a4b09691278d0",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "La próxima vez, voy a cocinar sin hablar."
+ },
+ {
   "key": "1a4cc5c2e6c0d8",
   "voice": "ef_dora",
   "lang": "es",
@@ -19684,6 +20638,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "I am not entirely convinced."
+ },
+ {
+  "key": "1a53e90154d501",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Muchas casas estaban vacías y la escuela había cerrado."
  },
  {
   "key": "1a54ab112fb4bd",
@@ -19788,6 +20748,12 @@
   "text": "Nos ceñiríamos a los que ustedes fijen, siempre que nos avisen con un mes de antelación."
  },
  {
+  "key": "1a7243e3bbcf29",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Todo el mundo le decía que ya era demasiado mayor."
+ },
+ {
   "key": "1a780c5429385a",
   "voice": "ef_dora",
   "lang": "es",
@@ -19890,6 +20856,12 @@
   "text": "Bear in mind that prices may change."
  },
  {
+  "key": "1a96cc79d42438",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Mia looks in the kitchen and in the garden."
+ },
+ {
   "key": "1a994ad030eced",
   "voice": "ef_dora",
   "lang": "es",
@@ -19912,6 +20884,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "No en vano la llaman la ciudad de la luz."
+ },
+ {
+  "key": "1a9fb3c50bf40e",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Les preparó un chocolate caliente y hablaron hasta el amanecer."
  },
  {
   "key": "1a9fe03795f047",
@@ -20194,6 +21172,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "ciento"
+ },
+ {
+  "key": "1ae887a34cbbff",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Visto con perspectiva, considera aquel fracaso la mejor lección de su carrera."
  },
  {
   "key": "1ae8b56355826e",
@@ -20622,6 +21606,12 @@
   "text": "¿El libro? Lo tengo aquí."
  },
  {
+  "key": "1b6a78beaae3fb",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "A los dos años, viajó solo a Escocia."
+ },
+ {
   "key": "1b6bd972d3ab24",
   "voice": "af_heart",
   "lang": "en-us",
@@ -20712,6 +21702,12 @@
   "text": "I am going to stay in and relax."
  },
  {
+  "key": "1b8710a1211885",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Su segunda empresa, basada en esa lección, va viento en popa."
+ },
+ {
   "key": "1b8728c86b7306",
   "voice": "ef_dora",
   "lang": "es",
@@ -20746,6 +21742,12 @@
   "voice": "bf_emma",
   "lang": "en-gb",
   "text": "crowded"
+ },
+ {
+  "key": "1b92768d77577c",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Leo admits that he had underestimated how hard it is to change people’s habits."
  },
  {
   "key": "1b9517dbb46425",
@@ -20976,6 +21978,12 @@
   "text": "Great. I’ll give them a heads-up this afternoon."
  },
  {
+  "key": "1bd82293900b0f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Everyone told him he was too old to learn a new language."
+ },
+ {
   "key": "1bd8247f8446ba",
   "voice": "af_heart",
   "lang": "en-us",
@@ -21052,6 +22060,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "They put off the meeting until Monday."
+ },
+ {
+  "key": "1bf3c6bd55d9de",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Ahora Ana vuelve al pueblo todos los meses."
  },
  {
   "key": "1bf630b75f9a42",
@@ -21216,10 +22230,22 @@
   "text": "I must confess"
  },
  {
+  "key": "1c36deb1e4c85e",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Durante cuarenta años, Ramón cuidó el faro de una pequeña isla gallega."
+ },
+ {
   "key": "1c36f44023ccb9",
   "voice": "ef_dora",
   "lang": "es",
   "text": "Perdona que te moleste."
+ },
+ {
+  "key": "1c382bb49cdc37",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Within a year, the company had run out of money."
  },
  {
   "key": "1c392b7f020b5c",
@@ -21370,6 +22396,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "Es una cuestión de prioridades: ¿la ciudad es para quien vive en ella o para quien la visita?"
+ },
+ {
+  "key": "1c734b803b46ac",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Un señor muy amable les abrió la puerta de su bar."
  },
  {
   "key": "1c7a22b58775e7",
@@ -21660,10 +22692,22 @@
   "text": "take for granted"
  },
  {
+  "key": "1cc372ba5fbbb8",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Dice que el secreto no es el talento, sino la constancia."
+ },
+ {
   "key": "1cc3c0481e7e3f",
   "voice": "ef_dora",
   "lang": "es",
   "text": "a lo mejor"
+ },
+ {
+  "key": "1cc5979f2fb041",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Its author relied heavily on puns that simply had no equivalent."
  },
  {
   "key": "1cc703d5dcc590",
@@ -22024,6 +23068,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "¿Qué habrías hecho tú?"
+ },
+ {
+  "key": "1d23041ec22bd5",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "It was my mum’s birthday on Sunday."
  },
  {
   "key": "1d242669c5126f",
@@ -22398,6 +23448,12 @@
   "text": "reciclar"
  },
  {
+  "key": "1d8fae596a5937",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Two days later, Daniel got the job."
+ },
+ {
   "key": "1d9099cb928f29",
   "voice": "ef_dora",
   "lang": "es",
@@ -22470,6 +23526,12 @@
   "text": "There is a two-hour delay."
  },
  {
+  "key": "1d9f8bcfcb1d33",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Despite enthusiastic early feedback, hardly anyone paid for it."
+ },
+ {
   "key": "1da23eebe74032",
   "voice": "bm_george",
   "lang": "en-gb",
@@ -22486,6 +23548,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "la jubilación"
+ },
+ {
+  "key": "1db01d63a43f4b",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "The letter, it turned out, had never been sent."
  },
  {
   "key": "1db1fe80053897",
@@ -22620,6 +23688,12 @@
   "text": "Do you want some milk?"
  },
  {
+  "key": "1de5baa0d7ef66",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Ya nadie le dice que es demasiado mayor."
+ },
+ {
   "key": "1ded4a5fe5be14",
   "voice": "af_heart",
   "lang": "en-us",
@@ -22714,6 +23788,12 @@
   "voice": "ef_dora",
   "lang": "es",
   "text": "El museo está cerca del parque."
+ },
+ {
+  "key": "1dfc0b9493c80f",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "When Priya moved into her flat, she didn’t know any of her neighbours."
  },
  {
   "key": "1e017424ff8728",
@@ -22956,6 +24036,12 @@
   "text": "siempre que"
  },
  {
+  "key": "1e5254a1bc0cd6",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "El año pasado volvió por primera vez en quince años."
+ },
+ {
   "key": "1e52ee8445b889",
   "voice": "ef_dora",
   "lang": "es",
@@ -23056,6 +24142,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "seemingly"
+ },
+ {
+  "key": "1e706736bc7821",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "El autor, en cambio, aseguró que su versión era más divertida que la original."
  },
  {
   "key": "1e711adb2ac572",
@@ -23166,6 +24258,12 @@
   "text": "El asunto resultó harto complicado."
  },
  {
+  "key": "1e9017c67e3097",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Después, oye un ruido en la cocina."
+ },
+ {
   "key": "1e903955cbdede",
   "voice": "ef_dora",
   "lang": "es",
@@ -23176,6 +24274,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "The weather was beautiful."
+ },
+ {
+  "key": "1e955a80031e95",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Mia has a small black cat."
  },
  {
   "key": "1e971d51faf2c1",
@@ -23280,6 +24384,12 @@
   "text": "This is the most beautiful beach in Spain."
  },
  {
+  "key": "1ebdd44fce7301",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Nobody tells him he is too old any more."
+ },
+ {
   "key": "1ebdf1da2b9ec6",
   "voice": "ef_dora",
   "lang": "es",
@@ -23364,6 +24474,18 @@
   "text": "There was some tension in the room."
  },
  {
+  "key": "1ecd61bfbc3351",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Después se fue a vivir a Barcelona y dejó de ir."
+ },
+ {
+  "key": "1ece157f857f2c",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Toda la casa olía a quemado."
+ },
+ {
   "key": "1eced6a870c52e",
   "voice": "bf_emma",
   "lang": "en-gb",
@@ -23404,6 +24526,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "Does this bus go to the centre?"
+ },
+ {
+  "key": "1edcf239a3eb33",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "El verano pasado, Marta fue a Granada con su hermano."
  },
  {
   "key": "1ee4ac2dd9b757",
@@ -23524,6 +24652,12 @@
   "voice": "am_michael",
   "lang": "en-us",
   "text": "Here you are. Thanks for your help!"
+ },
+ {
+  "key": "1f114376c9b904",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "Behind the building, there was an abandoned piece of land full of rubbish."
  },
  {
   "key": "1f12e425c7a2bc",
@@ -23664,6 +24798,12 @@
   "text": "friend"
  },
  {
+  "key": "1f3a8080bdbc8d",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "text": "They talked about music until two in the morning."
+ },
+ {
   "key": "1f3d37e4960e0e",
   "voice": "af_heart",
   "lang": "en-us",
@@ -23722,6 +24862,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "price"
+ },
+ {
+  "key": "1f5184ae6a2c72",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Por fin, una empresa de Bilbao lo llamó para una entrevista."
  },
  {
   "key": "1f5249604a754a",
@@ -24214,6 +25360,12 @@
   "voice": "af_heart",
   "lang": "en-us",
   "text": "little"
+ },
+ {
+  "key": "1fed18a6c43455",
+  "voice": "ef_dora",
+  "lang": "es",
+  "text": "Cuando era pequeña, Ana pasaba todos los veranos en el pueblo de sus abuelos."
  },
  {
   "key": "1fed78fff879b7",

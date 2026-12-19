@@ -12,6 +12,9 @@ import { ES_B1 } from '../data/path/es-b1.js'
 import { ES_B2 } from '../data/path/es-b2.js'
 import { ES_C1 } from '../data/path/es-c1.js'
 import { ES_C2 } from '../data/path/es-c2.js'
+import { STORIES_EN } from '../data/path/stories-en.js'
+import { STORIES_ES } from '../data/path/stories-es.js'
+import { content } from '../data/index.js'
 
 export const PATH_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 export const UNITS = {
@@ -24,6 +27,11 @@ export const EXAM_PASS = 16 // 80 %
 export const MAX_HEARTS = 5
 export const HEART_MINUTES = 30 // un cœur revient toutes les 30 minutes
 export const hasPath = (lang) => !!UNITS[lang]
+export const STORIES = { en: STORIES_EN, es: STORIES_ES }
+export const storiesOf = (lang, level) => STORIES[lang]?.[level] || []
+// Les histoires s'ouvrent au milieu du niveau (après l'unité 4) et à la fin (après l'unité 8).
+export const STORY_AFTER = [4, 8]
+export const MOCK_MINUTES = 15
 export const unitsOf = (lang, level) => UNITS[lang]?.[level] || []
 export const allUnits = (lang) => PATH_LEVELS.flatMap((l) => unitsOf(lang, l).map((u) => ({ ...u, level: l })))
 
@@ -146,8 +154,9 @@ export function buildPractice(lang, done, seed = Date.now()) {
 
 /* ---------- Progression : déblocage ---------- */
 export const cleanPath = (p) => {
-  const out = { done: {}, exams: [] }
+  const out = { done: {}, exams: [], mocks: {} }
   if (!p || typeof p !== 'object') return out
+  for (const [k, v] of Object.entries(p.mocks || {})) if (/^[a-z]{2}-[ABC][12]$/.test(k) && Number.isInteger(v) && v >= 0) out.mocks[k] = Math.min(100, v)
   for (const [k, v] of Object.entries(p.done || {})) if (/^[a-z0-9-]{3,40}$/.test(k) && Number.isInteger(v) && v > 0) out.done[k] = Math.min(SESSIONS_PER_UNIT, v)
   out.exams = [...new Set((Array.isArray(p.exams) ? p.exams : []).filter((x) => /^[a-z]{2}-[ABC][12]$/.test(x)))].sort()
   return out
@@ -156,7 +165,9 @@ export const mergePath = (a, b) => {
   const x = cleanPath(a), y = cleanPath(b)
   const done = { ...x.done }
   for (const [k, v] of Object.entries(y.done)) done[k] = Math.max(done[k] || 0, v)
-  return cleanPath({ done, exams: [...x.exams, ...y.exams] })
+  const mocks = { ...x.mocks }
+  for (const [k, v] of Object.entries(y.mocks)) mocks[k] = Math.max(mocks[k] || 0, v)
+  return cleanPath({ done, exams: [...x.exams, ...y.exams], mocks })
 }
 const LV = (l) => PATH_LEVELS.indexOf(l)
 /** Niveau le plus haut ouvert : examens réussis, ou résultat du test de niveau. */
@@ -210,3 +221,24 @@ export function writeHearts(n, now = Date.now()) {
   window.dispatchEvent(new Event('lf:hearts'))
   return readHearts(now)
 }
+
+/* ---------- Examen blanc chronométré : écoute, lecture, grammaire ---------- */
+/**
+ * 8 exercices d'écoute (phrases du niveau), 1 texte à lire (une histoire du niveau, sans audio) avec ses 3 questions,
+ * 9 questions de grammaire et de vocabulaire (quiz du niveau). Score sur 100, détaillé par partie.
+ */
+export function buildMock(lang, level, seed = Date.now()) {
+  const r = rng(`mock-${lang}-${level}-${seed}`)
+  const units = unitsOf(lang, level)
+  const all = units.flatMap((u) => u.sentences.map((s) => ({ s, u })))
+  const listenEx = shuffle(all, r).slice(0, 8).map(({ s, u }, i) => ({ ...listen(s, r, u.sentences, i % 2 === 1), section: 'listening' }))
+  const stories = storiesOf(lang, level)
+  const story = stories[Math.floor(r() * stories.length)]
+  const text = story ? story.lines.map((l) => l[0]).join(' ') : ''
+  const reading = story ? story.questions.map((q) => ({ type: 'read', passage: text, title: story.title, prompt: q.q, options: q.o, answer: q.o[q.a], section: 'reading' })) : []
+  const quiz = shuffle(content(lang).QUIZ[level] || [], r).slice(0, 9).map((q) => ({ type: 'blank', prompt: q.q, options: q.options, answer: q.options[q.answer], translation: q.why ? '' : '', section: 'grammar' }))
+  return [...listenEx, ...reading, ...quiz].map((e, i) => ({ ...e, key: `mock-${lang}-${level}-${i}` }))
+}
+export const MOCK_SECTIONS = { listening: 'Compréhension orale', reading: 'Compréhension écrite', grammar: 'Grammaire et vocabulaire' }
+/** Niveau estimé d'après le score de l'examen blanc. */
+export const mockVerdict = (score) => (score >= 80 ? 'Niveau acquis' : score >= 60 ? 'Presque acquis' : 'À consolider')

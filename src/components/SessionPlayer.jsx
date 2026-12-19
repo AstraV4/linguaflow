@@ -8,7 +8,7 @@ import { useApp } from '../lib/store.jsx'
 import { LANGS } from '../lib/lang.js'
 import { speak, stopSpeaking } from '../lib/speech.js'
 import { recognize, canRecognize, matchScore } from '../lib/listen.js'
-import { sameAnswer, tokens, norm, readHearts, writeHearts, MAX_HEARTS, HEART_MINUTES } from '../lib/path.js'
+import { sameAnswer, tokens, norm, readHearts, writeHearts, MAX_HEARTS, HEART_MINUTES, MOCK_SECTIONS, mockVerdict } from '../lib/path.js'
 import { celebrate } from '../lib/fx.js'
 import { starsFor } from '../lib/avatar.js'
 import { sfx } from '../lib/sfx.js'
@@ -17,6 +17,18 @@ import { sfx } from '../lib/sfx.js'
 function SButton({ children, className = '', tone = 'primary', ...p }) {
   const tones = { primary: 'bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow-[0_5px_0_rgba(49,46,129,.55)]', bad: 'bg-rose-500 text-white shadow-[0_5px_0_rgba(136,19,55,.55)]', ghost: 'border-2 border-line/15 text-fg shadow-[0_4px_0_rgba(0,0,0,.15)]' }
   return <button type="button" className={`inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-5 text-base font-extrabold uppercase tracking-wide transition-transform active:translate-y-[3px] active:shadow-none disabled:translate-y-0 disabled:opacity-40 disabled:shadow-none ${tones[tone]} ${className}`} {...p}>{children}</button>
+}
+
+// Compte à rebours de l'examen blanc : à zéro, la copie est rendue telle quelle.
+function Countdown({ minutes, onEnd }) {
+  const [left, setLeft] = useState(minutes * 60)
+  const ended = useRef(false)
+  useEffect(() => {
+    const t = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000)
+    return () => clearInterval(t)
+  }, [])
+  useEffect(() => { if (left === 0 && !ended.current) { ended.current = true; onEnd() } }, [left]) // eslint-disable-line react-hooks/exhaustive-deps
+  return <span className={`flex shrink-0 items-center gap-1 rounded-xl px-2 py-1 text-sm font-bold tabular-nums ${left < 60 ? 'bg-rose-500/15 text-rose-500' : 'bg-line/5 text-muted'}`} aria-label="Temps restant" data-timer><Clock size={14} />{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span>
 }
 
 const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Bravo !', 'Super !', 'Exactement !']
@@ -117,6 +129,23 @@ function Exercise({ ex, answer, setAnswer, locked, accent, onMatchDone, target }
       </div>
     )
   }
+  if (ex.type === 'read') {
+    return (
+      <div>
+        <p className="font-display text-xl font-extrabold">Lis le texte, puis réponds</p>
+        <div className="mt-3 max-h-[34vh] overflow-y-auto rounded-2xl border border-line/15 bg-line/[0.03] p-4 text-[16px] leading-relaxed" data-passage>
+          <p className="mb-1 text-xs font-bold uppercase tracking-wide text-muted">{ex.title}</p>{ex.passage}
+        </div>
+        <p className="mt-4 text-lg font-bold">{ex.prompt}</p>
+        <div className="mt-3 grid gap-2" role="radiogroup">
+          {ex.options.map((o) => (
+            <button key={o} type="button" role="radio" aria-checked={answer === o} disabled={locked} onClick={() => setAnswer(o)}
+              className={`min-h-[52px] rounded-2xl border-2 px-4 py-2.5 text-left text-[16px] font-semibold ${answer === o ? 'border-indigo-400 bg-indigo-500/15' : 'border-line/15 bg-bg hover:border-indigo-400/60'}`}>{o}</button>
+          ))}
+        </div>
+      </div>
+    )
+  }
   if (ex.type === 'blank') {
     return (
       <div>
@@ -208,7 +237,7 @@ const ready = (ex, a) => {
   return typeof a === 'string' && a.trim().length > 0
 }
 function check(ex, a, target) {
-  if (ex.type === 'choice' || ex.type === 'blank') return a === ex.answer
+  if (ex.type === 'choice' || ex.type === 'blank' || ex.type === 'read') return a === ex.answer
   if (ex.type === 'speak') return a?.score >= 0.8
   const text = Array.isArray(a) ? a.map((i) => ex.bank[i]).join(' ') : String(a || '')
   return sameAnswer(text, ex.answer, ex.lang === 'fr' ? 'fr' : target)
@@ -219,7 +248,9 @@ function check(ex, a, target) {
  * exercises : liste d'exercices ; mode : 'lesson' | 'exam' | 'practice'.
  * onFinish({ correct, total, mistakes, ms, passed }) est appelé à la fin (avant le bilan).
  */
-export default function SessionPlayer({ title, exercises, mode = 'lesson', passMark = 0, onFinish, onClose }) {
+export default function SessionPlayer({ title, exercises, mode = 'lesson', passMark = 0, minutes = 0, onFinish, onClose }) {
+  // « Examen » et « examen blanc » : pas de cœurs, pas de reprise des erreurs, score au premier essai.
+  const examLike = mode === 'exam' || mode === 'mock'
   const { addXp, addStars, bumpQuest } = useApp()
   // Série de bonnes réponses dans la séance (quête « combo »).
   const combo = useRef(0)
@@ -242,7 +273,7 @@ export default function SessionPlayer({ title, exercises, mode = 'lesson', passM
   const ex = queue[i]
   // Repère pour les tests automatisés (les réponses sont déjà dans le code du site).
   if (typeof window !== 'undefined') window.__lfEx = ex
-  const progress = (firstTry.size + (mode === 'exam' ? missed.size : 0)) / total
+  const progress = (firstTry.size + (examLike ? missed.size : 0)) / total
 
   // Plein écran : la page derrière ne doit plus défiler (ni le document, ni le corps).
   useEffect(() => {
@@ -257,16 +288,24 @@ export default function SessionPlayer({ title, exercises, mode = 'lesson', passM
     const ms = Date.now() - t0.current
     const correct = correctSet.size
     const passed = mode !== 'exam' || correct >= passMark
-    const xp = mode === 'exam' ? (passed ? 50 : 10) : mode === 'practice' ? 10 : 15 + (missSet.size === 0 ? 5 : 0)
+    const xp = mode === 'mock' ? 20 + Math.round(correct / total * 30) : mode === 'exam' ? (passed ? 50 : 10) : mode === 'practice' ? 10 : 15 + (missSet.size === 0 ? 5 : 0)
     addXp(xp)
     if (passed && (mode !== 'exam' || correct === total)) celebrate()
     const r = { correct, total, mistakes: missSet.size, ms, passed, xp }
+    if (mode === 'mock') {
+      r.score = Math.round((correct / total) * 100)
+      r.sections = Object.fromEntries(Object.keys(MOCK_SECTIONS).map((k) => {
+        const items = exercises.filter((e) => e.section === k)
+        return [k, { ok: items.filter((e) => correctSet.has(e.key)).length, total: items.length }]
+      }).filter(([, v]) => v.total))
+    }
     r.stars = starsFor(mode, r)
     if (r.stars) addStars(r.stars)
     sfx(passed ? 'done' : 'wrong')
     if (mode === 'lesson') { bumpQuest('sessions'); if (r.mistakes === 0) bumpQuest('perfect') }
     setEnd(r)
     onFinish?.(r)
+    window.dispatchEvent(new Event('lf:session-done'))
   }
   const doCheck = () => {
     if (!ex || !ready(ex, answer) || result) return
@@ -287,7 +326,7 @@ export default function SessionPlayer({ title, exercises, mode = 'lesson', passM
       setMissed((s) => new Set(s).add(ex.key))
       if (useHearts) setHearts(writeHearts(readHearts().n - 1))
       // Les erreurs reviennent à la fin de la séance (pas en examen).
-      if (mode !== 'exam') setQueue((q) => [...q, ex])
+      if (!examLike) setQueue((q) => [...q, ex])
     }
   }
   const next = () => {
@@ -295,8 +334,8 @@ export default function SessionPlayer({ title, exercises, mode = 'lesson', passM
     if (i + 1 >= queue.length) {
       const correct = new Set(firstTry)
       // En séance, un exercice réussi après une erreur compte aussi comme terminé.
-      if (mode !== 'exam') queue.forEach((q) => correct.add(q.key))
-      finish(mode === 'exam' ? firstTry : correct, missed)
+      if (!examLike) queue.forEach((q) => correct.add(q.key))
+      finish(examLike ? firstTry : correct, missed)
       return
     }
     setI(i + 1)
@@ -319,7 +358,8 @@ export default function SessionPlayer({ title, exercises, mode = 'lesson', passM
           <motion.div className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500" animate={{ width: `${Math.max(4, progress * 100)}%` }} transition={{ type: 'spring', stiffness: 120, damping: 20 }} />
         </div>
         {useHearts && <span className="flex shrink-0 items-center gap-1 font-display text-lg font-extrabold text-rose-500" aria-label={`${hearts.n} cœurs`}><Heart size={22} fill="currentColor" />{hearts.n}</span>}
-        {mode === 'exam' && <span className="shrink-0 text-sm font-semibold tabular-nums text-muted">{Math.min(i + 1, total)}/{total}</span>}
+        {examLike && <span className="shrink-0 text-sm font-semibold tabular-nums text-muted">{Math.min(i + 1, total)}/{total}</span>}
+        {minutes > 0 && !end && <Countdown minutes={minutes} onEnd={() => finish(firstTry, missed)} />}
       </div>
 
       {/* Exercice */}
@@ -386,15 +426,26 @@ function EndScreen({ end, mode, passMark, total, onClose }) {
   }
   const acc = Math.round((end.correct / total) * 100)
   const time = `${Math.floor(end.ms / 60000)}:${String(Math.floor((end.ms % 60000) / 1000)).padStart(2, '0')}`
-  const title = mode === 'exam' ? (end.passed ? 'Examen réussi !' : 'Pas encore…') : mode === 'practice' ? 'Entraînement terminé !' : end.mistakes === 0 ? 'Séance parfaite !' : 'Séance terminée !'
+  const title = mode === 'mock' ? `Examen blanc : ${end.score}/100` : mode === 'exam' ? (end.passed ? 'Examen réussi !' : 'Pas encore…') : mode === 'practice' ? 'Entraînement terminé !' : end.mistakes === 0 ? 'Séance parfaite !' : 'Séance terminée !'
   return (
     <div className="flex flex-col items-center pt-4 text-center" data-session-end>
       <Mascot mood={end.passed ? 'cheer' : 'think'} className="h-40 w-36" title="Flo" />
       <p className="mt-2 font-display text-3xl font-extrabold">{title}</p>
+      {mode === 'mock' && (
+        <div className="mt-4 w-full max-w-sm text-left" data-mock-result>
+          <p className="text-center font-semibold text-indigo-600 dark:text-indigo-300">{mockVerdict(end.score)}</p>
+          {Object.entries(end.sections || {}).map(([k, v]) => (
+            <div key={k} className="mt-3">
+              <div className="flex justify-between text-sm"><span>{MOCK_SECTIONS[k]}</span><span className="font-semibold tabular-nums">{v.ok}/{v.total}</span></div>
+              <div className="mt-1 h-2 overflow-hidden rounded-full bg-line/10"><div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500" style={{ width: `${(v.ok / v.total) * 100}%` }} /></div>
+            </div>
+          ))}
+        </div>
+      )}
       {mode === 'exam' && <p className="mt-1 text-muted">{end.passed ? 'Le niveau suivant est débloqué.' : `Il faut ${passMark} bonnes réponses sur ${total}. Révise les unités et retente quand tu veux.`}</p>}
       {mode === 'practice' && <p className="mt-1 text-muted">+1 cœur regagné.</p>}
       <div className="mt-6 grid w-full max-w-sm grid-cols-2 gap-3 sm:grid-cols-4">
-        {[[Zap, 'XP', `+${end.xp}`, 'text-amber-500'], [Star, 'Étoiles', `+${end.stars || 0}`, 'text-yellow-500'], [Target, mode === 'exam' ? 'Score' : 'Précision', mode === 'exam' ? `${end.correct}/${total}` : `${acc} %`, 'text-emerald-500'], [Clock, 'Temps', time, 'text-cyan-500']].map(([I, l, v, c]) => (
+        {[[Zap, 'XP', `+${end.xp}`, 'text-amber-500'], [Star, 'Étoiles', `+${end.stars || 0}`, 'text-yellow-500'], [Target, mode === 'exam' || mode === 'mock' ? 'Score' : 'Précision', mode === 'exam' || mode === 'mock' ? `${end.correct}/${total}` : `${acc} %`, 'text-emerald-500'], [Clock, 'Temps', time, 'text-cyan-500']].map(([I, l, v, c]) => (
           <div key={l} className="rounded-2xl border border-line/15 p-3"><I size={18} className={`mx-auto ${c}`} /><p className="mt-1 font-display text-xl font-extrabold tabular-nums">{v}</p><p className="text-xs text-muted">{l}</p></div>
         ))}
       </div>

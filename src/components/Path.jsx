@@ -2,15 +2,33 @@
 // Conception propre à LinguaFlow (Flo, couleurs et formes du site).
 import { useEffect, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Lock, Check, Star, BookOpen, Heart, Flag, Play, Dumbbell, ChevronDown, GraduationCap } from 'lucide-react'
+import { Lock, Check, Star, BookOpen, Heart, Flag, Play, Dumbbell, ChevronDown, GraduationCap, Timer } from 'lucide-react'
 import Mascot from './Mascot.jsx'
 import { Button, Sheet } from './ui.jsx'
 import SessionPlayer from './SessionPlayer.jsx'
+import StoryPlayer from './StoryPlayer.jsx'
 import { useApp } from '../lib/store.jsx'
 import { content } from '../data/index.js'
 import { canRecognize } from '../lib/listen.js'
-import { PATH_LEVELS, SESSIONS_PER_UNIT, EXAM_PASS, EXAM_SIZE, levelState, unlockedLevel, nextSession, buildSession, buildExam, buildPractice, readHearts, writeHearts, MAX_HEARTS } from '../lib/path.js'
+import { PATH_LEVELS, SESSIONS_PER_UNIT, STORY_AFTER, storiesOf, buildMock, MOCK_MINUTES, EXAM_PASS, EXAM_SIZE, levelState, unlockedLevel, nextSession, buildSession, buildExam, buildPractice, readHearts, writeHearts, MAX_HEARTS } from '../lib/path.js'
 import { floSay } from '../lib/flo.js'
+
+function StoryCard({ story, done, unlocked, onOpen }) {
+  return (
+    <div className="mb-10 -mt-4 flex justify-center">
+      <button type="button" onClick={onOpen} disabled={!unlocked} data-story-card={story.id}
+        className={`flex w-full max-w-sm items-center gap-3 rounded-3xl border-2 p-4 text-left ${unlocked ? 'border-amber-400/50 bg-gradient-to-br from-amber-400/15 to-rose-500/10 hover:border-amber-400' : 'border-dashed border-line/15 opacity-70'}`}>
+        <span className="text-4xl" aria-hidden>{story.icon}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-xs font-bold uppercase tracking-wide text-amber-600 dark:text-amber-300">Histoire {done ? '· lue ✓' : ''}</span>
+          <span className="block font-display text-lg font-extrabold">{story.title}</span>
+          <span className="block text-xs text-muted">{unlocked ? 'Écoute l’histoire, puis réponds à 3 questions.' : 'Termine l’unité au-dessus pour l’ouvrir.'}</span>
+        </span>
+        {!unlocked ? <Lock size={20} className="text-muted" /> : <BookOpen size={20} className="text-amber-500" />}
+      </button>
+    </div>
+  )
+}
 
 const SESSION_NAMES = ['Découverte', 'Entraînement', 'Approfondissement', 'Maîtrise', 'Révision de l’unité']
 
@@ -74,7 +92,8 @@ function UnitBlock({ unit, number, level, color, onStart, onGrammar }) {
 }
 
 export default function Path({ app = false }) {
-  const { lang, path, detected, completeSession, passExam } = useApp()
+  const { lang, path, detected, completeSession, passExam, completeStory, saveMock } = useApp()
+  const [story, setStory] = useState(null)
   const C = content(lang)
   const hearts = useHearts()
   const top = unlockedLevel(lang, path, detected)
@@ -101,6 +120,10 @@ export default function Path({ app = false }) {
       onFinish: () => { if (n >= unit.done) completeSession(unit.id, n) },
     })
   }
+  const startMock = (lvl) => setPlay({
+    title: `Examen blanc ${lvl}`, mode: 'mock', minutes: MOCK_MINUTES, exercises: buildMock(lang, lvl),
+    onFinish: (r) => saveMock(lang, lvl, r.score),
+  })
   const startExam = (lvl) => setPlay({
     title: `Examen ${lvl}`, mode: 'exam', passMark: EXAM_PASS, exercises: buildExam(lang, lvl, Date.now()),
     onFinish: (r) => { if (r.passed) { passExam(lang, lvl); setTimeout(() => floSay('cheer', `Niveau ${lvl} validé ! Le niveau suivant est ouvert.`), 600) } },
@@ -166,7 +189,26 @@ export default function Path({ app = false }) {
               <Play size={18} fill="currentColor" />Continuer : {next.unit.title} · {SESSION_NAMES[next.n]}
             </Button>
           )}
-          {st.units.map((u, k) => <UnitBlock key={u.id} unit={u} number={k + 1} level={level} color={color} onStart={startSession} onGrammar={(x) => setGrammar({ ...x, level })} />)}
+          {st.units.map((u, k) => {
+            const si = STORY_AFTER.indexOf(k + 1)
+            const sto = si >= 0 ? storiesOf(lang, level)[si] : null
+            return (
+              <div key={u.id}>
+                <UnitBlock unit={u} number={k + 1} level={level} color={color} onStart={startSession} onGrammar={(x) => setGrammar({ ...x, level })} />
+                {sto && <StoryCard story={sto} done={!!path.done[sto.id]} unlocked={u.complete} onOpen={() => setStory(sto)} />}
+              </div>
+            )
+          })}
+
+          {/* Examen blanc chronométré : s'entraîner à tout moment, sans enjeu */}
+          <div className="glass mb-6 flex items-center gap-4 rounded-3xl p-5" data-mock>
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-emerald-500 text-white"><Timer size={26} /></span>
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-lg font-extrabold">Examen blanc {level}</p>
+              <p className="text-sm text-muted">{MOCK_MINUTES} minutes · écoute, lecture, grammaire · score sur 100{path.mocks[`${lang}-${level}`] != null ? ` · meilleur score : ${path.mocks[`${lang}-${level}`]}` : ''}</p>
+            </div>
+            <Button variant="ghost" onClick={() => startMock(level)} className="shrink-0 !px-4 !py-2.5 text-sm" data-mock-start>Commencer</Button>
+          </div>
 
           {/* Examen de fin de niveau */}
           <div className="glass flex flex-col items-center rounded-3xl p-6 text-center" data-exam>
@@ -206,6 +248,7 @@ export default function Path({ app = false }) {
       </AnimatePresence>
 
       {play && !play.outOfHearts && <SessionPlayer key={play.title} {...play} onClose={close} />}
+      {story && <StoryPlayer key={story.id} story={story} onFinish={() => { completeStory(story.id) }} onClose={() => setStory(null)} />}
       {play?.outOfHearts && (
         <Sheet title="Plus de cœurs" onClose={() => setPlay(null)}>
           <p className="text-[15px]">Tu n’as plus de cœurs. Un cœur revient toutes les 30 minutes, ou fais une séance d’entraînement pour en regagner un tout de suite.</p>

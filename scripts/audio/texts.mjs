@@ -37,11 +37,15 @@ const ES = collect(content('es'), ['Ser pan comido', '¿Me podría decir cómo l
 
 const out = new Map()
 // Parcours (séances) : mots et phrases, voix américaine (celle des séances).
-const { allUnits } = await import(R('lib/path.js'))
+const { allUnits, STORIES } = await import(R('lib/path.js'))
 const PATH = []
 for (const u of allUnits('en')) { u.words.forEach(([w]) => PATH.push([cleanText(w), 'f'])); u.sentences.forEach(([en]) => PATH.push([cleanText(en), 'f'])) }
 const PATH_ES = []
 for (const u of allUnits('es')) { u.words.forEach(([w]) => PATH_ES.push([cleanText(w), 'f'])); u.sentences.forEach(([es]) => PATH_ES.push([cleanText(es), 'f'])) }
+
+// Histoires du parcours : chaque phrase.
+for (const st of Object.values(STORIES.en).flat()) st.lines.forEach(([t]) => PATH.push([cleanText(t), 'f']))
+for (const st of Object.values(STORIES.es).flat()) st.lines.forEach(([t]) => PATH_ES.push([cleanText(t), 'f']))
 
 const jobs = [...PATH.map((x) => ['US', ...x]), ...PATH_ES.map((x) => ['ES', ...x]), ...['UK', 'US'].flatMap((a) => EN.map((x) => [a, ...x])), ...ES.map((x) => ['ES', ...x])]
 for (const [accent, text, role] of jobs) {

@@ -1,0 +1,231 @@
+// Histoires courtes d'espagnol d'Espagne (originales LinguaFlow) : 2 par niveau. lines : [espagnol, français].
+export const STORIES_ES = {
+  A1: [
+    {
+      id: 'st-es-a1-perro', title: 'Le chien de Lucía', icon: '🐶',
+      lines: [
+        ['Lucía tiene un perro pequeño.', 'Lucía a un petit chien.'],
+        ['Se llama Toby y es marrón.', 'Il s’appelle Toby et il est marron.'],
+        ['Todas las mañanas, Toby y Lucía van al parque.', 'Tous les matins, Toby et Lucía vont au parc.'],
+        ['Un día, Toby no está en casa.', 'Un jour, Toby n’est pas à la maison.'],
+        ['Lucía busca en la calle y en el parque.', 'Lucía cherche dans la rue et dans le parc.'],
+        ['Está muy triste.', 'Elle est très triste.'],
+        ['Después, oye un ruido en la cocina.', 'Ensuite, elle entend un bruit dans la cuisine.'],
+        ['¡Toby está debajo de la mesa con un bocadillo!', 'Toby est sous la table avec un sandwich !'],
+      ],
+      questions: [
+        { q: 'De quelle couleur est le chien ?', o: ['Noir', 'Marron', 'Blanc'], a: 1 },
+        { q: 'Où vont-ils tous les matins ?', o: ['À la plage', 'Au parc', 'Au marché'], a: 1 },
+        { q: 'Où est Toby à la fin ?', o: ['Sous la table', 'Dans le jardin', 'Sur le lit'], a: 0 },
+      ],
+    },
+    {
+      id: 'st-es-a1-bar', title: 'Un matin à Madrid', icon: '🥐',
+      lines: [
+        ['Pierre está en Madrid de vacaciones.', 'Pierre est en vacances à Madrid.'],
+        ['Hace sol y hace calor.', 'Il fait soleil et il fait chaud.'],
+        ['Entra en un bar cerca de la Puerta del Sol.', 'Il entre dans un bar près de la Puerta del Sol.'],
+        ['—Un café con leche y una tostada, por favor.', '— Un café au lait et une tartine, s’il vous plaît.'],
+        ['El camarero es muy simpático.', 'Le serveur est très sympathique.'],
+        ['—Son tres euros con cincuenta —dice.', '— Ça fait trois euros cinquante, dit-il.'],
+        ['Pierre mira a la gente en la calle.', 'Pierre regarde les gens dans la rue.'],
+        ['Está muy contento en Madrid.', 'Il est très content à Madrid.'],
+      ],
+      questions: [
+        { q: 'Quel temps fait-il ?', o: ['Il pleut', 'Il fait soleil et chaud', 'Il fait froid'], a: 1 },
+        { q: 'Que commande Pierre ?', o: ['Un café au lait et une tartine', 'Un chocolat et des churros', 'Un thé'], a: 0 },
+        { q: 'Combien paie-t-il ?', o: ['2,50 €', '3,50 €', '13,50 €'], a: 1 },
+      ],
+    },
+  ],
+  A2: [
+    {
+      id: 'st-es-a2-tren', title: 'Le train de nuit', icon: '🚆',
+      lines: [
+        ['El verano pasado, Marta fue a Granada con su hermano.', 'L’été dernier, Marta est allée à Grenade avec son frère.'],
+        ['Compraron los billetes por internet.', 'Ils ont acheté les billets sur Internet.'],
+        ['Pero el día del viaje, el tren salió con dos horas de retraso.', 'Mais le jour du voyage, le train est parti avec deux heures de retard.'],
+        ['Llegaron a Granada a las tres de la mañana.', 'Ils sont arrivés à Grenade à trois heures du matin.'],
+        ['El hotel estaba cerrado y no sabían qué hacer.', 'L’hôtel était fermé et ils ne savaient pas quoi faire.'],
+        ['Un señor muy amable les abrió la puerta de su bar.', 'Un monsieur très aimable leur a ouvert la porte de son bar.'],
+        ['Les preparó un chocolate caliente y hablaron hasta el amanecer.', 'Il leur a préparé un chocolat chaud et ils ont parlé jusqu’à l’aube.'],
+        ['Fue el mejor recuerdo del viaje.', 'Ce fut le meilleur souvenir du voyage.'],
+      ],
+      questions: [
+        { q: 'Où sont-ils allés ?', o: ['À Séville', 'À Grenade', 'À Valence'], a: 1 },
+        { q: 'Quel était le problème ?', o: ['Le train avait deux heures de retard', 'Ils ont perdu leurs billets', 'Il pleuvait'], a: 0 },
+        { q: 'Qui les a aidés ?', o: ['Un policier', 'Un monsieur qui tenait un bar', 'La réceptionniste'], a: 1 },
+      ],
+    },
+    {
+      id: 'st-es-a2-paella', title: 'La première paella', icon: '🥘',
+      lines: [
+        ['El domingo invité a mis amigos a comer.', 'Dimanche, j’ai invité mes amis à déjeuner.'],
+        ['Quería hacer una paella como la de mi abuela.', 'Je voulais faire une paella comme celle de ma grand-mère.'],
+        ['La llamé por teléfono y me explicó la receta.', 'Je l’ai appelée et elle m’a expliqué la recette.'],
+        ['Pero hablé demasiado con mis amigos y se me quemó el arroz.', 'Mais j’ai trop parlé avec mes amis et le riz a brûlé.'],
+        ['Toda la casa olía a quemado.', 'Toute la maison sentait le brûlé.'],
+        ['Mis amigos se rieron mucho.', 'Mes amis ont beaucoup ri.'],
+        ['Al final, pedimos unas pizzas.', 'Finalement, nous avons commandé des pizzas.'],
+        ['La próxima vez, voy a cocinar sin hablar.', 'La prochaine fois, je vais cuisiner sans parler.'],
+      ],
+      questions: [
+        { q: 'Qui lui a expliqué la recette ?', o: ['Sa mère', 'Sa grand-mère', 'Un ami'], a: 1 },
+        { q: 'Que s’est-il passé ?', o: ['Le riz a brûlé', 'Il n’y avait plus de riz', 'Les amis ne sont pas venus'], a: 0 },
+        { q: 'Qu’ont-ils mangé finalement ?', o: ['Des tapas', 'Des pizzas', 'Une autre paella'], a: 1 },
+      ],
+    },
+  ],
+  B1: [
+    {
+      id: 'st-es-b1-entrevista', title: 'L’entretien sous la pluie', icon: '☔',
+      lines: [
+        ['Hacía meses que Javier buscaba trabajo.', 'Cela faisait des mois que Javier cherchait du travail.'],
+        ['Por fin, una empresa de Bilbao lo llamó para una entrevista.', 'Enfin, une entreprise de Bilbao l’a appelé pour un entretien.'],
+        ['Esa mañana llovía muchísimo y el metro no funcionaba.', 'Ce matin-là, il pleuvait énormément et le métro ne marchait pas.'],
+        ['Fue andando y llegó completamente empapado.', 'Il y est allé à pied et il est arrivé complètement trempé.'],
+        ['Estaba seguro de que no le darían el puesto.', 'Il était sûr qu’on ne lui donnerait pas le poste.'],
+        ['Sin embargo, la directora le ofreció una toalla y un café.', 'Pourtant, la directrice lui a offert une serviette et un café.'],
+        ['Le dijo que valoraba mucho que hubiera venido a pesar de todo.', 'Elle lui a dit qu’elle appréciait beaucoup qu’il soit venu malgré tout.'],
+        ['Una semana después, Javier empezó a trabajar allí.', 'Une semaine plus tard, Javier a commencé à y travailler.'],
+      ],
+      questions: [
+        { q: 'Pourquoi est-il venu à pied ?', o: ['Le métro ne marchait pas', 'Il n’avait pas d’argent', 'Il aime marcher'], a: 0 },
+        { q: 'Que lui a offert la directrice ?', o: ['Un parapluie', 'Une serviette et un café', 'Un taxi'], a: 1 },
+        { q: 'Comment finit l’histoire ?', o: ['Il refuse le poste', 'Il commence à y travailler', 'Il rate l’entretien'], a: 1 },
+      ],
+    },
+    {
+      id: 'st-es-b1-pueblo', title: 'Retour au village', icon: '🏡',
+      lines: [
+        ['Cuando era pequeña, Ana pasaba todos los veranos en el pueblo de sus abuelos.', 'Quand elle était petite, Ana passait tous les étés dans le village de ses grands-parents.'],
+        ['Jugaba en la plaza con los otros niños hasta muy tarde.', 'Elle jouait sur la place avec les autres enfants jusqu’à très tard.'],
+        ['Después se fue a vivir a Barcelona y dejó de ir.', 'Ensuite, elle est partie vivre à Barcelone et a arrêté d’y aller.'],
+        ['El año pasado volvió por primera vez en quince años.', 'L’année dernière, elle y est retournée pour la première fois en quinze ans.'],
+        ['Muchas casas estaban vacías y la escuela había cerrado.', 'Beaucoup de maisons étaient vides et l’école avait fermé.'],
+        ['Pero en la plaza encontró a su amiga de la infancia.', 'Mais sur la place, elle a retrouvé son amie d’enfance.'],
+        ['Hablaron durante horas, como si el tiempo no hubiera pasado.', 'Elles ont parlé pendant des heures, comme si le temps n’avait pas passé.'],
+        ['Ahora Ana vuelve al pueblo todos los meses.', 'Maintenant, Ana retourne au village tous les mois.'],
+      ],
+      questions: [
+        { q: 'Où passait-elle ses étés ?', o: ['À la plage', 'Dans le village de ses grands-parents', 'À Barcelone'], a: 1 },
+        { q: 'Qu’avait changé au village ?', o: ['L’école avait fermé', 'Une usine s’était installée', 'Rien du tout'], a: 0 },
+        { q: 'Que fait Ana maintenant ?', o: ['Elle y retourne tous les mois', 'Elle a vendu la maison', 'Elle n’y va plus'], a: 0 },
+      ],
+    },
+  ],
+  B2: [
+    {
+      id: 'st-es-b2-huerto', title: 'Le potager du quartier', icon: '🌱',
+      lines: [
+        ['Cuando Irene se mudó a Valencia, no conocía a ninguno de sus vecinos.', 'Quand Irene a déménagé à Valence, elle ne connaissait aucun de ses voisins.'],
+        ['Detrás del edificio había un solar lleno de basura.', 'Derrière l’immeuble, il y avait un terrain vague plein de déchets.'],
+        ['Propuso convertirlo en un huerto compartido.', 'Elle a proposé de le transformer en potager partagé.'],
+        ['Al principio, solo dos personas se apuntaron.', 'Au début, seules deux personnes se sont inscrites.'],
+        ['Pero en cuanto salieron los primeros tomates, todos quisieron participar.', 'Mais dès que les premières tomates sont sorties, tout le monde a voulu participer.'],
+        ['Ahora el huerto es un lugar donde se reúnen jóvenes y mayores.', 'Aujourd’hui, le potager est un lieu où se retrouvent jeunes et anciens.'],
+        ['Los domingos organizan comidas con lo que han cosechado.', 'Le dimanche, ils organisent des repas avec ce qu’ils ont récolté.'],
+        ['Si Irene no hubiera dado el primer paso, nada de esto habría ocurrido.', 'Si Irene n’avait pas fait le premier pas, rien de tout cela ne serait arrivé.'],
+      ],
+      questions: [
+        { q: 'Qu’y avait-il derrière l’immeuble ?', o: ['Un terrain vague plein de déchets', 'Un parking', 'Une piscine'], a: 0 },
+        { q: 'Qu’est-ce qui a motivé les voisins ?', o: ['Les premières tomates', 'Une subvention', 'Une fête'], a: 0 },
+        { q: 'Que font-ils le dimanche ?', o: ['Des repas avec leurs récoltes', 'Un marché', 'Rien'], a: 0 },
+      ],
+    },
+    {
+      id: 'st-es-b2-idiomas', title: 'Apprendre à 70 ans', icon: '👴',
+      lines: [
+        ['Mi abuelo empezó a estudiar inglés cuando se jubiló.', 'Mon grand-père a commencé à étudier l’anglais quand il a pris sa retraite.'],
+        ['Todo el mundo le decía que ya era demasiado mayor.', 'Tout le monde lui disait qu’il était déjà trop âgé.'],
+        ['Él no hizo caso y practicaba veinte minutos al día.', 'Il n’en a pas tenu compte et s’entraînait vingt minutes par jour.'],
+        ['Veía series en inglés con subtítulos, lo cual nos hacía mucha gracia.', 'Il regardait des séries en anglais sous-titrées, ce qui nous amusait beaucoup.'],
+        ['A los dos años, viajó solo a Escocia.', 'Au bout de deux ans, il est parti seul en Écosse.'],
+        ['Consiguió pedir en los restaurantes, preguntar por las calles e incluso hacer amigos.', 'Il a réussi à commander au restaurant, à demander son chemin et même à se faire des amis.'],
+        ['Dice que el secreto no es el talento, sino la constancia.', 'Il dit que le secret n’est pas le talent, mais la régularité.'],
+        ['Ya nadie le dice que es demasiado mayor.', 'Plus personne ne lui dit qu’il est trop âgé.'],
+      ],
+      questions: [
+        { q: 'Quand a-t-il commencé l’anglais ?', o: ['À sa retraite', 'Au lycée', 'En voyage'], a: 0 },
+        { q: 'Où est-il parti seul ?', o: ['En Irlande', 'En Écosse', 'À Londres'], a: 1 },
+        { q: 'Quel est son secret ?', o: ['Le talent', 'La régularité', 'Les cours particuliers'], a: 1 },
+      ],
+    },
+  ],
+  C1: [
+    {
+      id: 'st-es-c1-carta', title: 'La lettre cachée', icon: '✉️',
+      lines: [
+        ['Durante la reforma de una casa antigua en Salamanca, un albañil encontró una carta escondida en la pared.', 'Pendant la rénovation d’une vieille maison à Salamanque, un maçon a trouvé une lettre cachée dans le mur.'],
+        ['La había escrito en 1955 una joven a su hermana.', 'Une jeune femme l’avait écrite en 1955 à sa sœur.'],
+        ['En ella le contaba su decisión de emigrar a Argentina.', 'Elle y racontait sa décision d’émigrer en Argentine.'],
+        ['Intrigados, los dueños decidieron buscar a la familia.', 'Intrigués, les propriétaires ont décidé de retrouver la famille.'],
+        ['Tras meses de investigación, dieron con la nieta de la hermana.', 'Après des mois de recherches, ils ont retrouvé la petite-fille de la sœur.'],
+        ['Siempre se había preguntado por qué nadie hablaba de su tía abuela.', 'Elle s’était toujours demandé pourquoi personne ne parlait de sa grand-tante.'],
+        ['Resultó que la carta nunca llegó a enviarse.', 'Il s’est avéré que la lettre n’avait jamais été envoyée.'],
+        ['Setenta años después, por fin llegó a su destino.', 'Soixante-dix ans plus tard, elle est enfin arrivée à destination.'],
+      ],
+      questions: [
+        { q: 'Où la lettre a-t-elle été trouvée ?', o: ['Dans un grenier', 'Dans un mur', 'Dans une bibliothèque'], a: 1 },
+        { q: 'Que racontait la lettre ?', o: ['Une décision d’émigrer en Argentine', 'Un mariage secret', 'Un héritage'], a: 0 },
+        { q: 'Que découvre-t-on ?', o: ['La lettre n’avait jamais été envoyée', 'La sœur l’avait cachée', 'C’était un faux'], a: 0 },
+      ],
+    },
+    {
+      id: 'st-es-c1-fracaso', title: 'Un échec utile', icon: '📉',
+      lines: [
+        ['Hace tres años, Raúl lanzó una aplicación que iba a revolucionar la manera de reservar restaurantes.', 'Il y a trois ans, Raúl a lancé une application qui devait révolutionner la façon de réserver au restaurant.'],
+        ['A pesar de las buenas críticas, apenas nadie la utilizaba.', 'Malgré les bonnes critiques, presque personne ne l’utilisait.'],
+        ['En menos de un año, la empresa se quedó sin dinero.', 'En moins d’un an, l’entreprise s’est retrouvée sans argent.'],
+        ['Raúl reconoce que había subestimado lo difícil que es cambiar las costumbres de la gente.', 'Raúl reconnaît qu’il avait sous-estimé à quel point il est difficile de changer les habitudes des gens.'],
+        ['Visto con perspectiva, considera aquel fracaso la mejor lección de su carrera.', 'Avec le recul, il considère cet échec comme la meilleure leçon de sa carrière.'],
+        ['Aprendió a escuchar a los clientes en lugar de a sus propias suposiciones.', 'Il a appris à écouter les clients plutôt que ses propres suppositions.'],
+        ['Su segunda empresa, basada en esa lección, va viento en popa.', 'Sa deuxième entreprise, fondée sur cette leçon, marche à merveille.'],
+        ['De haber triunfado a la primera, quizá nunca habría aprendido tanto.', 'S’il avait réussi du premier coup, il n’aurait peut-être jamais autant appris.'],
+      ],
+      questions: [
+        { q: 'Quel était le problème de l’application ?', o: ['Presque personne ne l’utilisait', 'Elle était trop chère', 'Elle avait des bugs'], a: 0 },
+        { q: 'Qu’avait-il sous-estimé ?', o: ['La difficulté de changer les habitudes', 'Le prix de la publicité', 'La concurrence'], a: 0 },
+        { q: 'Que signifie « va viento en popa » ?', o: ['Ça marche très bien', 'Ça va fermer', 'C’est en pause'], a: 0 },
+      ],
+    },
+  ],
+  C2: [
+    {
+      id: 'st-es-c2-faro', title: 'Le gardien du phare', icon: '🗼',
+      lines: [
+        ['Durante cuarenta años, Ramón cuidó el faro de una pequeña isla gallega.', 'Pendant quarante ans, Ramón a gardé le phare d’une petite île galicienne.'],
+        ['Cuando automatizaron la luz, su oficio quedó obsoleto de la noche a la mañana.', 'Quand la lumière a été automatisée, son métier est devenu obsolète du jour au lendemain.'],
+        ['Lejos de marcharse, decidió quedarse como único habitante de la isla.', 'Loin de partir, il a décidé de rester comme unique habitant de l’île.'],
+        ['Quienes esperaban encontrar a un anciano amargado se quedaban de piedra ante su buen humor.', 'Ceux qui s’attendaient à un vieil homme aigri restaient sans voix devant sa bonne humeur.'],
+        ['«La máquina hace el trabajo», solía decir, «pero alguien tiene que hacerle compañía».', '« La machine fait le travail, avait-il l’habitude de dire, mais il faut bien que quelqu’un lui tienne compagnie. »'],
+        ['Pasaba los días anotando el vuelo de las gaviotas y los caprichos del mar.', 'Il passait ses journées à noter le vol des mouettes et les caprices de la mer.'],
+        ['Sus cuadernos, publicados tras su muerte, se convirtieron en un éxito inesperado.', 'Ses carnets, publiés après sa mort, sont devenus un succès inattendu.'],
+        ['Pocos han escrito sobre la soledad con tanta ternura sin sonar nunca solos.', 'Peu ont écrit sur la solitude avec autant de tendresse sans jamais paraître seuls.'],
+      ],
+      questions: [
+        { q: 'Où se trouve le phare ?', o: ['Aux Canaries', 'Sur une île galicienne', 'À Majorque'], a: 1 },
+        { q: 'Que signifie « se quedaban de piedra » ?', o: ['Ils restaient sans voix', 'Ils partaient vite', 'Ils se fâchaient'], a: 0 },
+        { q: 'Que sont devenus ses carnets ?', o: ['Un succès inattendu', 'Un musée', 'Ils ont été perdus'], a: 0 },
+      ],
+    },
+    {
+      id: 'st-es-c2-traductora', title: 'La traductrice', icon: '📖',
+      lines: [
+        ['Elena llevaba diez años traduciendo novelas y rara vez veía su nombre en la portada.', 'Elena traduisait des romans depuis dix ans et voyait rarement son nom sur la couverture.'],
+        ['Su trabajo, decía, estaba bien hecho precisamente cuando nadie lo notaba.', 'Son travail, disait-elle, était réussi justement quand personne ne le remarquait.'],
+        ['Un libro, sin embargo, la puso a prueba como ningún otro.', 'Un livre, cependant, l’a mise à l’épreuve comme aucun autre.'],
+        ['El autor recurría constantemente a juegos de palabras sin equivalente posible.', 'L’auteur recourait sans cesse à des jeux de mots sans équivalent possible.'],
+        ['En lugar de traducirlos al pie de la letra, inventó chistes nuevos con el mismo espíritu.', 'Au lieu de les traduire au pied de la lettre, elle a inventé de nouvelles blagues dans le même esprit.'],
+        ['Algunos críticos la acusaron de tomarse demasiadas libertades.', 'Certains critiques l’ont accusée de prendre trop de libertés.'],
+        ['El autor, en cambio, aseguró que su versión era más divertida que la original.', 'L’auteur, en revanche, a assuré que sa version était plus drôle que l’originale.'],
+        ['Desde entonces, su nombre aparece en la portada.', 'Depuis, son nom apparaît sur la couverture.'],
+      ],
+      questions: [
+        { q: 'Selon Elena, quand une traduction est-elle réussie ?', o: ['Quand personne ne la remarque', 'Quand elle est littérale', 'Quand elle est courte'], a: 0 },
+        { q: 'Que signifie « al pie de la letra » ?', o: ['Au pied de la lettre, mot à mot', 'Rapidement', 'En résumé'], a: 0 },
+        { q: 'Comment a réagi l’auteur ?', o: ['Il trouvait sa version plus drôle', 'Il a porté plainte', 'Il a refusé de la lire'], a: 0 },
+      ],
+    },
+  ],
+}

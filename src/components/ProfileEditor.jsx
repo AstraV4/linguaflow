@@ -2,8 +2,9 @@
 // e-mail, mot de passe, confidentialité (masquer sa progression, exporter, supprimer).
 import { useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
-import { ChevronRight, Pencil, Languages, Gauge, Target, Clock, Compass, AtSign, Mail, KeyRound, LogOut, Moon, Sun, Bell, EyeOff, Download, Trash2, UserCircle2, Loader2, Check, Flame, Zap, Shield, BarChart3, Star, Lock, Volume2 } from 'lucide-react'
+import { ChevronRight, Pencil, Languages, Gauge, Target, Clock, Compass, AtSign, Mail, KeyRound, LogOut, Moon, Sun, Bell, EyeOff, Download, Trash2, UserCircle2, Loader2, Check, Flame, Zap, Shield, BarChart3, Star, Lock, Volume2, Smartphone } from 'lucide-react'
 import Avatar from './Avatar.jsx'
+import { installApp, isInstalled, IOSHelp } from './InstallPrompt.jsx'
 import { SLOTS, ITEMS, itemState, starsLeft, cleanAvatar, findItem } from '../lib/avatar.js'
 import { badgeList } from '../lib/badges.js'
 import { Sheet, Button } from './ui.jsx'
@@ -346,6 +347,7 @@ export default function ProfileEditor({ showHeader = true }) {
 
       <Group title="Préférences">
         <Row icon={theme === 'dark' ? Moon : Sun} label="Thème" value={theme === 'dark' ? 'Sombre' : 'Clair'} onClick={toggleTheme} />
+        {!isInstalled() && <Row icon={Smartphone} label="Installer l’application" value="Écran d’accueil" onClick={() => installApp(() => setSheet('ios'))} />}
         <Row icon={Bell} label="Rappel quotidien" onClick={() => go('rappel')} />
         <Row icon={Volume2} label="Sons et vibrations des séances" onClick={() => updateProfile({ sfx: !profile.sfx })}
           right={<span role="switch" aria-checked={profile.sfx} aria-label="Sons et vibrations des séances"><Switch on={profile.sfx} /></span>} />
@@ -373,6 +375,7 @@ export default function ProfileEditor({ showHeader = true }) {
         {sheet === 'email' && <EmailSheet key="email" onClose={close} />}
         {sheet === 'password' && <PasswordSheet key="password" onClose={close} />}
         {sheet === 'delete' && <DeleteSheet key="delete" onClose={close} />}
+        {sheet === 'ios' && <IOSHelp key="ios" onClose={close} />}
         {sheet === 'lang' && <ChoiceSheet key="lang" title="Langue apprise" value={lang} onClose={close} onPick={(l) => switchLang(l)}
           note="Chaque langue garde son niveau et sa progression."
           options={Object.values(LANGS).map((x) => [x.id, `${x.flag} ${x.label}`, null])} />}

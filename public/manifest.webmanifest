@@ -1,9 +1,9 @@
 {
-  "name": "LinguaFlow — Anglais A1 à C2",
+  "name": "LinguaFlow — Anglais et espagnol",
   "short_name": "LinguaFlow",
-  "description": "Apprendre l’anglais du A1 au C2 : test de niveau, cours, flashcards, quiz, prononciation et coach IA.",
+  "description": "Apprendre l’anglais et l’espagnol du A1 au C2 : parcours en séances, histoires, examens blancs, prononciation, dialogues et coach IA.",
   "lang": "fr",
-  "start_url": "./",
+  "start_url": "./?app=1",
   "scope": "./",
   "display": "standalone",
   "background_color": "#090D16",

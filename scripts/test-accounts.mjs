@@ -162,7 +162,7 @@ try {
   console.log('\n=== Parcours synchronisé ===')
   await carol.call('PUT', 'progress', { progress: { path: { done: { 'a1-hello': 2 }, exams: [] } } })
   const merged = (await carol.call('PUT', 'progress', { progress: { path: { done: { 'a1-hello': 1, 'a1-family': 3 }, exams: ['en-A1', 'bad'] } } })).data.progress.path
-  check(merged?.done?.['a1-hello'] === 2 && merged.done['a1-family'] === 3 && merged.exams.join() === 'en-A1', `parcours fusionné entre appareils : ${JSON.stringify(merged)}`)
+  check(merged?.done?.['a1-hello'] === 2 && merged.done['a1-family'] === 3 && merged.exams.join() === 'en-A1' && JSON.stringify(merged.mocks) === '{}', `parcours fusionné entre appareils : ${JSON.stringify(merged)}`)
 
   await carol.call('PUT', 'progress', { progress: { profile: { starsEarned: 40, owned: ['acc:cowboy'], avatar: { fur: 'mint', acc: 'cowboy', outfit: 'jersey', bg: 'beach', frame: 'leaves' } } } })
   const pr2 = (await carol.call('PUT', 'progress', { progress: { profile: { starsEarned: 5, owned: ['bg:beach'], avatar: { fur: 'mint', acc: 'cowboy', outfit: 'jersey', bg: 'beach', frame: 'leaves' } } } })).data.progress.profile
